@@ -104,94 +104,96 @@
       <div class="container">
         <h2 class="h2-title mb-12">How a verdict is reached</h2>
         <p class="body-lg verdict-flow-sub">We follow one stage from the sample blueprint, from the first question to the verdict.</p>
-        <div class="verdict-flow-panel">
-          <ol class="verdict-flow" aria-label="Worked example: how one verdict is reached">
-            <li class="verdict-flow__step verdict-flow__step--input">
-              <div class="verdict-flow__node verdict-flow__node--input">
-                <span class="verdict-flow__eyebrow">ONE STAGE</span>
-                <h3 class="verdict-flow__node-title">Delivery and installation</h3>
-                <p class="verdict-flow__node-sub">Stage 5 of 6, Kalyan Woodcraft Pvt. Ltd.</p>
+        <div class="vf-panel vf">
+          <!-- Panel header -->
+          <div class="vf-header">
+            <span class="vf-eyebrow">WORKED EXAMPLE</span>
+            <p class="vf-header-text">Stage 5: Delivery and installation (Kalyan Woodcraft Pvt. Ltd.)</p>
+          </div>
+
+          <!-- Three check cards -->
+          <ol class="vf-cards" aria-label="Three checks for this stage">
+            <li class="vf-card">
+              <div class="vf-card-head">
+                <span class="vf-num">1</span>
+                <h3 class="vf-card-title">Strategic fit</h3>
+              </div>
+              <p class="vf-question">Does this stage win customers or protect the brand?</p>
+              <div class="vf-divider">
+                <span class="vf-finding-label">What we found</span>
+                <p class="vf-finding">Customers judge the brand at delivery, so control matters near the core market.</p>
+                <span class="vf-lean">Leans Make</span>
               </div>
             </li>
-            <li class="verdict-flow__step verdict-flow__step--checks">
-              <ol class="verdict-flow__checks">
-                <li class="verdict-flow__check">
-                  <div class="verdict-flow__check-head">
-                    <span class="verdict-flow__num">1</span>
-                    <h3 class="verdict-flow__check-title">Strategic fit</h3>
-                  </div>
-                  <p class="verdict-flow__question">Does this stage carry the craft, finish or customer relationship that wins orders?</p>
-                  <div class="verdict-flow__divider">
-                    <span class="verdict-flow__finding-label">What we found</span>
-                    <p class="verdict-flow__finding">Customers judge the brand here, so control matters near the core market.</p>
-                    <span class="verdict-flow__lean">Leans Make</span>
-                  </div>
-                </li>
-                <li class="verdict-flow__check">
-                  <div class="verdict-flow__check-head">
-                    <span class="verdict-flow__num">2</span>
-                    <h3 class="verdict-flow__check-title">Total cost of ownership</h3>
-                  </div>
-                  <p class="verdict-flow__question">What is the true cost once freight, damage and rework are added?</p>
-                  <div class="verdict-flow__divider">
-                    <span class="verdict-flow__finding-label">What we found</span>
-                    <p class="verdict-flow__finding">All in, buying and the hybrid cost about the same (midpoints Rs 2,910 and Rs 2,940).</p>
-                    <span class="verdict-flow__lean">Leans Buy or Hybrid</span>
-                  </div>
-                </li>
-                <li class="verdict-flow__check">
-                  <div class="verdict-flow__check-head">
-                    <span class="verdict-flow__num">3</span>
-                    <h3 class="verdict-flow__check-title">Risk and flexibility</h3>
-                  </div>
-                  <p class="verdict-flow__question">How exposed are we if a partner fails or demand shifts?</p>
-                  <div class="verdict-flow__divider">
-                    <span class="verdict-flow__finding-label">What we found</span>
-                    <p class="verdict-flow__finding">Outer-region volume is small and uneven, so partners are safer there.</p>
-                    <span class="verdict-flow__lean">Leans Buy in outer regions</span>
-                  </div>
-                </li>
-              </ol>
-            </li>
-            <li class="verdict-flow__step verdict-flow__step--weigh">
-              <div class="verdict-flow__node verdict-flow__node--weigh">
-                <svg class="verdict-flow__weigh-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3v18"></path>
-                  <path d="M5 7h14"></path>
-                  <path d="M5 7l-3 7h6l-3-7z"></path>
-                  <path d="M19 7l-3 7h6l-3-7z"></path>
-                  <path d="M8 21h8"></path>
-                </svg>
-                <h3 class="verdict-flow__node-title">Weigh together</h3>
-                <p class="verdict-flow__weigh-text">No single check decides. We look for the position that holds up on all three.</p>
+            <li class="vf-card">
+              <div class="vf-card-head">
+                <span class="vf-num">2</span>
+                <h3 class="vf-card-title">Total cost of ownership</h3>
+              </div>
+              <p class="vf-question">What does it really cost once damage and rework are added?</p>
+              <div class="vf-divider">
+                <span class="vf-finding-label">What we found</span>
+                <p class="vf-finding">Buying and the hybrid cost about the same all in (midpoints Rs 2,910 and Rs 2,940).</p>
+                <span class="vf-lean">Leans Buy or Hybrid</span>
               </div>
             </li>
-            <li class="verdict-flow__step verdict-flow__step--verdict">
-              <div class="verdict-flow__node verdict-flow__node--verdict">
-                <span class="verdict-flow__eyebrow">VERDICT</span>
-                <div class="verdict-flow__chips">
-                  <span class="verdict-chip verdict-chip--make verdict-flow__chip--dim"><span class="verdict-chip__icon" aria-hidden="true"></span>Make</span>
-                  <span class="verdict-chip verdict-chip--buy verdict-flow__chip--dim"><span class="verdict-chip__icon" aria-hidden="true"></span>Buy</span>
-                  <span class="verdict-chip verdict-chip--hybrid"><span class="verdict-chip__icon" aria-hidden="true"></span>Hybrid</span>
-                </div>
-                <p class="verdict-flow__verdict-line">Own crews near the core market, partners beyond.</p>
-                <div class="confidence-meter confidence-meter--medium">
-                  <span class="confidence-meter__bar"></span>
-                  <span class="confidence-meter__bar"></span>
-                  <span class="confidence-meter__bar"></span>
-                  <span>Medium confidence</span>
-                </div>
-                <div class="verdict-flow__revisit">
-                  <h4 class="verdict-flow__revisit-title">Revisit triggers</h4>
-                  <p class="verdict-flow__revisit-text">Orders outside the own-crew zone above 35% of monthly volume.</p>
-                  <p class="verdict-flow__revisit-note">Every verdict comes with triggers that tell you when to look again.</p>
-                </div>
+            <li class="vf-card">
+              <div class="vf-card-head">
+                <span class="vf-num">3</span>
+                <h3 class="vf-card-title">Risk and flexibility</h3>
+              </div>
+              <p class="vf-question">What if a partner fails or demand shifts?</p>
+              <div class="vf-divider">
+                <span class="vf-finding-label">What we found</span>
+                <p class="vf-finding">Outer-region volume is small and uneven, so partners are safer there.</p>
+                <span class="vf-lean">Leans Buy in outer regions</span>
               </div>
             </li>
           </ol>
-          <div class="verdict-flow__footer">
-            <a href="sample-blueprint-document.html#page-9" class="verdict-flow__link">See the full reasoning on page 9 of the sample blueprint <span aria-hidden="true">&rarr;</span></a>
-            <p class="verdict-flow__caption">Illustrative. Figures come from the sample blueprint for a fictional client.</p>
+
+          <!-- Connector -->
+          <div class="vf-connector" aria-hidden="true">
+            <span class="vf-connector-arrow"></span>
+          </div>
+
+          <!-- Result row -->
+          <div class="vf-result">
+            <div class="vf-block vf-block--weigh">
+              <svg class="vf-block-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v18"></path>
+                <path d="M5 7h14"></path>
+                <path d="M5 7l-3 7h6l-3-7z"></path>
+                <path d="M19 7l-3 7h6l-3-7z"></path>
+                <path d="M8 21h8"></path>
+              </svg>
+              <h3 class="vf-block-title">Weigh together</h3>
+              <p class="vf-block-text">No single check decides. We pick the position that holds up on all three.</p>
+            </div>
+            <div class="vf-block vf-block--verdict">
+              <span class="vf-verdict-eyebrow">VERDICT</span>
+              <div class="vf-chips">
+                <span class="verdict-chip verdict-chip--make verdict-chip--dim"><span class="verdict-chip__icon" aria-hidden="true"></span>Make</span>
+                <span class="verdict-chip verdict-chip--buy verdict-chip--dim"><span class="verdict-chip__icon" aria-hidden="true"></span>Buy</span>
+                <span class="verdict-chip verdict-chip--hybrid"><span class="verdict-chip__icon" aria-hidden="true"></span>Hybrid</span>
+              </div>
+              <p class="vf-verdict-line">Own crews near the core market, partners beyond.</p>
+              <div class="confidence-meter confidence-meter--medium">
+                <span class="confidence-meter__bar"></span>
+                <span class="confidence-meter__bar"></span>
+                <span class="confidence-meter__bar"></span>
+                <span>Medium confidence</span>
+              </div>
+            </div>
+            <div class="vf-block vf-block--revisit">
+              <h3 class="vf-block-title">Revisit triggers</h3>
+              <p class="vf-block-text">Orders outside the own-crew zone above 35% of monthly volume.</p>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="vf-footer">
+            <a href="sample-blueprint-document.html#page-9" class="vf-footer-link">See the full reasoning on page 9 of the sample blueprint <span aria-hidden="true">&rarr;</span></a>
+            <p class="vf-footer-caption">Illustrative. Figures come from the sample blueprint for a fictional client.</p>
           </div>
         </div>
       </div>
