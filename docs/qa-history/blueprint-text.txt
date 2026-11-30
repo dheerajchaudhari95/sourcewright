@@ -1,0 +1,425 @@
+PAGE 1: Sourcing Blueprint
+Sourcewright INDEPENDENT SOURCING ADVISORY
+CLIENT DELIVERABLE (SAMPLE)
+Sourcing Blueprint
+A clear position on every stage of your operation
+01 Component production 02 Finishing 03 Assembly 04 Warehousing 05 Delivery & installation 06 After-sales service
+Document details
+row: Prepared for | Kalyan Woodcraft Pvt. Ltd., Saharanpur
+row: Prepared by | Sourcewright Advisory Pvt. Ltd.
+row: Engagement | Sourcing Diagnostic
+row: Issued | 15 October 2026
+row: Reference | SB-2026-S01
+row: Version | 1.0
+Sourcewright Advisory | Confidential, prepared for the named client only Page 1 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 2: Contents and how to read this document
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+GUIDE
+Contents and how to read this document
+Contents
+1. Cover and document details Page 1
+2. Contents and how to read this document Page 2
+3. Executive summary Page 3
+4. Client snapshot and method Page 4
+5. Stage 1: Component production (Hybrid, High) Page 5
+6. Stage 2: Finishing (Make, High) Page 6
+7. Stage 3: Assembly (Make, Medium) Page 7
+8. Stage 4: Warehousing (Buy, Low) Page 8
+9. Stage 5: Delivery and installation (Hybrid, Medium) Page 9
+10. Stage 6: After-sales service (Make, High) Page 10
+11. First 90 days roadmap Page 11
+12. Assumptions, revisit schedule and sign-off Page 12
+Verdict legend
+Make Make: do it in-house. Used when the stage is central to your advantage, or when external supply carries unacceptable quality or control risk.
+Buy Buy: use an external partner. Used when specialist partners can do the work at lower total cost without putting brand or customer trust at risk.
+Hybrid Hybrid: split by product, region or volume. Used when one rule for the whole stage is wrong, such as owning delivery near the factory and partnering far away.
+Confidence legend
+High confidence Based on figures you supplied and checked against our benchmarks. Act with confidence.
+Medium confidence Some figures estimated. Act, and plan to confirm key assumptions.
+Low confidence Key data missing. Treat as a starting position and gather the data we list.
+What revisit triggers are
+Sourcing decisions go stale when volumes, product mix or supplier rates shift. Revisit triggers are concrete thresholds that tell your team when a verdict should be checked again.
+How cost ranges are built
+All figures are illustrative per-unit ranges (low to high) combining direct labour or freight with indirect rework, damage, handling and supervision cost.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 2 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 3: Executive summary
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+SUMMARY
+Executive summary
+Kalyan Woodcraft's finishing and after-sales are its strengths and should stay in-house. Delivery is the weakest link: it is the largest source of damage and customer complaints. A hybrid model, using its own crews around Delhi NCR and a vetted partner beyond, gives the best balance of cost and quality.
+In component production, buying standard turned and panel parts frees skilled carpenters for signature carved pieces without adding new machinery. Assembly should remain in-house while made-to-order work stands at 30% of volume.
+Warehousing is the least certain verdict because current storage costs were not available. Gather a 12-month cost sheet for the Saharanpur godown before signing a long-term third-party lease in Delhi NCR.
+Verdicts at a glance
+row: Stage | Verdict | Confidence | One-line reason
+row: 1. Component production | Hybrid | High confidence | Buy standard turned and machined parts. Keep signature carved pieces in-house.
+row: 2. Finishing | Make | High confidence | Finish quality is the brand's strongest signal. Keep control.
+row: 3. Assembly | Make | Medium confidence | Made-to-order share makes outside assembly risky. Revisit if range standardises.
+row: 4. Warehousing | Buy | Low confidence | Third-party storage near Delhi likely cheaper, but current costs were not provided.
+row: 5. Delivery and installation | Hybrid | Medium confidence | Own crews within 60 km of Delhi NCR. Vetted partners beyond.
+row: 6. After-sales service | Make | High confidence | Repairs protect dealer trust. Keep the team and spare stock in-house.
+Priorities for the next 90 days
+Restructure delivery and installation: Keep own crews inside 60 km of Delhi NCR and pilot two vetted partners in outer regions.
+Source costing for outer-region storage: Compile 12-month Saharanpur storage overheads and trial one Delhi NCR shared bay.
+Standardise assembly checks: Put a 5-point inspection gate in place before packing to cut downstream damage claims.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 3 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 4: Client snapshot and method
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+CONTEXT AND APPROACH
+Client snapshot and method
+Client profile
+row: Business | Residential furniture maker, 62 staff
+row: Location | Saharanpur, Uttar Pradesh
+row: Range | 70% standard, 30% made-to-order
+row: Channels | 120 dealers, 18% online
+row: Volume | About 640 orders a month
+row: Primary markets | Delhi NCR, Haryana, Punjab and western Uttar Pradesh
+How we decided
+Every stage is assessed separately using three checks rather than one blanket policy:
+Strategic fit
+Does this stage carry the craft, finish or customer relationship that wins orders for Kalyan Woodcraft?
+Total cost of ownership
+What is the true unit cost once freight, transit damage, rework, idle time and supervision are added?
+Risk and flexibility
+How exposed is the business if a partner fails, demand dips, or custom order share shifts?
+What we looked at
+Site visits: Two days at the Saharanpur workshop, finishing bays, packing line and dispatch yard.
+Order and delivery data: Twelve months of dispatch logs, dealer invoices, online order splits and damage claims.
+Stage cost sheets: Timber, hardware, labour, power and freight records supplied by the accounts team.
+Leadership interviews: Structured working sessions with the owner, the production head and the dispatch lead.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 4 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 5: Stage 1: Component production
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+STAGE 1 OF 6
+Stage 1: Component production
+Hybrid High confidence
+Recommendation: buy standard turned and machined parts from nearby specialist units, and keep signature carved and high-skill joinery components in-house.
+Why
+Strategic fit
+Carved rails, cabriole legs and signature joinery define Kalyan Woodcraft's catalogue. Commodity panel cutting and simple turned spindles do not differentiate the brand.
+Total cost of ownership
+Buying standard parts avoids adding a second CNC router and frees two skilled carpenters for complex work. Freight from nearby Saharanpur units adds minimal cost.
+Risk and flexibility
+Standard parts are available from multiple local workshops within 15 km, keeping switching risk low while protecting proprietary designs in-house.
+The numbers (Rs per furniture set, illustrative)
+CHART DATA:
+Make all, Rs 4,600, Rs 5,400, recommended no
+Buy all, Rs 4,100, Rs 5,000, recommended no
+Hybrid, Rs 3,850, Rs 4,550, recommended yes
+row: Model | Cost range | Key note
+row: Make all | Rs 4,600 to 5,400 | Requires new CNC capacity and extra timber handling
+row: Buy all | Rs 4,100 to 5,000 | Rework risk on custom carved pieces; slower sampling
+row: Hybrid (recommended) | Rs 3,850 to 4,550 | Carved parts in-house; turned and panel parts bought locally
+Illustrative conversion cost per furniture set, excluding raw timber. A set is one bed, two bedside tables and one wardrobe.
+What to do first
+Separate the top 30 SKUs into signature carved parts versus standard turned or panel parts.
+Qualify two local machining units with fixed tolerance sheets and weekly batch schedules.
+Revisit when
+Carved component lead time exceeds 10 working days for two consecutive months.
+Standardised SKU volume rises above 85% of monthly production.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 5 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 6: Stage 2: Finishing
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+STAGE 2 OF 6
+Stage 2: Finishing
+Make High confidence
+Recommendation: keep all staining, polishing and topcoat finishing in-house under direct supervisor sign-off.
+Why
+Strategic fit
+Finish quality is the brand's strongest signal to dealers and online buyers. Shade consistency across multi-piece bedroom and dining sets cannot be delegated.
+Total cost of ownership
+External finishing quotes appear Rs 150 to 250 lower per set on labour, but transit scuffing and shade-mismatch rework erase the apparent saving.
+Risk and flexibility
+Moving unfinished timber between units increases moisture exposure and creates bottlenecks before assembly and dispatch.
+The numbers (Rs per furniture set, illustrative)
+CHART DATA:
+Make all, Rs 2,600, Rs 3,150, recommended yes
+Buy all, Rs 2,550, Rs 3,400, recommended no
+Hybrid, Rs 2,750, Rs 3,350, recommended no
+row: Model | Cost range | Key note
+row: Make all (recommended) | Rs 2,600 to 3,150 | Protects signature polish and colour consistency
+row: Buy all | Rs 2,550 to 3,400 | High rework and touch-up cost after transit
+row: Hybrid | Rs 2,750 to 3,350 | Split batches create shade mismatch across sets
+Illustrative conversion cost per furniture set, excluding raw timber. A set is one bed, two bedside tables and one wardrobe.
+What to do first
+Document standard shade cards and cure-time checks for the top four polish finishes.
+Schedule preventive filter maintenance on the main spray booth to avoid dust rework.
+Revisit when
+Monthly output crosses 850 orders and spray booth utilisation exceeds 90%.
+Finish-related dealer rejections rise above 2% of dispatched units.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 6 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 7: Stage 3: Assembly
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+STAGE 3 OF 6
+Stage 3: Assembly
+Make Medium confidence
+Recommendation: keep assembly in-house and standardise end-of-line dimensional and hardware checks.
+Why
+Strategic fit
+With 30% made-to-order pieces, assemblers frequently adjust tenons, hinges and level tolerances. Outsourced assembly struggles with non-standard specifications.
+Total cost of ownership
+In-house assembly keeps unit cost predictable. External contractors quote lower base rates but charge extra for custom adjustments and pre-dispatch repairs.
+Risk and flexibility
+Outsourcing assembly weakens quality feedback to the component and finishing teams, delaying root-cause fixes.
+The numbers (Rs per furniture set, illustrative)
+CHART DATA:
+Make all, Rs 1,450, Rs 1,850, recommended yes
+Buy all, Rs 1,350, Rs 2,050, recommended no
+Hybrid, Rs 1,500, Rs 1,950, recommended no
+row: Model | Cost range | Key note
+row: Make all (recommended) | Rs 1,450 to 1,850 | Handles custom dimensions and hardware fitting cleanly
+row: Buy all | Rs 1,350 to 2,050 | Higher defect rate on made-to-order units
+row: Hybrid | Rs 1,500 to 1,950 | Double supervision and part-kitting overhead
+Illustrative conversion cost per furniture set, excluding raw timber. A set is one bed, two bedside tables and one wardrobe.
+What to do first
+Introduce a 5-point final assembly checklist before pieces move to packing.
+Track assembly hours separately for standard versus made-to-order SKUs.
+Revisit when
+Share of made-to-order products falls below 20% of monthly volume.
+Assembly floor space blocks finishing outflow for three consecutive weeks.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 7 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 8: Stage 4: Warehousing
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+STAGE 4 OF 6
+Stage 4: Warehousing
+Buy Low confidence
+Recommendation: use third-party shared storage near Delhi NCR for finished-goods overflow and online dispatch stock, while keeping only buffer stock in Saharanpur.
+Why
+Strategic fit
+Storage does not differentiate Kalyan Woodcraft's furniture. Holding finished inventory close to Delhi NCR dealers and online buyers speeds dispatch.
+Total cost of ownership
+Expanding owned godown space carries fixed rent year-round despite seasonal peaks. Pay-per-bay third-party storage converts fixed overhead into variable cost.
+Risk and flexibility
+Shared warehousing avoids multi-year lease lock-in if online order share grows faster than dealer orders.
+The numbers (Rs per order stored, illustrative)
+CHART DATA:
+Make all, Rs 950, Rs 1,350, recommended no
+Buy all, Rs 720, Rs 1,020, recommended yes
+Hybrid, Rs 840, Rs 1,180, recommended no
+row: Model | Cost range | Key note
+row: Make all | Rs 950 to 1,350 | Under-used off-peak space and extra handling at Saharanpur
+row: Buy all (recommended) | Rs 720 to 1,020 | Variable Delhi NCR 3PL bay rental reduces dead space
+row: Hybrid | Rs 840 to 1,180 | Splitting small stock increases inter-warehouse transfers
+Illustrative storage and handling cost per finished order stored for an average 14-day dwell.
+What to do first
+Compile a 12-month cost sheet for the Saharanpur godown including rent, security and handling.
+Trial one Delhi NCR shared warehouse bay for fast-moving online SKUs.
+Revisit when
+Online share of orders rises above 30% of monthly volume.
+Finished-goods dwell time at Saharanpur exceeds 18 days on average.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 8 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 9: Stage 5: Delivery and installation
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+STAGE 5 OF 6
+Stage 5: Delivery and installation
+Hybrid Medium confidence
+Recommendation: keep delivery and installation in-house within about 60 km of Delhi NCR, and use two vetted third-party partners for all other regions. Do not move to a fully outsourced model.
+Why
+Strategic fit
+Delivery and installation is where customers judge the brand. Damaged or poorly assembled furniture is the top source of complaints, so control matters near the core market.
+Total cost of ownership
+Third-party delivery looks cheaper on freight alone (Rs 2,200 to 2,900 vs Rs 2,400 to 3,000 hybrid). Higher damage and rework (Rs 270 to 450) erase most of the gap once counted.
+Risk and flexibility
+Outer-region volume is small and uneven. Building own crews there would carry fixed cost with low utilisation, so vetted partners are the safer choice.
+The numbers (Rs per order, illustrative)
+CHART DATA:
+Make all, Rs 2,900, Rs 3,600, recommended no
+Buy all, Rs 2,200, Rs 2,900, recommended no
+Hybrid, Rs 2,400, Rs 3,000, recommended yes
+row: Model | Cost range | Key note
+row: Make all | Rs 2,900 to 3,600 | Damage/rework Rs 135 to 225; crews idle in outer regions
+row: Buy all | Rs 2,200 to 2,900 | Damage/rework Rs 270 to 450; cheapest on freight, highest damage
+row: Hybrid (recommended) | Rs 2,400 to 3,000 | Damage/rework Rs 180 to 300; best total cost and control
+Cost ranges are illustrative and based on information supplied by the client and typical rates assumed for this example.
+What to do first
+Pilot two vetted delivery partners in two outer regions for 60 days.
+Track damage rate and on-time delivery weekly before expanding partner coverage.
+Revisit when
+Orders outside own-crew zone rise above 35% of monthly volume.
+Damage rate on deliveries exceeds 3% for two consecutive months.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 9 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 10: Stage 6: After-sales service
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+STAGE 6 OF 6
+Stage 6: After-sales service
+Make High confidence
+Recommendation: keep after-sales repairs, warranty visits and spare hardware stock in-house.
+Why
+Strategic fit
+Fast, reliable repair visits protect dealer trust and prevent minor hinge or polish issues from turning into full returns.
+Total cost of ownership
+At 640 orders a month, warranty calls are manageable with two trained technicians who also assist with local installations.
+Risk and flexibility
+Third-party service networks lack matching polish materials and brand accountability, lengthening resolution times.
+The numbers (Rs per order served, illustrative)
+CHART DATA:
+Make all, Rs 380, Rs 520, recommended yes
+Buy all, Rs 450, Rs 720, recommended no
+Hybrid, Rs 430, Rs 640, recommended no
+row: Model | Cost range | Key note
+row: Make all (recommended) | Rs 380 to 520 | Fast response protects dealer goodwill and repeat orders
+row: Buy all | Rs 450 to 720 | Slow external visits risk dealer complaints and returns
+row: Hybrid | Rs 430 to 640 | Shared spare parts inventory adds delay on calls
+Illustrative post-delivery service cost averaged across all orders, covering warranty visits and spare hardware.
+What to do first
+Pre-pack standard touch-up and hardware kits for the two service technicians.
+Log every warranty visit by root cause (component, finish, assembly or transit).
+Revisit when
+Active dealer count grows beyond 180 or outside northern India.
+Average warranty ticket closure time exceeds 7 working days.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 10 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 11: First 90 days roadmap
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+EXECUTION PLAN
+First 90 days roadmap
+The actions below sequence the three priorities without disrupting current dealer dispatches.
+Weeks 1 to 4
+Lead owner: Dispatch lead
+Map all monthly orders into inside 60 km Delhi NCR versus outer regions.
+Shortlist two outer-region delivery partners with furniture-handling references.
+Put the 5-point assembly inspection gate in place before packing.
+Weeks 5 to 8
+Lead owner: Production head
+Launch 60-day delivery pilot with two outer-region partners and weekly damage tracking.
+Split top 30 SKUs into in-house carved parts and local vendor turned parts.
+Document finish shade cards and start logging assembly hours by SKU type.
+Weeks 9 to 12
+Lead owner: Owner
+Review 60-day delivery pilot damage rate against the 3% threshold.
+Complete 12-month Saharanpur storage cost sheet and evaluate one Delhi NCR 3PL bay.
+Confirm annual review dates and assign trigger tracking to weekly ops review.
+Priority checkpoints
+row: Priority | Owner | Checkpoint
+row: 1. Restructure delivery and installation | Dispatch lead | Week 4 partner start; Week 12 damage rate review
+row: 2. Source costing for outer-region storage | Owner | Week 12 Saharanpur cost sheet and Delhi NCR 3PL comparison
+row: 3. Standardise assembly checks | Production head | Week 4 checklist live; Week 8 assembly minutes logged
+What we will do with you
+We walk your leadership team through this blueprint in a 90-minute session to challenge every assumption and assign owners. At Day 90, we hold a 45-minute check-in call to review pilot metrics, update any low-confidence figures and verify whether any revisit trigger has fired.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 11 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+PAGE 12: Assumptions, revisit schedule and sign-off
+Sourcing Blueprint Kalyan Woodcraft Pvt. Ltd.
+GOVERNANCE AND SIGN-OFF
+Assumptions, revisit schedule and sign-off
+Assumptions and data gaps
+Current internal storage cost at Saharanpur was not separated from factory overheads (affects Stage 4).
+Outer-region transport quotes are initial partner estimates prior to the 60-day pilot (affects Stage 5).
+Standard versus made-to-order assembly minutes were estimated from supervisor logs (affects Stage 3).
+Revisit schedule
+row: Trigger | Stage | What to review | By when
+row: Orders outside own-crew zone above 35% of monthly volume | Delivery and installation | Check regional density for a dedicated crew | Quarterly
+row: Damage rate on deliveries above 3% for two months | Delivery and installation | Audit partner handling or retrain crews | Monthly
+row: Online share of orders above 30% | Warehousing | Expand Delhi NCR 3PL bay allocation | Quarterly
+row: Share of made-to-order products below 20% | Assembly | Re-test partial assembly outsourcing | Half-yearly
+Partner sign-off
+Meera Kapoor Founding Partner, Sourcewright Advisory Arjun Rao Partner, Supply Chain, Sourcewright Advisory
+Contact: +91 98100 00000 | hello@sourcewright.in | Sourcewright Advisory Pvt. Ltd., Hindon Business Centre, Ghaziabad, Uttar Pradesh 201002
+Confidential, prepared for the named client only. This sample was prepared for a fictional client. Firm, people, clients and figures are fictional.
+Sourcewright Advisory | Confidential, prepared for the named client only Page 12 of 12 Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+
+GATEWAY PAGE: sample-blueprint.html
+Home
+/
+Sample Blueprint
+Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.
+SAMPLE BLUEPRINT
+See exactly what you receive
+
+This is a complete sample Sourcing Blueprint for a fictional client. It has the same structure and level of detail as the one a real client receives after a Sourcing Diagnostic.
+
+See how a blueprint is built in the Sourcing Blueprint →
+
+Read the sample blueprint
+Book a free 30-minute call
+Inside the 12-page blueprint
+
+Kalyan Woodcraft Pvt. Ltd., Saharanpur. Residential furniture maker, 62 staff, about 640 orders a month. Select any page to open it in the full document.
+
+Page 1: Cover
+Page 3: Executive summary
+Page 5: Stage 1 (Hybrid)
+Page 9: Stage 5 (Hybrid)
+What is inside
+
+Twelve pages covering the client's six operational stages, total cost comparisons, a 90-day action plan and revisit triggers.
+
+Open full document
+1. Cover and document details
+Page 1
+2. Contents and how to read this document
+Page 2
+3. Executive summary
+Page 3
+4. Client snapshot and method
+Page 4
+5. Stage 1: Component production
+Page 5
+6. Stage 2: Finishing
+Page 6
+7. Stage 3: Assembly
+Page 7
+8. Stage 4: Warehousing
+Page 8
+9. Stage 5: Delivery and installation
+Page 9
+10. Stage 6: After-sales service
+Page 10
+11. First 90 days roadmap
+Page 11
+12. Assumptions, revisit schedule and sign-off
+Page 12
+How to read a blueprint
+Make
+Make: do it in-house
+
+Used when the stage is central to your advantage, or when external supply carries unacceptable quality or control risk.
+
+Buy
+Buy: use an external partner
+
+Used when specialist partners can do the work at lower total cost without putting brand or customer trust at risk.
+
+Hybrid
+Hybrid: split by product, region or volume
+
+Used when one rule for the whole stage is wrong, such as owning delivery near the factory and partnering far away.
+
+Verdicts at a glance
+1. Component production
+Hybrid
+High
+Page 5 →
+2. Finishing
+Make
+High
+Page 6 →
+3. Assembly
+Make
+Medium
+Page 7 →
+4. Warehousing
+Buy
+Low
+Page 8 →
+5. Delivery and installation
+Hybrid
+Medium
+Page 9 →
+6. After-sales service
+Make
+High
+Page 10 →
+Ready to get a clear position on every stage?
+
+We assess all six stages and give you clear verdicts, costs and revisit signals.
+
+Book a free 30-minute call

@@ -204,7 +204,26 @@ a:hover {
 }
 
 .section--hero {
+  padding-top: 48px;
   border-bottom: 1px solid var(--color-stone-300);
+}
+
+@media (max-width: 768px) {
+  .section--hero {
+    padding-top: 28px;
+  }
+}
+
+.section--hero-home {
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+@media (max-width: 768px) {
+  .section--hero-home {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
 }
 
 .section--bordered {
