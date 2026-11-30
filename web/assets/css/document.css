@@ -353,6 +353,63 @@
   font-weight: 600;
 }
 
+.doc-table--compact {
+  font-size: 8.5pt;
+  line-height: 11.5pt;
+  margin: 4px 0 6px 0;
+}
+
+.doc-table--compact th,
+.doc-table--compact td {
+  padding: 3.5px 6px;
+}
+
+#page-9.doc-page {
+  padding-top: 34px;
+  padding-bottom: 32px;
+}
+
+#page-9 .doc-running-header {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+}
+
+#page-9 .doc-h2 {
+  margin-bottom: 6px;
+}
+
+#page-9 .doc-verdict-box {
+  padding: 6px 12px;
+  margin-bottom: 6px;
+}
+
+#page-9 .doc-verdict-box__meta {
+  margin-bottom: 4px;
+}
+
+#page-9 .doc-verdict-box__rec {
+  font-size: 9.5pt;
+  line-height: 13.5pt;
+}
+
+#page-9 .doc-h3 {
+  margin: 6px 0 3px 0;
+}
+
+#page-9 .doc-chart-wrap {
+  padding: 2px 0;
+  margin: 2px 0 4px 0;
+}
+
+#page-9 .doc-chart-wrap svg {
+  max-height: 96px;
+}
+
+#page-9 .doc-note {
+  margin: 4px 0 0 0;
+  padding: 6px 10px;
+}
+
 /* Contents list */
 .doc-toc {
   list-style: none;
