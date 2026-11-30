@@ -1,0 +1,18 @@
+{
+  "overflow": {
+    "totalFailures": 0,
+    "details": []
+  },
+  "axe": {
+    "totalViolations": 0,
+    "details": []
+  },
+  "canonical": {
+    "passed": false,
+    "rawOutput": "[FAIL] Frame  1 | index.html                       | Found: 56 | Missing:  1 | Extras:  5\r\n[FAIL] Frame  2 | services.html                    | Found: 57 | Missing:  1 | Extras:  0\r\n[FAIL] Frame  3 | sourcing-blueprint.html          | Found: 50 | Missing:  1 | Extras:  0\r\n[PASS] Frame  4 | how-we-work.html                 | Found: 34 | Missing:  0 | Extras:  0\r\n[FAIL] Frame  5 | sample-blueprint.html            | Found: 43 | Missing:  1 | Extras:  0\r\n[PASS] Frame  6 | sample-blueprint-delivery.html   | Found: 43 | Missing:  0 | Extras:  0\r\n[PASS] Frame  7 | independence.html                | Found: 39 | Missing:  0 | Extras:  0\r\n[FAIL] Frame  8 | contact.html                     | Found: 36 | Missing:  2 | Extras:  2\r\n[PASS] Frame  9 | who-we-serve.html                | Found: 54 | Missing:  0 | Extras:  0\r\n[PASS] Frame 10 | stage-delivery-installation.html | Found: 61 | Missing:  0 | Extras:  0\r\n[FAIL] Frame 11 | insights.html                    | Found: 42 | Missing:  2 | Extras:  0\r\n[FAIL] Frame 12 | insight-article.html             | Found: 52 | Missing:  1 | Extras:  0\r\n[PASS] Frame 13 | about.html                       | Found: 36 | Missing:  0 | Extras:  0\r\n[FAIL] Frame 14 | quick-fit-check.html             | Found: 27 | Missing:  1 | Extras:  0\r\n[PASS] Frame 15 | diagnostic-intake.html           | Found: 24 | Missing:  0 | Extras:  0\r\n[FAIL] Frame 16 | booking-confirmation.html        | Found: 28 | Missing:  0 | Extras:  1\r\n[PASS] Frame 17 | privacy.html                     | Found: 26 | Missing:  0 | Extras:  0\r\nBIDIRECTIONAL AUDIT SUMMARY: 8/17 pages passed.\r"
+  },
+  "emDashes": {
+    "count": 0,
+    "files": []
+  }
+}

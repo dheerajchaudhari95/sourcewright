@@ -1,0 +1,66 @@
+=== SECTION C: SHARED COMPONENTS AND PAGE FURNITURE AUDIT ===
+
+C1: PAGE FURNITURE MATRIX
+| Page | Utility Bar | Header | Active Nav Item | Breadcrumb | Callout Banner | CTA Band | Footer | Furniture Status |
+|---|---|---|---|---|---|---|---|---|
+| index.html | No | No | (None) | No | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| services.html | No | No | (None) | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| sourcing-blueprint.html | No | No | (None) | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| how-we-work.html | No | No | (None) | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| sample-blueprint.html | No | No | (None) | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer, Missing expected Callout Banner) |
+| sample-blueprint-delivery.html | No | No | (None) | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer, Missing expected Callout Banner) |
+| independence.html | No | No | (None) | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| contact.html | No | No | (None) | Yes | No | No | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| who-we-serve.html | No | No | (None) | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| stage-delivery-installation.html | No | No | (None) | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| insights.html | No | No | All | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| insight-article.html | No | No | (None) | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| about.html | No | No | (None) | Yes | No | Yes | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| quick-fit-check.html | No | No | (None) | Yes | No | No | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| diagnostic-intake.html | No | No | 3 Capability and capacity(current) | No | No | No | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| booking-confirmation.html | No | No | (None) | No | No | No | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+| privacy.html | No | No | (None) | Yes | No | No | No | FAIL (Missing Utility Bar, Missing Header, Missing Footer) |
+
+C1 Deviations count: 17
+  - index.html: Missing Utility Bar, Missing Header, Missing Footer
+  - services.html: Missing Utility Bar, Missing Header, Missing Footer
+  - sourcing-blueprint.html: Missing Utility Bar, Missing Header, Missing Footer
+  - how-we-work.html: Missing Utility Bar, Missing Header, Missing Footer
+  - sample-blueprint.html: Missing Utility Bar, Missing Header, Missing Footer, Missing expected Callout Banner
+  - sample-blueprint-delivery.html: Missing Utility Bar, Missing Header, Missing Footer, Missing expected Callout Banner
+  - independence.html: Missing Utility Bar, Missing Header, Missing Footer
+  - contact.html: Missing Utility Bar, Missing Header, Missing Footer
+  - who-we-serve.html: Missing Utility Bar, Missing Header, Missing Footer
+  - stage-delivery-installation.html: Missing Utility Bar, Missing Header, Missing Footer
+  - insights.html: Missing Utility Bar, Missing Header, Missing Footer
+  - insight-article.html: Missing Utility Bar, Missing Header, Missing Footer
+  - about.html: Missing Utility Bar, Missing Header, Missing Footer
+  - quick-fit-check.html: Missing Utility Bar, Missing Header, Missing Footer
+  - diagnostic-intake.html: Missing Utility Bar, Missing Header, Missing Footer
+  - booking-confirmation.html: Missing Utility Bar, Missing Header, Missing Footer
+  - privacy.html: Missing Utility Bar, Missing Header, Missing Footer
+
+C2: HEADER & FOOTER MARKUP IDENTICALITY
+Header markup: identical across all pages (excluding active state class): YES (Identical)
+Footer markup: identical across all pages: YES (Identical)
+
+C3: REUSABLE COMPONENTS CONSISTENCY
+| Component | Pages Present | Shared CSS Classes Verified |
+|---|---|---|
+| Verdict Chip (icon + label) | stage-delivery-installation.html (3) | PASS |
+| Confidence Meter (3-segment + text) | None | PASS |
+| Stage Card | index.html (24), how-we-work.html (24), sample-blueprint.html (18) | PASS |
+| Content Card | index.html (8), services.html (6), sourcing-blueprint.html (9), how-we-work.html (6), sample-blueprint.html (5), sample-blueprint-delivery.html (11), independence.html (7), contact.html (3), who-we-serve.html (15), stage-delivery-installation.html (15), insights.html (1), about.html (4), quick-fit-check.html (2), diagnostic-intake.html (3), booking-confirmation.html (6) | PASS |
+| Stat Block | index.html (12), about.html (12) | PASS |
+| Quote Block | index.html (8), insight-article.html (1) | PASS |
+| Team Card | insight-article.html (1), about.html (2) | PASS |
+| Article Card | insights.html (12), insight-article.html (3) | PASS |
+| Form Fields with error state | contact.html (11), quick-fit-check.html (6), diagnostic-intake.html (11) | PASS |
+| Step Progress | None | PASS |
+| FAQ Item | services.html (25), sourcing-blueprint.html (17), independence.html (13), contact.html (13), stage-delivery-installation.html (4) | PASS |
+| Table Rows | services.html (1), sample-blueprint.html (1), sample-blueprint-delivery.html (1), insight-article.html (2) | PASS |
+
+C4: IMAGE PLACEHOLDERS & EXTERNAL MEDIA
+External image URLs found: 0
+
+Image placeholders found: 0

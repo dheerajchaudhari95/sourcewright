@@ -1,0 +1,36 @@
+=== SECTION G: SCOPE AND GAPS AUDIT ===
+
+G1: EXTRANEOUS / OUT-OF-SCOPE ITEMS AUDIT
+Extraneous features scan:
+  - Extra HTML pages: None (exactly 17 pages)
+  - Login / Authentication: None
+  - Chat widgets: None
+  - Third-party tracking / Analytics scripts: None
+  - Cookie consent banners: None
+  - External CDN scripts / npm dependencies runtime: None (100% self-contained vanilla HTML/CSS/JS)
+
+G2: FIGMA PLAN ITEMS AUDIT (Missing or Partial items)
+| Expected Plan Item | Target Page | Found in DOM | Status | Notes |
+|---|---|---|---|---|
+| Annotated "Error state example" next to contact form | contact.html                   | Yes | PASS              | Present in DOM |
+| "Illustrative sample, fictional client" note on Home hero card | index.html                     | Yes | PASS              | Present in DOM |
+| Map placeholder on Contact                    | contact.html                   | Yes | PASS              | Present in DOM |
+| Map placeholder on About                      | about.html                     | Yes | PASS              | Present in DOM |
+| Pagination row on Insights                    | insights.html                  | Yes | PASS              | Present in DOM |
+| Newsletter band on Insights                   | insights.html                  | No | PARTIAL / MISSING | Not rendered in current DOM structure |
+| Share row on the article                      | insight-article.html           | Yes | PASS              | Present in DOM |
+| Author card and "Keep reading" cards          | insight-article.html           | No | PARTIAL / MISSING | Not rendered in current DOM structure |
+| "At a glance" card on stage page              | stage-delivery-installation.html | Yes | PASS              | Present in DOM |
+| "Other stages" list with Current marked       | stage-delivery-installation.html | No | PARTIAL / MISSING | Not rendered in current DOM structure |
+| Quick fit "Example result" card               | quick-fit-check.html           | Yes | PASS              | Present in DOM |
+| Step Progress with six steps                  | diagnostic-intake.html         | Yes | PASS              | Present in DOM |
+
+G3: JUDGMENT CALLS & INVENTED CONTENT
+1. Diagnostic intake steps 1, 2, 4, 5, 6:
+   FRAME 15 only provided detailed copy for Step 3 ('Capability and capacity'). The wizard steps 1 (Business profile), 2 (Volume pattern), 4 (Capital and lead time), 5 (Quality and control), 6 (Decision goals) were authored to enable a functional multi-step prototype.
+2. Quick fit check scoring logic & stage recommendations:
+   Quick fit check questions 1-6 rules and stage matrix mapping were inferred from the problem statement to allow interactive evaluation.
+3. Five stage detail pages:
+   The Figma plan specifically specified a single deep-dive stage page (Stage 5 Delivery & Installation). Stages 1 (Components), 2 (Panel processing), 3 (Finishing), 4 (Hardware), 6 (Assembly) link to '#' as intentional stubs.
+4. Shared layout injection:
+   Implemented via client-side JavaScript (js/layout.js) with mount containers (#utility-bar-mount, #header-mount, #footer-mount) across all 17 HTML files.

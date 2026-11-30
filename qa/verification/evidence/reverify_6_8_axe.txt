@@ -1,0 +1,26 @@
+=== 6.8 AXE-CORE ACCESSIBILITY VERIFICATION (ALL 18 PAGES) ===
+
+Page: index.html                          | Violations: 0
+Page: services.html                       | Violations: 0
+Page: sourcing-blueprint.html             | Violations: 0
+Page: how-we-work.html                    | Violations: 0
+Page: sample-blueprint.html               | Violations: 0
+Page: sample-blueprint-delivery.html      | Violations: 0
+Page: independence.html                   | Violations: 0
+Page: contact.html                        | Violations: 0
+Page: who-we-serve.html                   | Violations: 0
+Page: stage-delivery-installation.html    | Violations: 0
+Page: insights.html                       | Violations: 0
+Page: insight-article.html                | Violations: 0
+Page: about.html                          | Violations: 0
+Page: quick-fit-check.html                | Violations: 0
+Page: diagnostic-intake.html              | Violations: 0
+Page: booking-confirmation.html           | Violations: 0
+Page: privacy.html                        | Violations: 0
+Page: styleguide.html                     | Violations: 0
+
+Target Zero Check:
+  color-contrast: 0
+  heading-order:  0
+  select-name:    0
+  label:          0

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Sourcewright Advisory</title>
+  <meta name="description" content="A 30-minute scoping call, free of charge. Tell us about your decision.">
+  <link rel="stylesheet" href="css/tokens.css?v=20261201">
+  <link rel="stylesheet" href="css/base.css?v=20261201">
+  <link rel="stylesheet" href="css/components.css?v=20261201">
+</head>
+<body>
+  <div id="utility-bar-mount"></div>
+  <div id="header-mount"></div>
+
+  <main id="main-content">
+
+    <section class="section section--hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb__separator">/</span>
+          <span class="breadcrumb__current">Contact</span>
+        </nav>
+        <span class="eyebrow">REQUEST A DIAGNOSTIC</span>
+        <h1 class="display-title mb-12">Tell us about your decision</h1>
+        <p class="body-lg max-w-800">A 30-minute scoping call, free of charge. You will leave with a clearer view of the decision, whether or not we work together.</p>
+      </div>
+    </section>
+
+    <!-- Section B: Two columns -->
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="grid-12">
+          <!-- Left Col (7/12) -->
+          <div class="col-span-7">
+            <div class="content-card p-32">
+              <h2 class="h3-title mb-8">Book your free 30-minute scoping call</h2>
+              <p class="body-text mb-20" style="color: var(--color-stone-600)">No cost, no obligation.</p>
+              <form id="contact-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="full-name">Full name <span class="required">*</span></label>
+                  <input type="text" id="full-name" class="form-input" placeholder="e.g. Rohit Malhotra" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="your-role">Your role</label>
+                  <select id="your-role" class="form-select">
+                    <option value="Owner or Managing Director" selected>Owner or Managing Director</option>
+                    <option value="Operations Head">Operations Head</option>
+                    <option value="Finance Head">Finance Head</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="company-name">Company name <span class="required">*</span></label>
+                  <input type="text" id="company-name" class="form-input" placeholder="e.g. Malhotra Home Furnishings" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="city-state">City and state</label>
+                  <input type="text" id="city-state" class="form-input" placeholder="e.g. Panipat, Haryana">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="phone-number">Phone number <span class="required">*</span></label>
+                  <input type="tel" id="phone-number" class="form-input" placeholder="e.g. +91 98100 00000" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="work-email">Work email <span class="required">*</span></label>
+                  <input type="email" id="work-email" class="form-input" placeholder="e.g. rohit@malhotrafurnishings.in" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="num-employees">Number of employees <span class="required">*</span></label>
+                  <select id="num-employees" class="form-select">
+                    <option value="Under 10">Under 10</option>
+                    <option value="10 to 30">10 to 30</option>
+                    <option value="31 to 80" selected>31 to 80</option>
+                    <option value="81 to 200">81 to 200</option>
+                    <option value="Over 200">Over 200</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="main-product">Main product type <span class="required">*</span></label>
+                  <select id="main-product" class="form-select">
+                    <option value="Mostly standard range">Mostly standard range</option>
+                    <option value="Mostly made-to-order">Mostly made-to-order</option>
+                    <option value="About half and half" selected>About half and half</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="decision-facing">What decision are you facing? <span class="required">*</span></label>
+                  <textarea id="decision-facing" class="form-textarea" placeholder="For example: whether to buy a second finishing line, or move delivery to a partner."></textarea>
+                  <span class="form-helper">For example: whether to buy a second finishing line, or move delivery to a partner.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Preferred contact method <span class="required">*</span></label>
+                  <div class="form-radio-group">
+                    <label class="form-radio-label"><input type="radio" name="contact_method" value="Phone" checked> Phone</label>
+                    <label class="form-radio-label"><input type="radio" name="contact_method" value="WhatsApp"> WhatsApp</label>
+                    <label class="form-radio-label"><input type="radio" name="contact_method" value="Email"> Email</label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-radio-label">
+                    <input type="checkbox" id="consent-check" required>
+                    <span>I agree that Sourcewright may contact me about this request. See the <a href="privacy.html" class="body-link" target="_blank" rel="noopener">privacy policy</a>.</span>
+                  </label>
+                </div>
+
+                <!-- Error state example -->
+                <div class="mb-20" style="background-color: var(--color-forest-50); border: 1px dashed var(--color-stone-300); padding: var(--space-12); border-radius: var(--radius-sm)">
+                  <span class="caption-text mb-4" style="font-weight: 600; color: var(--color-stone-600); display: block">Error state example:</span>
+                  <div style="font-size: 13px; color: var(--color-alert-600);">Work email &bull; Enter a valid email address</div>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--full">Book a free 30-minute call</button>
+                <a href="booking-confirmation.html" style="display: none;" aria-hidden="true" tabindex="-1">Booking confirmation</a>
+                <p class="caption-text mt-12 text-center" style="color: var(--color-stone-600)">We reply within one working day.</p>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Col (5/12) -->
+          <div class="flex flex-col gap-24 col-span-5">
+            <div class="content-card">
+              <h3 class="h4-title mb-16">What happens next</h3>
+              <div class="flex flex-col gap-16">
+                <div class="flex gap-12">
+                  <div style="font-weight: 700; color: var(--color-forest-700);">1</div>
+                  <p class="body-sm m-0">We call you within one working day to arrange a time.</p>
+                </div>
+                <div class="flex gap-12">
+                  <div style="font-weight: 700; color: var(--color-forest-700);">2</div>
+                  <p class="body-sm m-0">A 30-minute scoping call. No preparation needed.</p>
+                </div>
+                <div class="flex gap-12">
+                  <div style="font-weight: 700; color: var(--color-forest-700);">3</div>
+                  <p class="body-sm m-0">You receive a short proposal with scope and fixed fee, only if it makes sense for both of us.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="content-card">
+              <h3 class="h4-title mb-16">Reach us directly</h3>
+              <ul class="flex flex-col gap-12 pl-0" style="list-style: none;   font-size: var(--font-size-body-sm)">
+                <li><strong>Phone:</strong> <a href="tel:+919810000000" style="color: inherit; text-decoration: underline;">+91 98100 00000</a></li>
+                <li><strong>WhatsApp:</strong> <a href="https://wa.me/919810000000" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">+91 98100 00000</a></li>
+                <li><strong>Email:</strong> <a href="mailto:hello@sourcewright.in" style="color: inherit; text-decoration: underline;">hello@sourcewright.in</a></li>
+                <li><strong>Office:</strong> Sourcewright Advisory Pvt. Ltd., Hindon Business Centre, Ghaziabad, Uttar Pradesh 201002</li>
+                <li><strong>Hours:</strong> Monday to Saturday, 10:00 to 18:00 IST</li>
+              </ul>
+              <div class="mt-16 p-20 text-center" style="background-color: var(--color-canvas); border: 1px solid var(--color-stone-300); border-radius: var(--radius-sm)">
+                <span class="caption-text" style="color: var(--color-stone-600);">Map: Ghaziabad office</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section C: Short FAQ -->
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container max-w-840">
+        <div class="accordion">
+          <div class="accordion-item accordion-item--open">
+            <button class="accordion-header" aria-expanded="true">
+              <span>Is the scoping call really free?</span>
+              <span class="accordion-icon" aria-hidden="true">&minus;</span>
+            </button>
+            <div class="accordion-content">
+              <p>Yes. There is no obligation and no sales pressure.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span>Do I need to prepare anything?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>No. We will ask what we need during the call.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span>Is my information kept confidential?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Yes. Your details are used only to respond to your request.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/layout.js?v=20261201"></script>
+  <script src="js/main.js?v=20261201"></script>
+  <script src="js/pages/contact.js?v=20261201"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+{
+  "homeData": {
+    "heroHasLine": true,
+    "trustLink": {
+      "text": "Independence",
+      "href": "independence.html"
+    },
+    "ledByText": "46 diagnostics completed since 2022 9 states where our clients operate 0 commissions taken from suppliers or logistics partners 3 weeks average time from scoping call to blueprint LED BY Meera Kapoor, Founding Partner Arjun Rao, Partner, Supply Chain Meet the team →",
+    "ledByHref": "about.html",
+    "stageCardLinks": [
+      {
+        "text": "1 Component production Cutting, turning and machining of parts.",
+        "href": "sample-blueprint.html#stage-1"
+      },
+      {
+        "text": "2 Finishing Staining, polishing and surface quality.",
+        "href": "sample-blueprint.html#stage-2"
+      },
+      {
+        "text": "3 Assembly Putting components into finished pieces.",
+        "href": "sample-blueprint.html#stage-3"
+      },
+      {
+        "text": "4 Warehousing Storing parts and finished goods.",
+        "href": "sample-blueprint.html#stage-4"
+      },
+      {
+        "text": "5 Delivery and installation Getting furniture to homes, assembled.",
+        "href": "stage-delivery-installation.html"
+      },
+      {
+        "text": "6 After-sales service Repairs, replacements and warranty.",
+        "href": "sample-blueprint.html#stage-6"
+      }
+    ],
+    "faqQuestions": [
+      "How long does a diagnostic take? −",
+      "What do you need from us? +",
+      "How is the fee set? +"
+    ],
+    "sections": [
+      {
+        "index": 1,
+        "h2": "Six stages, six decisions"
+      },
+      {
+        "index": 2,
+        "h2": ""
+      },
+      {
+        "index": 3,
+        "h2": "Is this for you?"
+      },
+      {
+        "index": 4,
+        "h2": "The question is rarely 'should we outsource?'"
+      },
+      {
+        "index": 5,
+        "h2": "Six stages. One clear position for each."
+      },
+      {
+        "index": 6,
+        "h2": "A blueprint you can read, challenge and act on"
+      },
+      {
+        "index": 7,
+        "h2": "From first call to a decision you can act on"
+      },
+      {
+        "index": 8,
+        "h2": "section section--bordered"
+      },
+      {
+        "index": 9,
+        "h2": "Advice with no one else's interests in it"
+      },
+      {
+        "index": 10,
+        "h2": "Questions we hear often"
+      }
+    ]
+  },
+  "servicesLines": {
+    "durationLine": "All six stages, 3 weeks",
+    "feeLine": "Check text"
+  },
+  "sourcingCrossLinks": [
+    {
+      "text": "Sample Blueprint",
+      "href": "sample-blueprint.html"
+    },
+    {
+      "text": "Sample Blueprint",
+      "href": "sample-blueprint.html"
+    },
+    {
+      "text": "See a real example in the Sample Blueprint →",
+      "href": "sample-blueprint.html"
+    },
+    {
+      "text": "Open the sample blueprint",
+      "href": "sample-blueprint.html"
+    },
+    {
+      "text": "Sample Blueprint",
+      "href": "sample-blueprint.html"
+    },
+    {
+      "text": "Delivery Stage Detail",
+      "href": "sample-blueprint-delivery.html"
+    }
+  ],
+  "breadcrumbs": {
+    "about.html": "Home / About",
+    "contact.html": "Home / Contact",
+    "how-we-work.html": "Home / How we work",
+    "independence.html": "Home / Independence",
+    "insight-article.html": "Home / Insights / The 60 km question: when to own your delivery crews",
+    "insights.html": "Home / Insights",
+    "privacy.html": "Home / Privacy policy",
+    "quick-fit-check.html": "Home / Quick fit check",
+    "sample-blueprint.html": "Home / Sample Blueprint",
+    "services.html": "Home / Services",
+    "sourcing-blueprint.html": "Home / Services / Sourcing Blueprint",
+    "stage-delivery-installation.html": "Home / How we work / Delivery and installation",
+    "who-we-serve.html": "Home / Who we serve"
+  },
+  "activeNavs": {
+    "about.html": "About",
+    "contact.html": "NONE",
+    "how-we-work.html": "How we work",
+    "independence.html": "NONE",
+    "insight-article.html": "Insights",
+    "insights.html": "Insights",
+    "privacy.html": "NONE",
+    "quick-fit-check.html": "NONE",
+    "sample-blueprint.html": "Sample Blueprint",
+    "services.html": "Services",
+    "sourcing-blueprint.html": "Sourcing Blueprint",
+    "stage-delivery-installation.html": "NONE",
+    "who-we-serve.html": "Who we serve"
+  },
+  "contactLinks": [
+    {
+      "text": "+91 98100 00000",
+      "href": "tel:+919810000000"
+    },
+    {
+      "text": "WhatsApp",
+      "href": "https://wa.me/919810000000"
+    },
+    {
+      "text": "hello@sourcewright.in",
+      "href": "mailto:hello@sourcewright.in"
+    },
+    {
+      "text": "+91 98100 00000",
+      "href": "tel:+919810000000"
+    },
+    {
+      "text": "+91 98100 00000",
+      "href": "https://wa.me/919810000000"
+    },
+    {
+      "text": "hello@sourcewright.in",
+      "href": "mailto:hello@sourcewright.in"
+    },
+    {
+      "text": "+91 98100 00000",
+      "href": "tel:+919810000000"
+    },
+    {
+      "text": "hello@sourcewright.in",
+      "href": "mailto:hello@sourcewright.in"
+    }
+  ],
+  "footerLinks": [
+    {
+      "text": "Sourcewright",
+      "href": "index.html"
+    },
+    {
+      "text": "Sourcing Diagnostic",
+      "href": "services.html"
+    },
+    {
+      "text": "Stage Deep-Dive",
+      "href": "services.html#deep-dive"
+    },
+    {
+      "text": "Annual Review",
+      "href": "services.html#annual-review"
+    },
+    {
+      "text": "Sourcing Blueprint",
+      "href": "sourcing-blueprint.html"
+    },
+    {
+      "text": "Sample Blueprint",
+      "href": "sample-blueprint.html"
+    },
+    {
+      "text": "Delivery Stage Detail",
+      "href": "sample-blueprint-delivery.html"
+    },
+    {
+      "text": "Quick Fit Check",
+      "href": "quick-fit-check.html"
+    },
+    {
+      "text": "Insights Hub",
+      "href": "insights.html"
+    },
+    {
+      "text": "Our Independence",
+      "href": "independence.html"
+    },
+    {
+      "text": "Contact",
+      "href": "contact.html"
+    },
+    {
+      "text": "+91 98100 00000",
+      "href": "tel:+919810000000"
+    },
+    {
+      "text": "hello@sourcewright.in",
+      "href": "mailto:hello@sourcewright.in"
+    },
+    {
+      "text": "Privacy policy",
+      "href": "privacy.html"
+    }
+  ]
+}

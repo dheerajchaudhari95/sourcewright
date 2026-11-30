@@ -1,0 +1,132 @@
+=== TASK 2: INLINE STYLES BREAKDOWN & REASONS ===
+
+Counts per page:
+Page                               Before    After     Reduction
+-----------------------------------------------------------------
+index.html                         68        46        22
+services.html                      67        55        12
+sourcing-blueprint.html            42        21        21
+how-we-work.html                   34        19        15
+sample-blueprint.html              79        50        29
+sample-blueprint-delivery.html     54        40        14
+independence.html                  31        19        12
+contact.html                       28        12        16
+who-we-serve.html                  58        28        30
+stage-delivery-installation.html   81        51        30
+insights.html                      48        42        6
+insight-article.html               60        42        18
+about.html                         34        19        15
+quick-fit-check.html               43        22        21
+diagnostic-intake.html             54        29        25
+booking-confirmation.html          36        18        18
+privacy.html                       26        11        15
+styleguide.html                    74        47        27
+-----------------------------------------------------------------
+TOTALS:                            917       571       346 (37.7% reduction)
+
+Remaining Inline Styles by Page and Technical Reason:
+
+Page: index.html (46 remaining styles)
+  - Section / Card Background Color: 8 instances
+  - Specific Text / Accent Color: 16 instances
+  - Interactive Cursor Affordance: 5 instances
+  - Typography Accent / Serif Font: 17 instances
+
+Page: services.html (55 remaining styles)
+  - Section / Card Background Color: 3 instances
+  - Specific Text / Accent Color: 3 instances
+  - Card Border / Radius / Shadow: 1 instances
+  - Typography Accent / Serif Font: 48 instances
+
+Page: sourcing-blueprint.html (21 remaining styles)
+  - Section / Card Background Color: 4 instances
+  - Specific Text / Accent Color: 8 instances
+  - Typography Accent / Serif Font: 9 instances
+
+Page: how-we-work.html (19 remaining styles)
+  - Section / Card Background Color: 4 instances
+  - Specific Text / Accent Color: 6 instances
+  - Card Border / Radius / Shadow: 3 instances
+  - Typography Accent / Serif Font: 6 instances
+
+Page: sample-blueprint.html (50 remaining styles)
+  - Section / Card Background Color: 5 instances
+  - Specific Text / Accent Color: 11 instances
+  - Card Border / Radius / Shadow: 1 instances
+  - Interactive Cursor Affordance: 5 instances
+  - Typography Accent / Serif Font: 28 instances
+
+Page: sample-blueprint-delivery.html (40 remaining styles)
+  - Section / Card Background Color: 5 instances
+  - Specific Text / Accent Color: 6 instances
+  - Card Border / Radius / Shadow: 2 instances
+  - Typography Accent / Serif Font: 27 instances
+
+Page: independence.html (19 remaining styles)
+  - Section / Card Background Color: 6 instances
+  - Specific Text / Accent Color: 5 instances
+  - Typography Accent / Serif Font: 8 instances
+
+Page: contact.html (12 remaining styles)
+  - Section / Card Background Color: 3 instances
+  - Specific Text / Accent Color: 7 instances
+  - Display Hidden State: 1 instances
+  - Typography Accent / Serif Font: 1 instances
+
+Page: who-we-serve.html (28 remaining styles)
+  - Section / Card Background Color: 2 instances
+  - Specific Text / Accent Color: 13 instances
+  - Typography Accent / Serif Font: 13 instances
+
+Page: stage-delivery-installation.html (51 remaining styles)
+  - Section / Card Background Color: 25 instances
+  - Specific Text / Accent Color: 14 instances
+  - Typography Accent / Serif Font: 12 instances
+
+Page: insights.html (42 remaining styles)
+  - Section / Card Background Color: 7 instances
+  - Specific Text / Accent Color: 15 instances
+  - Interactive Cursor Affordance: 9 instances
+  - Typography Accent / Serif Font: 11 instances
+
+Page: insight-article.html (42 remaining styles)
+  - Section / Card Background Color: 9 instances
+  - Specific Text / Accent Color: 17 instances
+  - Interactive Cursor Affordance: 3 instances
+  - Typography Accent / Serif Font: 13 instances
+
+Page: about.html (19 remaining styles)
+  - Section / Card Background Color: 4 instances
+  - Specific Text / Accent Color: 12 instances
+  - Typography Accent / Serif Font: 3 instances
+
+Page: quick-fit-check.html (22 remaining styles)
+  - Section / Card Background Color: 3 instances
+  - Specific Text / Accent Color: 10 instances
+  - Display Hidden State: 1 instances
+  - Typography Accent / Serif Font: 8 instances
+
+Page: diagnostic-intake.html (29 remaining styles)
+  - Section / Card Background Color: 2 instances
+  - Specific Text / Accent Color: 4 instances
+  - Display Hidden State: 5 instances
+  - Interactive Cursor Affordance: 6 instances
+  - Typography Accent / Serif Font: 12 instances
+
+Page: booking-confirmation.html (18 remaining styles)
+  - Section / Card Background Color: 5 instances
+  - Specific Text / Accent Color: 9 instances
+  - Card Border / Radius / Shadow: 2 instances
+  - Typography Accent / Serif Font: 2 instances
+
+Page: privacy.html (11 remaining styles)
+  - Section / Card Background Color: 1 instances
+  - Specific Text / Accent Color: 2 instances
+  - Typography Accent / Serif Font: 8 instances
+
+Page: styleguide.html (47 remaining styles)
+  - Specific Text / Accent Color: 13 instances
+  - Card Border / Radius / Shadow: 2 instances
+  - Interactive Cursor Affordance: 1 instances
+  - Typography Accent / Serif Font: 17 instances
+  - Swatch Color Demo (Styleguide): 14 instances

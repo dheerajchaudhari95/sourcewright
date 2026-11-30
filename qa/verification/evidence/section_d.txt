@@ -1,0 +1,79 @@
+=== SECTION D: DESIGN SYSTEM FIDELITY AUDIT ===
+
+D1: DESIGN TOKENS AUDIT (tokens.css vs Canonical Specifications)
+| Token Name | Expected Value | Actual Value in tokens.css | Match Status |
+|---|---|---|---|
+| --color-ink-900 | #14201C | #14201C | PASS |
+| --color-forest-700 | #12372F | #12372F | PASS |
+| --color-forest-50 | #E9F0ED | #E9F0ED | PASS |
+| --color-teak-600 | #A65A22 | #A65A22 | PASS |
+| --color-teak-50 | #F7EBDD | #F7EBDD | PASS |
+| --color-slate-700 | #2F4A6B | #2F4A6B | PASS |
+| --color-slate-50 | #E8EDF3 | #E8EDF3 | PASS |
+| --color-canvas | #F7F4EE | #F7F4EE | PASS |
+| --color-white | #FFFFFF | #FFFFFF | PASS |
+| --color-stone-600 | #5B6460 | #5B6460 | PASS |
+| --color-stone-300 | #D9D4C9 | #D9D4C9 | PASS |
+| --color-alert-600 | #A33A2A | #A33A2A | PASS |
+| --color-focus | #1F6FEB | #1F6FEB | PASS |
+
+D2: HARDCODED COLORS AUDIT (CSS files & Inline Styles)
+In css/base.css: 0 raw color values found: 
+In css/components.css: 12 raw color values found: #A3ACA7, #0c2721, #A3ACA7, #A3ACA7, #C0C8C4, #8C9691, #7A8480, rgba(255, 255, 255, 0.1), rgba(20, 32, 28, 0.04), rgba(255, 255, 255, 0.1)...
+
+D3: FONTS AUDIT
+Google Fonts links in index.html: None (No external Google Fonts link)
+Font family definitions in CSS:
+  font-family: var(--font-sans);
+  font-family: var(--font-serif);
+  font-family: var(--font-serif);
+  font-family: var(--font-serif);
+  font-family: var(--font-serif);
+  font-family: var(--font-serif);
+  font-family: var(--font-serif);
+  font-family: var(--font-sans);
+
+D4: TYPE SCALE & SPACING (Home page computed styles at 1440px and 390px)
+--- Viewport: 1440px ---
+  Display:   N/A
+  H1:        48px / 55.2px
+  H2:        18px / 25.2px
+  H3:        18px / 25.2px
+  Body:      18px / 27.9px
+  Eyebrow:   11px / 14.3px (uppercase)
+--- Viewport: 390px ---
+  Display:   N/A
+  H1:        28px / 32.2px
+  H2:        18px / 25.2px
+  H3:        18px / 25.2px
+  Body:      18px / 27.9px
+  Eyebrow:   11px / 14.3px (uppercase)
+
+D5: GRID & CONTAINER AUDIT
+At 1440px: Container max-width: 1200px, actual width: 1200px. Section padding: top=48px, bottom=48px
+At 390px: Section padding: top=48px, bottom=48px
+
+D6: DESIGN SYSTEM BOARD CHECK
+Dedicated design system board page: MISSING (No dedicated board file found in prototype root)
+
+D7: INLINE STYLES AUDIT
+| Page | Inline Style Count | Examples |
+|---|---|---|
+| index.html | 62 | style='grid-column: span 7;'; style='margin-bottom: var(--space-20);' |
+| services.html | 67 | style='margin-bottom: var(--space-16);'; style='max-width: 800px;' |
+| sourcing-blueprint.html | 42 | style='align-items: center; margin-top: var(--space-12);'; style='margin-bottom: var(--space-16);' |
+| how-we-work.html | 34 | style='margin-bottom: var(--space-16);'; style='max-width: 800px;' |
+| sample-blueprint.html | 71 | style='display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-16); margin-top: var(--space-12);'; style='margin-bottom: var(--space-8);' |
+| sample-blueprint-delivery.html | 54 | style='display: flex; align-items: baseline; gap: var(--space-16); flex-wrap: wrap; margin-bottom: var(--space-8);'; style='margin-bottom: 0;' |
+| independence.html | 31 | style='margin-bottom: var(--space-16);'; style='max-width: 820px;' |
+| contact.html | 27 | style='margin-bottom: var(--space-12);'; style='max-width: 800px;' |
+| who-we-serve.html | 58 | style='margin-bottom: var(--space-16);'; style='max-width: 800px;' |
+| stage-delivery-installation.html | 94 | style='background-color: var(--color-white);'; style='align-items: start; margin-top: var(--space-12);' |
+| insights.html | 41 | style='margin-bottom: var(--space-16);'; style='max-width: 800px;' |
+| insight-article.html | 60 | style='margin-bottom: var(--space-16); max-width: 900px;'; style='display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-16); margin-bottom: var(--space-24);' |
+| about.html | 34 | style='margin-bottom: var(--space-16);'; style='max-width: 800px;' |
+| quick-fit-check.html | 42 | style='margin-bottom: var(--space-16);'; style='max-width: 800px;' |
+| diagnostic-intake.html | 54 | style='margin-bottom: var(--space-8);'; style='max-width: 800px;' |
+| booking-confirmation.html | 36 | style='text-align: center;'; style='max-width: 720px;' |
+| privacy.html | 26 | style='margin-bottom: var(--space-8);'; style='color: var(--color-stone-600);' |
+Total inline styles across prototype: 833

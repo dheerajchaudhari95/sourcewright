@@ -1,0 +1,9 @@
+FRAME 16: "Booking confirmation - Desktop 1440" (active nav: none)
+
+
+Section A, Hero (white). Centered 720px column: a large check icon in a forest-50 circle, Eyebrow "REQUEST RECEIVED", H1 "Thank you, we have your request". Body L: "Rohit, we will call you within one working day to arrange a 30-minute scoping call." Beneath: a small card "Your reference" "SW-2026-0142" and "Sent to rohit@malhotrafurnishings.in".
+Section B, What happens next (canvas). H2 "What happens next". Three horizontal steps: "1 Within one working day" "We call to agree a time for your scoping call."; "2 Scoping call, 30 minutes" "We talk through your products, channels and the decision in front of you."; "3 Proposal, if it makes sense" "You receive a short scope and a fixed fee. There is no obligation."
+Section C, Prepare (white). Two columns. Left H2 "Helpful to have on hand". Checklist: "A rough split of standard and made-to-order products", "Monthly order volumes, roughly", "The main regions you sell and deliver to", "Any supplier or partner quotes you are weighing". Right: a callout card (forest-50) "No data? That is fine." with "We will work with what you have and mark any verdict that needs more data as lower confidence."
+Section D, While you wait (canvas). H2 "While you wait". Two outlined cards with a text link each: "See a sample blueprint" "Read how a fictional client's six stages were assessed." link "Open the sample blueprint"; "How we work" "The three checks behind every verdict." link "Read the method".
+Section E, Contact (white). Single row: "Need to change something? Call +91 98100 00000, message on WhatsApp, or email hello@sourcewright.in."
+

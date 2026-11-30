@@ -1,0 +1,8 @@
+=== 6.6 CONTACT FORM & CONFIRMATION VERIFICATION ===
+
+Empty submit error count: 6, sample message: "This field is required"
+Invalid email error message: "Enter a valid email address"
+Valid submit redirected to: http://127.0.0.1:51866/booking-confirmation.html
+Personalized body: "Vikram, we will call you within one working day to arrange a 30-minute scoping call."
+Personalized email: "Sent to vikram@singhaniabespoke.in"
+Direct booking-confirmation default body: "Rohit, we will call you within one working day to arrange a 30-minute scoping call."

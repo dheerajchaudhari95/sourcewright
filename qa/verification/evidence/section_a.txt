@@ -1,0 +1,76 @@
+=== SECTION A: PAGE INVENTORY, REACHABILITY & LINK AUDIT ===
+
+A1: PAGE INVENTORY
+Total expected pages: 17
+HTML files found in prototype dir: 17
+Extra HTML files: None
+
+| Page File | Exists | Status | H1 Count | H1 Text | Title | Meta Description | Console Errors | Failed Requests |
+|---|---|---|---|---|---|---|---|---|
+| index.html | Yes | 200 | 1 | Know what to make, what to buy, and what to share. Stage by stage. | Home | Sourcewright Advisory | Know what to make, what to buy, and what to share. Stage by stage. | 1 | 0 |
+| services.html | Yes | 200 | 1 | Three ways to work with us | Services | Sourcewright Advisory | Start with a diagnostic across all six stages. Three ways to work with us. | 0 | 0 |
+| sourcing-blueprint.html | Yes | 200 | 1 | A clear position on every stage of your operation | Sourcing Blueprint | Sourcewright Advisory | A clear position on every stage of your operation. The Sourcing Blueprint. | 0 | 0 |
+| how-we-work.html | Yes | 200 | 1 | How we decide, and how you can check our work | How We Work | Sourcewright Advisory | How we decide, and how you can check our work. | 0 | 0 |
+| sample-blueprint.html | Yes | 200 | 1 | Kalyan Woodcraft Pvt. Ltd., Saharanpur | Sample Blueprint | Sourcewright Advisory | Kalyan Woodcraft Pvt. Ltd., Saharanpur. Sample Sourcing Blueprint. | 0 | 0 |
+| sample-blueprint-delivery.html | Yes | 200 | 1 | Delivery and installation | Sample Stage Detail - Delivery and Installation | Sourcewright Advisory | Stage 5 of 6 Delivery and installation for Kalyan Woodcraft. | 0 | 0 |
+| independence.html | Yes | 200 | 1 | Advice with no one else's interests in it | Independence | Sourcewright Advisory | Advice with no one else's interests in it. Our commitments and terms. | 0 | 0 |
+| contact.html | Yes | 200 | 1 | Tell us about your decision | Contact | Sourcewright Advisory | A 30-minute scoping call, free of charge. Tell us about your decision. | 0 | 0 |
+| who-we-serve.html | Yes | 200 | 1 | Built for furniture makers deciding how to grow | Who We Serve | Sourcewright Advisory | Built for furniture makers deciding how to grow. Four kinds of business we see most. | 0 | 0 |
+| stage-delivery-installation.html | Yes | 200 | 1 | Delivery and installation: make, buy or hybrid? | Delivery and installation: make, buy or hybrid? | Sourcewright Advisory | For many furniture makers, this is where cost, damage and customer trust meet. | 0 | 0 |
+| insights.html | Yes | 200 | 1 | Practical thinking on make, buy and hybrid | Insights Hub | Sourcewright Advisory | Practical thinking on make, buy and hybrid for furniture makers. | 0 | 0 |
+| insight-article.html | Yes | 200 | 1 | The 60 km question: when to own your delivery crews | The 60 km question: when to own your delivery crews | Sourcewright Advisory | Why distance matters more than volume. Article by Arjun Rao. | 0 | 0 |
+| about.html | Yes | 200 | 1 | A small team with a narrow focus | About | Sourcewright Advisory | A small team with a narrow focus. Learn about Sourcewright Advisory. | 0 | 0 |
+| quick-fit-check.html | Yes | 200 | 1 | Is a diagnostic right for you? | Is a diagnostic right for you? | Sourcewright Advisory | Quick fit check: six questions to see if a diagnostic is right for you. | 0 | 0 |
+| diagnostic-intake.html | Yes | 200 | 1 | Capability and capacity | Diagnostic Intake | Sourcewright Advisory | Capability and capacity. Step 3 of 6. | 0 | 0 |
+| booking-confirmation.html | Yes | 200 | 1 | Thank you, we have your request | Booking Confirmed | Sourcewright Advisory | Thank you, we have your request. Scoping call requested. | 0 | 0 |
+| privacy.html | Yes | 200 | 1 | Privacy policy | Privacy Policy | Sourcewright Advisory | Sourcewright Advisory Pvt. Ltd. Privacy policy. Last updated 1 October 2026. | 0 | 0 |
+
+A2: REACHABILITY & ORPHAN CHECK
+| Page | Distance from Home (clicks) | Incoming Links From | Reachable <= 3 clicks |
+|---|---|---|---|
+| index.html | 0 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| services.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| sourcing-blueprint.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| how-we-work.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| sample-blueprint.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| sample-blueprint-delivery.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| independence.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| contact.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| who-we-serve.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| stage-delivery-installation.html | UNREACHABLE | None | FAIL |
+| insights.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| insight-article.html | 2 | insights.html | PASS |
+| about.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| quick-fit-check.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+| diagnostic-intake.html | UNREACHABLE | None | FAIL |
+| booking-confirmation.html | UNREACHABLE | None | FAIL |
+| privacy.html | 1 | index.html, services.html, sourcing-blueprint.html, how-we-work.html, sample-blueprint.html, sample-blueprint-delivery.html, independence.html, contact.html, who-we-serve.html, stage-delivery-installation.html, insights.html, insight-article.html, about.html, quick-fit-check.html, diagnostic-intake.html, booking-confirmation.html, privacy.html | PASS |
+
+Orphan pages (no incoming links): stage-delivery-installation.html, diagnostic-intake.html, booking-confirmation.html
+
+A3: LINK AUDIT
+Total links crawled: 709
+Broken links count: 0
+  No broken internal links found.
+Hash '#' links count: 19
+  - Intentional stage stubs (#): 6
+    * from insights.html: text="Total cost is not the quote: a worked example for finishing"
+    * from insights.html: text="Hybrid is not a compromise: how to split a stage"
+    * from insights.html: text="Why finishing is rarely the stage to outsource first"
+    * from insight-article.html: text="Why delivery is the stage furniture makers underestimate"
+    * from insight-article.html: text="Hybrid is not a compromise: how to split a stage"
+    * from insight-article.html: text="Total cost is not the quote: a worked example for finishing"
+  - Other/accidental hash links (#): 13
+    * from insights.html: text="How to read a supplier quote for turned components" href="#"
+    * from insights.html: text="Signs your warehouse is costing more than it earns" href="#"
+    * from insight-article.html: text="Why distance matters more than volume" href="#why-distance-matters"
+    * from insight-article.html: text="What a delivery crew really costs" href="#what-delivery-costs"
+    * from insight-article.html: text="Finding your own radius" href="#finding-your-radius"
+    * from insight-article.html: text="When to revisit" href="#when-to-revisit"
+    * from privacy.html: text="1 Who we are" href="#p-1"
+    * from privacy.html: text="2 What we collect" href="#p-2"
+    * from privacy.html: text="3 How we use it" href="#p-3"
+    * from privacy.html: text="4 Who we share it with" href="#p-4"
+    * from privacy.html: text="5 How long we keep it" href="#p-5"
+    * from privacy.html: text="6 Your rights" href="#p-6"
+    * from privacy.html: text="7 Contact" href="#p-7"

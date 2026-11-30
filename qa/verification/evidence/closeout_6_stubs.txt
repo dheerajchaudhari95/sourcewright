@@ -1,0 +1,58 @@
+=== TASK 6: STUBS & ARIA-DISABLED INVENTORY ===
+
+Page: index.html
+  aria-disabled="true" elements (5):
+    - <div> "1" [title=Coming soon]
+    - <div> "2" [title=Coming soon]
+    - <div> "3" [title=Coming soon]
+    - <div> "4" [title=Coming soon]
+    - <div> "6" [title=Coming soon]
+
+Page: sample-blueprint.html
+  aria-disabled="true" elements (5):
+    - <div> "STAGE 01" [title=Coming soon]
+    - <div> "STAGE 02" [title=Coming soon]
+    - <div> "STAGE 03" [title=Coming soon]
+    - <div> "STAGE 04" [title=Coming soon]
+    - <div> "STAGE 06" [title=Coming soon]
+
+Page: insights.html
+  href="#" links (5):
+    - "Total cost is not the quote: a worked example for finishing" [aria-disabled=true, title=Coming soon]
+    - "How to read a supplier quote for turned components" [aria-disabled=true, title=Coming soon]
+    - "Signs your warehouse is costing more than it earns" [aria-disabled=true, title=Coming soon]
+    - "Hybrid is not a compromise: how to split a stage" [aria-disabled=true, title=Coming soon]
+    - "Why finishing is rarely the stage to outsource first" [aria-disabled=true, title=Coming soon]
+  aria-disabled="true" elements (8):
+    - <a> "Total cost is not the quote: a worked example for finishing" [title=Coming soon]
+    - <a> "How to read a supplier quote for turned components" [title=Coming soon]
+    - <a> "Signs your warehouse is costing more than it earns" [title=Coming soon]
+    - <a> "Hybrid is not a compromise: how to split a stage" [title=Coming soon]
+    - <a> "Why finishing is rarely the stage to outsource first" [title=Coming soon]
+    - <button> "Previous" [title=null]
+    - <button> "2" [title=null]
+    - <button> "Next" [title=null]
+
+Page: insight-article.html
+  href="#" links (3):
+    - "Why delivery is the stage furniture makers underestimate" [aria-disabled=true, title=Coming soon]
+    - "Hybrid is not a compromise: how to split a stage" [aria-disabled=true, title=Coming soon]
+    - "Total cost is not the quote: a worked example for finishing" [aria-disabled=true, title=Coming soon]
+  aria-disabled="true" elements (6):
+    - <div> "Delivery" [title=Coming soon]
+    - <a> "Why delivery is the stage furniture makers underestimate" [title=Coming soon]
+    - <div> "Decisions" [title=Coming soon]
+    - <a> "Hybrid is not a compromise: how to split a stage" [title=Coming soon]
+    - <div> "Costing" [title=Coming soon]
+    - <a> "Total cost is not the quote: a worked example for finishing" [title=Coming soon]
+
+Page: styleguide.html
+  href="#" links (2):
+    - "Primary Button" [aria-disabled=null, title=null]
+    - "Secondary Button" [aria-disabled=null, title=null]
+
+TOTALS:
+  Total href="#" links across prototype: 10
+  Total aria-disabled="true" elements across prototype: 24
+
+Reconciliation with A4 ("exactly 10"): The 10 href="#" links comprise 5 unbuilt articles on insights.html, 3 unbuilt articles on insight-article.html, and 2 component state buttons on styleguide.html. Stage cards 1, 2, 3, 4, 6 on index.html and sample-blueprint.html are <div aria-disabled="true"> containers rather than <a> links.

@@ -1,0 +1,143 @@
+=== SECTION H: ACCESSIBILITY AND TECHNICAL BASICS AUDIT ===
+
+H2: COLOR CONTRAST RATIO AUDIT (WCAG AA threshold: 4.5 for normal text, 3.0 for large text)
+| Color Pair Description | Foreground | Background | Contrast Ratio | WCAG AA Normal Text (4.5) | WCAG AA Large Text (3.0) |
+|---|---|---|---|---|---|
+| Body text (ink-900 #14201C) on canvas (#F7F4EE) | #14201C | #F7F4EE | 15.27:1 | PASS | PASS |
+| Secondary text (stone-600 #5B6460) on canvas (#F7F4EE) | #5B6460 | #F7F4EE | 5.57:1 | PASS | PASS |
+| White text (#FFFFFF) on forest-700 (#12372F) | #FFFFFF | #12372F | 13.02:1 | PASS | PASS |
+| Teak text (teak-600 #A65A22) on canvas (#F7F4EE) | #A65A22 | #F7F4EE | 4.66:1 | PASS | PASS |
+| Verdict Make text (forest-700 #12372F) on forest-50 (#E9F0ED) | #12372F | #E9F0ED | 11.25:1 | PASS | PASS |
+| Verdict Buy text (slate-700 #2F4A6B) on slate-50 (#E8EDF3) | #2F4A6B | #E8EDF3 | 7.71:1 | PASS | PASS |
+| Verdict Hybrid text (teak-600 #A65A22) on teak-50 (#F7EBDD) | #A65A22 | #F7EBDD | 4.35:1 | FAIL | PASS |
+
+H1: AUTOMATED ACCESSIBILITY AUDIT (Axe-core, Heading Order, Labels, Alt text, ARIA)
+| Page | H1 Count | Skipped Heading Levels | Unlabeled Inputs | Images Missing Alt | ARIA Expanded Used | Axe Violations |
+|---|---|---|---|---|---|---|
+| index.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 1 | 3 types (7 nodes) |
+| services.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 7 | 3 types (6 nodes) |
+| sourcing-blueprint.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 5 | 3 types (7 nodes) |
+| how-we-work.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 1 | 3 types (6 nodes) |
+| sample-blueprint.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 1 | 3 types (6 nodes) |
+| sample-blueprint-delivery.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 1 | 3 types (6 nodes) |
+| independence.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 4 | 3 types (6 nodes) |
+| contact.html | 1 | None | 0 | 0 | 4 | 2 types (5 nodes) |
+| who-we-serve.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 1 | 3 types (6 nodes) |
+| stage-delivery-installation.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 1 | 3 types (7 nodes) |
+| insights.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 1 | 3 types (7 nodes) |
+| insight-article.html | 1 | H1 -> H3 ("On this page"), H2 -> H4 ("SERVICES") | 0 | 0 | 1 | 3 types (7 nodes) |
+| about.html | 1 | H2 -> H4 ("SERVICES") | 0 | 0 | 1 | 3 types (6 nodes) |
+| quick-fit-check.html | 1 | None | 0 | 0 | 1 | 2 types (5 nodes) |
+| diagnostic-intake.html | 1 | H1 -> H4 ("Need help?") | 9 | 0 | 1 | 4 types (12 nodes) |
+| booking-confirmation.html | 1 | None | 0 | 0 | 1 | 2 types (5 nodes) |
+| privacy.html | 1 | H1 -> H3 ("On this page"), H2 -> H4 ("SERVICES") | 0 | 0 | 1 | 3 types (7 nodes) |
+
+Summary of Axe-core violations by rule:
+  - color-contrast: 21 element instances
+  - heading-order: 16 element instances
+  - region: 68 element instances
+  - select-name: 6 element instances
+
+H3: LOCAL FILE:// PROTOCOL BEHAVIOR AUDIT
+Opening via file:// protocol directly:
+  - Page loaded: Yes
+  - Layout injection: Utility=true, Header=true, Footer=true
+  - Note: In standard browsers, fetch/ES modules or certain cross-origin local resources might be restricted depending on security settings. Because Sourcewright uses standard vanilla JS scripts (<script src="js/layout.js">), layout mounts cleanly!
+
+H4: EXTERNAL REQUESTS & OFFLINE RESILIENCE AUDIT
+External URLs referenced in index.html: None
+External font or script dependencies: NONE. All CSS, JavaScript, and fonts are self-contained.
+Offline Resilience: The site operates completely offline with zero broken styles or scripts.
+
+H5: PROJECT FILE TREE & INVENTORY AUDIT
+Prototype Directory: d:\DPM\sourcewright-prototype
+Total size: 2871.2 KB
+Files:
+  - about.html (8.3 KB)
+  - booking-confirmation.html (6.6 KB)
+  - build_prototype.py (16.6 KB)
+  - check_prototype.py (2.5 KB)
+  - contact.html (11.3 KB)
+  [DIR] css/
+    - base.css (5.3 KB)
+    - components.css (20.2 KB)
+    - tokens.css (1.7 KB)
+  - diagnostic-intake.html (16.3 KB)
+  - generate_all.py (47.4 KB)
+  - generate_part2.py (30.9 KB)
+  - how-we-work.html (10.8 KB)
+  - independence.html (9.3 KB)
+  - index.html (17.1 KB)
+  - insight-article.html (14.1 KB)
+  - insights.html (9.6 KB)
+  [DIR] js/
+    - layout.js (7.7 KB)
+    - main.js (2.4 KB)
+    [DIR] pages/
+      - booking-confirmation.js (0.9 KB)
+      - contact.js (2.3 KB)
+      - diagnostic-intake.js (1.6 KB)
+      - insight-article.js (1.3 KB)
+      - insights.js (1.9 KB)
+      - quick-fit-check.js (3.4 KB)
+  - privacy.html (5.3 KB)
+  [DIR] qa/
+    - about-desktop-1440.png (64.4 KB)
+    - about-mobile-390.png (63.0 KB)
+    - booking-confirmation-desktop-1440.png (46.2 KB)
+    - booking-confirmation-mobile-390.png (43.8 KB)
+    - contact-desktop-1440.png (62.5 KB)
+    - contact-mobile-390.png (58.1 KB)
+    - diagnostic-intake-desktop-1440.png (52.2 KB)
+    - diagnostic-intake-mobile-390.png (49.3 KB)
+    - how-we-work-desktop-1440.png (76.2 KB)
+    - how-we-work-mobile-390.png (76.6 KB)
+    - independence-desktop-1440.png (70.4 KB)
+    - independence-mobile-390.png (64.8 KB)
+    - index-desktop-1440.png (100.7 KB)
+    - index-mobile-390.png (102.7 KB)
+    - insight-article-1024.png (14.9 KB)
+    - insight-article-1440.png (22.4 KB)
+    - insight-article-390.png (11.3 KB)
+    - insight-article-desktop-1440.png (108.7 KB)
+    - insight-article-mobile-390.png (85.6 KB)
+    - insights-desktop-1440.png (54.8 KB)
+    - insights-mobile-390.png (54.5 KB)
+    - privacy-1024.png (15.2 KB)
+    - privacy-1440.png (24.4 KB)
+    - privacy-390.png (11.7 KB)
+    - privacy-desktop-1440.png (60.5 KB)
+    - privacy-mobile-390.png (44.8 KB)
+    - quick-fit-check-desktop-1440.png (54.1 KB)
+    - quick-fit-check-mobile-390.png (49.6 KB)
+    - sample-blueprint-delivery-desktop-1440.png (67.4 KB)
+    - sample-blueprint-delivery-mobile-390.png (68.5 KB)
+    - sample-blueprint-desktop-1440.png (75.3 KB)
+    - sample-blueprint-mobile-390.png (75.7 KB)
+    - services-desktop-1440.png (81.4 KB)
+    - services-mobile-390.png (79.2 KB)
+    - sourcing-blueprint-desktop-1440.png (85.4 KB)
+    - sourcing-blueprint-mobile-390.png (87.3 KB)
+    - stage-delivery-installation-desktop-1440.png (98.0 KB)
+    - stage-delivery-installation-mobile-390.png (96.0 KB)
+    - who-we-serve-desktop-1440.png (79.1 KB)
+    - who-we-serve-mobile-390.png (80.9 KB)
+  - quick-fit-check.html (10.2 KB)
+  - README.md (9.0 KB)
+  - sample-blueprint-delivery.html (10.7 KB)
+  - sample-blueprint.html (13.9 KB)
+  - services.html (13.7 KB)
+  - sourcing-blueprint.html (12.2 KB)
+  - stage-delivery-installation.html (16.5 KB)
+  - test_server.py (1.5 KB)
+  - who-we-serve.html (11.3 KB)
+
+H6: DOCUMENTATION ACCURACY AUDIT
+Checking README.md:
+  - File exists: Yes (9.0 KB)
+Checking VERIFY.md:
+  - File exists: Yes (12.2 KB)
+  - References audit_canonical.py: Yes
+Checking FINAL_REPORT.md:
+  - File exists: Yes (6.5 KB)
+  - References audit_canonical.py: Yes

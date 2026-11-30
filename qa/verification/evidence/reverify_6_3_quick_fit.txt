@@ -1,0 +1,30 @@
+=== 6.3 QUICK FIT CHECK VERIFICATION ===
+
+Case A (Canonical Residential):
+  status: A good fit
+  btn: Request a diagnostic -> diagnostic-intake.html
+  stages: Component production, Warehousing, Delivery and installation
+
+Case B (Something else):
+  status: Probably not the right fit
+  btn: Contact us -> contact.html
+
+Case C (Office or hospitality):
+  status: Possibly a fit, scope first
+  btn: Request a diagnostic -> diagnostic-intake.html
+
+Case D (Under 10 + Just exploring):
+  status: A conversation first
+  btn: Request a diagnostic -> diagnostic-intake.html
+
+Case E (Q6 Yes):
+  status: Probably not the right fit
+  btn: Contact us -> contact.html
+
+Q3 Option "Adding capacity": stages -> [Component production, Assembly, Finishing]
+Q3 Option "Reducing cost": stages -> [Component production, Warehousing, Delivery and installation]
+Q3 Option "Fixing delivery or quality": stages -> [Delivery and installation, Finishing, After-sales service]
+Q3 Option "Entering a new region": stages -> [Delivery and installation, Warehousing, After-sales service]
+Q3 Option "Not sure yet": stages -> [Delivery and installation, Warehousing, Component production]
+
+Unanswered Case: error banner -> "Please answer all six questions to see your result."

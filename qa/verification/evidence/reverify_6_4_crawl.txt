@@ -1,0 +1,33 @@
+=== 6.4 BFS STATIC HREF LINK CRAWL VERIFICATION ===
+
+BFS Distances from index.html (Total reachable: 18/18):
+  index.html                         : Distance = 0
+  services.html                      : Distance = 1
+  sourcing-blueprint.html            : Distance = 1
+  how-we-work.html                   : Distance = 1
+  sample-blueprint.html              : Distance = 1
+  sample-blueprint-delivery.html     : Distance = 1
+  independence.html                  : Distance = 1
+  contact.html                       : Distance = 1
+  who-we-serve.html                  : Distance = 1
+  stage-delivery-installation.html   : Distance = 1
+  insights.html                      : Distance = 1
+  insight-article.html               : Distance = 2
+  about.html                         : Distance = 1
+  quick-fit-check.html               : Distance = 1
+  diagnostic-intake.html             : Distance = 2
+  booking-confirmation.html          : Distance = 2
+  privacy.html                       : Distance = 1
+  styleguide.html                    : Distance = 1
+
+Remaining href="#" stubs (Total: 10):
+  Page: insights.html             | Text: "Total cost is not the quote: a worked example for finishing" | Disabled: true | Title: Coming soon
+  Page: insights.html             | Text: "How to read a supplier quote for turned components" | Disabled: true | Title: Coming soon
+  Page: insights.html             | Text: "Signs your warehouse is costing more than it earns" | Disabled: true | Title: Coming soon
+  Page: insights.html             | Text: "Hybrid is not a compromise: how to split a stage" | Disabled: true | Title: Coming soon
+  Page: insights.html             | Text: "Why finishing is rarely the stage to outsource first" | Disabled: true | Title: Coming soon
+  Page: styleguide.html           | Text: "Primary Button" | Disabled: null | Title: null
+  Page: styleguide.html           | Text: "Secondary Button" | Disabled: null | Title: null
+  Page: insight-article.html      | Text: "Why delivery is the stage furniture makers underestimate" | Disabled: true | Title: Coming soon
+  Page: insight-article.html      | Text: "Hybrid is not a compromise: how to split a stage" | Disabled: true | Title: Coming soon
+  Page: insight-article.html      | Text: "Total cost is not the quote: a worked example for finishing" | Disabled: true | Title: Coming soon

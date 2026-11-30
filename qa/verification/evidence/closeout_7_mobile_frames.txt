@@ -1,0 +1,25 @@
+=== TASK 7: MOBILE FRAMES AT 390 EXECUTED CHECKS ===
+
+1. Mobile Menu Open at 390px:
+   Screenshot saved: qa/verification/screens/menu_open_390.png
+   Aria attributes: aria-expanded=true, aria-hidden=false
+   Menu items (10): Home, Services, How we work, Sourcing Blueprint, Sample Blueprint, Who we serve, Insights, About, Independence, Quick Fit Check
+   CTA Button: "Request a diagnostic"
+   Close by Escape key: PASS (Closed)
+   Close by link click: PASS (Closed)
+   Close by resize to 1024px: PASS (Closed)
+
+2. Sample Blueprint at 390px:
+   Callout banner at top: PASS ("Concept project for an academic assignment. Firm, people, clients and figures are fictional.")
+   Client profile grid: 2x2 grid confirmed (144px 144px)
+   Headings sequence: Summary -> Verdict by stage -> How to read this blueprint -> Signals to watch -> Request a blueprint for your business
+   Six stacked verdict cards: PASS (6 cards)
+   Legend items: PASS
+   Signals table: PASS (Present and responsive)
+
+3. Contact at 390px:
+   Stacked form fields: PASS (9 full-width inputs)
+   Error-state example card: PASS (Present below form)
+   Direct contact & map placeholder: PASS
+   FAQ accordion items: PASS (3 items)
+   CTA band absent: PASS (Correctly omitted per Frame 8 spec)

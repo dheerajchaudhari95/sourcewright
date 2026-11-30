@@ -1,0 +1,1297 @@
+{
+  "Cover": {
+    "frames": [
+      {
+        "name": "Cover",
+        "sections": [
+          {
+            "group": "Masthead / Brand lockup",
+            "texts": [
+              "Sourcewright",
+              "Website foundation / 2026"
+            ]
+          },
+          {
+            "group": "Editorial introduction / Title",
+            "texts": [
+              "Independent sourcing advice for furniture makers.",
+              "Website design, 17 pages in 3 waves",
+              "Make in-house. Buy from partners. Build a considered hybrid."
+            ]
+          },
+          {
+            "group": "Brand motif / Page index",
+            "texts": [
+              "Clarity at every stage.",
+              "Wave 1",
+              "Home",
+              "Services",
+              "Sourcing Blueprint",
+              "How we work",
+              "Sample Blueprint overview",
+              "Sample Blueprint stage detail",
+              "Independence",
+              "Contact",
+              "Wave 2",
+              "Who we serve",
+              "Stage page template",
+              "Insights hub",
+              "Insight article template",
+              "About",
+              "Quick fit check",
+              "Diagnostic intake",
+              "Booking confirmation",
+              "Wave 3",
+              "Legal template",
+              "+ four mobile frames and a design system board",
+              "17"
+            ]
+          },
+          {
+            "group": "Project note",
+            "texts": [
+              "Concept project for an academic assignment. Firm, people, clients, and figures shown are fictional."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "Design System": {
+    "frames": [
+      {
+        "name": "Design System",
+        "sections": [
+          {
+            "group": "Foundation introduction / Brand lockup",
+            "texts": [
+              "Sourcewright",
+              "Reference / 01",
+              "A considered foundation.",
+              "Warm paper. Clear evidence. A visual language built for independent decisions, not persuasion."
+            ]
+          },
+          {
+            "group": "Color registry (section 01)",
+            "texts": [
+              "Color",
+              "13 values. Semantic meaning before decoration.",
+              "color/ink-900", "#14201C", "dark surfaces",
+              "color/forest-700", "#12372F", "Make",
+              "color/forest-50", "#E9F0ED", "quiet emphasis",
+              "color/teak-600", "#A65A22", "Hybrid",
+              "color/teak-50", "#F7EBDD", "sample notices",
+              "color/slate-700", "#2F4A6B", "evidence",
+              "color/slate-50", "#E8EDF3", "Buy verdict tint",
+              "color/canvas", "#F7F4EE", "Warm page background",
+              "color/white", "#FFFFFF", "form surfaces",
+              "color/stone-600", "#5B6460", "metadata",
+              "color/stone-300", "#D9D4C9", "placeholders",
+              "color/alert-600", "#A33A2A", "validation",
+              "color/focus", "#1F6FEB", "Keyboard focus ring"
+            ]
+          },
+          {
+            "group": "Typography (section 02)",
+            "texts": [
+              "Typography",
+              "Inter Regular, Medium and Semi Bold.",
+              "Desktop / Display  -  56/64  -  Source Serif 4 SemiBold  -  Decide with confidence.",
+              "Desktop / H1  -  44/52  -  Source Serif 4 SemiBold  -  A clearer sourcing position.",
+              "Desktop / H2  -  32/40  -  Source Serif 4 SemiBold  -  Evidence before investment.",
+              "Desktop / H3  -  24/32  -  Source Serif 4 SemiBold  -  Every stage, considered.",
+              "Desktop / H4  -  Inter Semi Bold  -  Your next operational decision",
+              "Desktop / Body L  -  18/30  -  Inter Regular  -  Understand the trade-offs before you commit capacity.",
+              "Desktop / Body  -  16/26  -  Inter Regular  -  We assess capability, cost and control at every stage.",
+              "Desktop / Small  -  14/22  -  Inter Regular  -  Reviewed against the available operational evidence.",
+              "Desktop / Eyebrow  -  Inter Medium  -  Independent by design",
+              "Mobile / Display  -  36/44  -  Source Serif 4 SemiBold  -  Decide with confidence.",
+              "Mobile / H1  -  32/40  -  Source Serif 4 SemiBold  -  A clearer position.",
+              "Mobile / H2  -  26/34  -  Source Serif 4 SemiBold  -  Evidence first.",
+              "Mobile / H3  -  21/28  -  Source Serif 4 SemiBold  -  Every stage, considered.",
+              "Mobile / Body  -  16/26  -  Inter Regular  -  Assess cost, capability and control before committing capacity.",
+              "UI / Utility  -  Inter Regular  -  Evidence last reviewed: 12 October 2026",
+              "UI / Label  -  Inter Medium  -  Request a diagnostic",
+              "Brand / Wordmark  -  32/40  -  Source Serif 4 SemiBold  -  Sourcewright"
+            ]
+          },
+          {
+            "group": "Space, shape & grids (section 03)",
+            "texts": [
+              "Space, shape & grids",
+              "8px base rhythm. Exact-width grid demonstrations below.",
+              "Space", "4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px", "96px", "128px",
+              "Radius", "4px", "6px", "12px",
+              "1440px", "1200px content",
+              "78 columns; 24 gutter",
+              "390px", "16px gutters",
+              "75.5px columns",
+              "Let content lead the rhythm.",
+              "Align body copy, headings and actions to the same left edge. Use 128px between major page regions.",
+              "Cards use 12px radius. Controls use 6px. Compact labels use 4px. Keep dividers fine and surfaces flat."
+            ]
+          },
+          {
+            "group": "Usage principles (section 04)",
+            "texts": [
+              "Usage principles",
+              "Restraint is a functional choice.",
+              "One primary action per screen.",
+              "Verdict and confidence always shown together.",
+              "Confidence is never hidden.",
+              "No decoration implying features that do not exist.",
+              "Generous whitespace.",
+              "Left-aligned text."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "Components": {
+    "frames": [
+      {
+        "name": "Components",
+        "sections": [
+          {
+            "group": "Introduction",
+            "texts": [
+              "Sourcewright",
+              "The component library.",
+              "Static, editable specimens. Clear decisions, consistent signals and honest states.",
+              "Native component sets. The specimens above are linked instances; choose properties to change state, size or format."
+            ]
+          },
+          {
+            "group": "Navigation & utility  -  Utility bar / Desktop / 36px",
+            "texts": [
+              "Utility bar / Desktop / 36px",
+              "Independent sourcing advisory for residential furniture makers",
+              "+91 98100 00000",
+              "WhatsApp",
+              "hello@sourcewright.in",
+              "Desktop 1440 / content 1200. Mobile 390. All menus are static."
+            ]
+          },
+          {
+            "group": "Navigation & utility  -  Header Desktop",
+            "texts": [
+              "Sourcewright",
+              "Services",
+              "How we work",
+              "Sample Blueprint",
+              "Insights",
+              "About",
+              "Request a diagnostic",
+              "A quiet, dependable frame.",
+              "A single primary action anchors the navigation. The active item uses forest-50 underline."
+            ]
+          },
+          {
+            "group": "Navigation & utility  -  Header Mobile / Menu open",
+            "texts": [
+              "Header / Mobile / Menu open",
+              "Sourcewright",
+              "Services",
+              "How we work",
+              "Sample Blueprint",
+              "Insights",
+              "About",
+              "Request a diagnostic",
+              "The mobile menu shows the same navigation and diagnostic action."
+            ]
+          },
+          {
+            "group": "Actions  -  Buttons",
+            "texts": [
+              "Actions",
+              "Primary / M", "Primary / S",
+              "Secondary / M", "Secondary / S",
+              "Text link / M", "Text link / S",
+              "Request a diagnostic",
+              "Type=Primary, Size=M, State=Default",
+              "Type=Primary, Size=M, State=Hover",
+              "Type=Primary, Size=M, State=Focus",
+              "Type=Primary, Size=M, State=Disabled"
+            ]
+          },
+          {
+            "group": "CTA band / Desktop / Default",
+            "texts": [
+              "CTA band / Desktop / Default",
+              "Not sure what to make and what to buy?",
+              "A short diagnostic call gives you a clear starting position for every stage of your operation.",
+              "Request a diagnostic"
+            ]
+          },
+          {
+            "group": "Evidence & editorial content  -  Verdict Chip",
+            "texts": [
+              "Evidence & editorial content",
+              "Flat surfaces. Honest signals. Verdict and confidence are inseparable.",
+              "Make", "Buy", "Hybrid"
+            ]
+          },
+          {
+            "group": "Evidence & editorial content  -  Confidence Meter",
+            "texts": [
+              "High confidence", "Medium confidence", "Low confidence"
+            ]
+          },
+          {
+            "group": "Stage card / Default",
+            "texts": [
+              "Stage card / Default",
+              "Finishing",
+              "Surface preparation, coating and final cure."
+            ]
+          },
+          {
+            "group": "Content card / Default",
+            "texts": [
+              "Content card / Default",
+              "Know where control matters.",
+              "Keep critical finishing standards close while testing partner capability for lower-risk stages."
+            ]
+          },
+          {
+            "group": "Stat block / Default",
+            "texts": [
+              "Stat block / Default",
+              "6",
+              "Value-chain stages assessed",
+              "From material sourcing to final dispatch in a typical Sourcing Blueprint."
+            ]
+          },
+          {
+            "group": "Team card / Default",
+            "texts": [
+              "Team card / Default",
+              "Arjun Rao",
+              "Principal, Sourcing Advisory",
+              "A fictional operations specialist focused on furniture production logistics."
+            ]
+          },
+          {
+            "group": "Article card / Default",
+            "texts": [
+              "Article card / Default",
+              "Before you outsource finishing, test the process.",
+              "Five questions to ask before moving a critical production stage outside the workshop."
+            ]
+          },
+          {
+            "group": "Quote block / Default",
+            "texts": [
+              "Quote block / Default",
+              "Neeraj Mehta",
+              "Founder, Katha Living"
+            ]
+          },
+          {
+            "group": "Callout banner / Sample notice",
+            "texts": [
+              "Callout banner / Sample notice",
+              "Sample for a fictional client. Figures are illustrative."
+            ]
+          },
+          {
+            "group": "Forms & validation  -  Text input (Default / Error)",
+            "texts": [
+              "Forms & validation",
+              "Visible labels, useful helpers and explicit error messages in every state.",
+              "Default", "Error", "Focus", "Selected"
+            ]
+          },
+          {
+            "group": "Structure, media & icons  -  Step Progress",
+            "texts": [
+              "Structure, media & icons",
+              "Small components, built with the same care as the larger surfaces.",
+              "Step progress / Six steps / Step 3 current",
+              "Business", "Complete",
+              "Products", "Complete",
+              "03", "Production", "Current step",
+              "04", "Partners", "Upcoming",
+              "05", "Priorities", "Upcoming",
+              "06", "Review", "Upcoming"
+            ]
+          },
+          {
+            "group": "FAQ item",
+            "texts": [
+              "FAQ item / Collapsed",
+              "Do you recommend specific suppliers?",
+              "FAQ item / Expanded",
+              "Do you recommend specific suppliers?"
+            ]
+          },
+          {
+            "group": "Breadcrumb / Stage detail",
+            "texts": [
+              "Breadcrumb / Stage detail",
+              "Home",
+              "Sample Blueprint",
+              "Finishing"
+            ]
+          },
+          {
+            "group": "Table row / Stage recommendation",
+            "texts": [
+              "Table row / Stage recommendation",
+              "03",
+              "Finishing",
+              "Pilot batch review required"
+            ]
+          },
+          {
+            "group": "Icons",
+            "texts": [
+              "menu", "arrow-right", "chevron-down", "chevron-right",
+              "check", "plus", "minus", "close", "mail", "phone",
+              "make", "buy", "hybrid", "info"
+            ]
+          },
+          {
+            "group": "Footer / Desktop / Default",
+            "texts": [
+              "Footer",
+              "Complete desktop and stacked mobile variants.",
+              "Footer / Desktop / Default",
+              "Sourcewright",
+              "Services",
+              "Sourcing Diagnostic", "Stage Deep-Dive", "Annual Review",
+              "Resources",
+              "Sample Blueprint", "Insights", "How we work",
+              "Company",
+              "About", "Independence", "Who we serve",
+              "Contact",
+              "Sourcewright Advisory Pvt. Ltd.",
+              "Hindon Business Centre, Ghaziabad, Uttar Pradesh 201002",
+              "+91 98100 00000",
+              "hello@sourcewright.in",
+              "2026 Sourcewright Advisory Pvt. Ltd.",
+              "Privacy", "Terms"
+            ]
+          },
+          {
+            "group": "Footer / Mobile / Default",
+            "texts": [
+              "Footer / Mobile / Default",
+              "Sourcewright",
+              "Services",
+              "Sourcing Diagnostic", "Stage Deep-Dive", "Annual Review",
+              "Resources",
+              "Sample Blueprint", "Insights", "How we work",
+              "Company",
+              "About", "Independence", "Who we serve",
+              "Contact",
+              "Sourcewright Advisory Pvt. Ltd.",
+              "Hindon Business Centre, Ghaziabad, Uttar Pradesh 201002",
+              "+91 98100 00000",
+              "hello@sourcewright.in",
+              "2026 Sourcewright Advisory Pvt. Ltd.",
+              "Privacy", "Terms",
+              "Built to support a considered conversation.",
+              "Service routes, independent guidance and contact details remain visible in both formats. White text at 70% provides a quieter secondary hierarchy on ink."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "Wave 1 Desktop": {
+    "frames": [
+      {
+        "name": "Home - Desktop 1440",
+        "sections": [
+          {
+            "group": "Utility bar",
+            "texts": [
+              "Independent sourcing advisory for residential furniture makers",
+              "+91 98100 00000", "WhatsApp", "hello@sourcewright.in"
+            ]
+          },
+          {
+            "group": "Header",
+            "texts": [
+              "Sourcewright", "Services", "How we work", "Sample Blueprint", "Insights", "About", "Request a diagnostic"
+            ]
+          },
+          {
+            "group": "Hero",
+            "texts": [
+              "THE REAL QUESTION",
+              "The question is rarely 'should we outsource?'",
+              "Most furniture makers do some things best in-house and others better with a partner. The mistake is deciding for the whole business at once."
+            ]
+          },
+          {
+            "group": "Proof strip  -  Stat blocks",
+            "texts": [
+              "diagnostics completed since 2022",
+              "states where our clients operate",
+              "commissions taken from suppliers or logistics partners",
+              "3 weeks",
+              "average time from scoping call to blueprint"
+            ]
+          },
+          {
+            "group": "The problem  -  Problem cards",
+            "texts": [
+              "Finishing may be your signature. Delivery may not be. One policy for everything leaves money and quality on the table.",
+              "Different stages, different answers",
+              "A cheaper quote can hide damage, rework, delays and management time. We compare total cost, not the headline rate.",
+              "Cost per unit is not total cost",
+              "Volumes, channels and supplier rates change. Every recommendation we give comes with the signals that tell you when to revisit it.",
+              "Decisions go stale"
+            ]
+          },
+          {
+            "group": "Six-stage chain",
+            "texts": [
+              "HOW WE LOOK AT YOUR BUSINESS",
+              "Six stages. One clear position for each.",
+              "Cutting, turning and machining of parts.",
+              "Component production",
+              "Staining, polishing and surface quality.",
+              "Finishing",
+              "Putting components into finished pieces.",
+              "Assembly",
+              "Storing parts and finished goods.",
+              "Warehousing",
+              "Getting furniture to homes, assembled.",
+              "Delivery and installation",
+              "Repairs, replacements and warranty.",
+              "After-sales service",
+              "Read how we decide"
+            ]
+          },
+          {
+            "group": "How it works  -  Four steps",
+            "texts": [
+              "From first call to a decision you can act on",
+              "Scoping call",
+              "A 30-minute conversation about your products, channels and plans.",
+              "Guided intake",
+              "About 45 minutes with our help. Unknown answers are fine and lower confidence rather than block progress.",
+              "Analysis and review",
+              "We compare make, buy and hybrid for each stage. A partner reviews every verdict.",
+              "Blueprint walkthrough",
+              "A 90-minute session covering verdicts, reasoning, costs and revisit triggers."
+            ]
+          },
+          {
+            "group": "Sample blueprint teaser",
+            "texts": [
+              "SEE THE OUTPUT",
+              "A blueprint you can read, challenge and act on",
+              "Every verdict shows its reasons, a cost range, a confidence level and what would change the answer. Here is a sample for a fictional client.",
+              "Open the sample blueprint",
+              "Sample blueprint overview"
+            ]
+          },
+          {
+            "group": "Independence",
+            "texts": [
+              "INDEPENDENCE",
+              "Advice with no one else's interests in it",
+              "We do not sell suppliers, logistics services or implementation. Our fee is fixed and agreed before we begin.",
+              "How we are paid",
+              "No supplier or partner commissions",
+              "No implementation upsell",
+              "Fixed fee, agreed upfront"
+            ]
+          },
+          {
+            "group": "Testimonials",
+            "texts": [
+              "Rohit Malhotra",
+              "Managing Director, Malhotra Home Furnishings, Panipat",
+              "We were about to buy a second finishing line. The blueprint showed our real constraint was delivery. It saved us from a very expensive mistake.",
+              "Neha Bansal",
+              "Operations Head, Oakline Living, Noida",
+              "It was the first time an advisor showed me the reasoning, not just a recommendation. I could challenge every number."
+            ]
+          },
+          {
+            "group": "CTA band",
+            "texts": [
+              "Not sure what to make and what to buy?",
+              "A short diagnostic call gives you a clear starting position for every stage of your operation.",
+              "Request a diagnostic"
+            ]
+          },
+          {
+            "group": "Footer",
+            "texts": [
+              "Sourcewright",
+              "Services", "Sourcing Diagnostic", "Stage Deep-Dive", "Annual Review",
+              "Resources", "Sample Blueprint", "Insights", "How we work",
+              "Company", "About", "Independence", "Who we serve",
+              "Contact", "Sourcewright Advisory Pvt. Ltd.",
+              "Hindon Business Centre, Ghaziabad, Uttar Pradesh 201002",
+              "+91 98100 00000", "hello@sourcewright.in",
+              "2026 Sourcewright Advisory Pvt. Ltd.", "Privacy", "Terms"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Services - Desktop 1440",
+        "sections": [
+          {
+            "group": "Services hero",
+            "texts": [
+              "Services",
+              "SERVICES",
+              "Three ways to work with us",
+              "Start with a diagnostic across all six stages. Go deeper on one stage when it matters. Return once a year to check the answers still hold."
+            ]
+          },
+          {
+            "group": "Engagements",
+            "texts": [
+              "Sourcing Diagnostic",
+              "All six stages", "3 weeks", "Fixed fee, quoted after a scoping call",
+              "A full Sourcing Blueprint with a verdict, reasoning, cost range, confidence level and revisit triggers for every stage.",
+              "Scoping call and guided intake",
+              "Six stage verdicts with reasoning",
+              "Cost comparison: make, buy, hybrid",
+              "90-minute walkthrough",
+              "90-day check-in call",
+              "MOST COMMON",
+              "Request a diagnostic",
+              "Stage Deep-Dive",
+              "One stage", "3 to 4 weeks", "Fixed fee, quoted after a scoping call",
+              "A detailed study of one stage, such as delivery and installation, with supplier benchmarking guidance and an implementation checklist.",
+              "Stage-level cost model",
+              "Partner selection criteria (no supplier introductions)",
+              "Risk and contingency plan",
+              "Implementation checklist",
+              "Review call at 60 days",
+              "MOST COMMON",
+              "Discuss a deep-dive",
+              "Annual Review",
+              "Existing clients", "1 to 2 weeks", "Annual fixed fee",
+              "A yearly refresh of your blueprint against new volumes, rates and plans, with changes flagged.",
+              "Updated verdicts and confidence",
+              "Trigger check against last year's thresholds",
+              "Summary of what changed and why",
+              "60-minute review session",
+              "MOST COMMON",
+              "Ask about annual reviews"
+            ]
+          },
+          {
+            "group": "Comparison table",
+            "texts": [
+              "What is included",
+              "Feature", "Sourcing Diagnostic", "Stage Deep-Dive", "Annual Review",
+              "Scoping call",
+              "Guided intake",
+              "Updated",
+              "All six stage verdicts",
+              "Single-stage deep model",
+              "Revisit triggers",
+              "Walkthrough session",
+              "Follow-up call",
+              "90 days", "60 days",
+              "Not included"
+            ]
+          },
+          {
+            "group": "Who it suits",
+            "texts": [
+              "Who we work with",
+              "Made-to-order workshops",
+              "Ten to eighty people, customising for homes and interior designers, deciding how to grow without losing quality.",
+              "Standard-range brands",
+              "Selling through dealers and online, managing volume, delivery and finish consistency.",
+              "Online-first labels",
+              "Growing quickly, often outsourcing most stages, deciding what to bring in-house.",
+              "Questions we hear often",
+              "How long does a diagnostic take?",
+              "About three weeks from the scoping call to the blueprint walkthrough, depending on how quickly we receive your data.",
+              "What do you need from us?",
+              "Basic information on your products, volumes, channels and current costs per stage. If you do not have a figure, we mark the verdict as lower confidence and tell you what would improve it.",
+              "Do you introduce suppliers or logistics partners?",
+              "No. We help you define selection criteria, but we do not recommend named providers or take any fee from them.",
+              "Do you help implement the changes?",
+              "We provide an implementation checklist and a follow-up call. We do not manage implementation, which keeps our advice independent.",
+              "How is the fee set?",
+              "As a fixed fee agreed after the scoping call, paid in stages. There are no success fees.",
+              "Is our data confidential?",
+              "Yes. Everything you share is covered by a confidentiality agreement signed before the intake begins."
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sourcing Blueprint - Desktop 1440",
+        "sections": [
+          {
+            "group": "Blueprint hero",
+            "texts": [
+              "Home", "Services", "Sourcing Blueprint",
+              "THE SOURCING BLUEPRINT",
+              "A clear position on every stage of your operation",
+              "The Sourcing Blueprint is the output of every diagnostic: a make, buy or hybrid verdict for each of your six stages, with the reasoning, costs and warning signs behind it.",
+              "Request a diagnostic",
+              "Open the sample blueprint",
+              "Blueprint overview page"
+            ]
+          },
+          {
+            "group": "What you receive",
+            "texts": [
+              "What is inside",
+              "A verdict for each stage", "Make, buy or hybrid, stated plainly.",
+              "The reasoning", "The two or three factors that drove each verdict, in plain language.",
+              "A cost comparison", "Ranges for make, buy and hybrid, with assumptions listed.",
+              "A confidence level", "High, medium or low, tied to how much data you could provide.",
+              "Revisit triggers", "The specific signals that mean it is time to re-decide.",
+              "A first step", "One sensible action per stage, plus the main risk to manage."
+            ]
+          },
+          {
+            "group": "Diagnostic process",
+            "texts": [
+              "How the diagnostic runs",
+              "Week 0", "Scoping call (30 minutes)",
+              "We learn your products, channels and the decision you are facing. You receive a short checklist of what to prepare.",
+              "Week 1", "Guided intake (about 45 minutes)",
+              "We walk through six groups of questions together: business profile, volume pattern, capability and capacity, capital and risk, quality and brand, current costs.",
+              "Weeks 1 and 2", "Analysis",
+              "We compare make, buy and hybrid for each stage against strategic fit, total cost and risk.",
+              "Week 3", "Partner review and walkthrough",
+              "A partner reviews every verdict. We then take you through the blueprint in a 90-minute session.",
+              "Day 90", "Check-in",
+              "A 45-minute call to see what you have acted on and whether any trigger has fired."
+            ]
+          },
+          {
+            "group": "What to have ready",
+            "texts": [
+              "What to have ready",
+              "Product mix: share of standard versus made-to-order",
+              "Monthly order volumes and seasonality",
+              "Sales channels and delivery geography",
+              "Current cost per stage (rough figures are fine)",
+              "Existing supplier or partner quotes, if any",
+              "Your growth plans for the next two years",
+              "No figure? No problem. Tell us you do not know. We will mark that verdict as lower confidence and show what data would raise it."
+            ]
+          },
+          {
+            "group": "How to read confidence",
+            "texts": [
+              "How to read confidence",
+              "High confidence: Based on figures you supplied and checked against our benchmarks. Act with confidence.",
+              "Medium confidence: Some figures estimated. Act, and plan to confirm key assumptions.",
+              "Low confidence: Key data missing. Treat as a starting position and gather the data we list."
+            ]
+          },
+          {
+            "group": "FAQ",
+            "texts": [
+              "Is the blueprint a report or a presentation?",
+              "It is a structured document with a walkthrough session. You keep the document.",
+              "Who reviews the verdicts?",
+              "Every verdict is reviewed by a partner, Meera Kapoor or Arjun Rao, before it reaches you.",
+              "Can we share the blueprint with our bank or investors?",
+              "Yes. It belongs to you. We ask only that it is shared in full, not in excerpts that change its meaning.",
+              "What if the answer is to change nothing?",
+              "That is a valid result. We tell you where the current setup is already right."
+            ]
+          }
+        ]
+      },
+      {
+        "name": "How we work - Desktop 1440",
+        "sections": [
+          {
+            "group": "Method hero",
+            "texts": [
+              "Home", "How we work",
+              "OUR METHOD",
+              "How we decide, and how you can check our work",
+              "Every verdict follows the same three checks, applied to each of the six stages separately. You see the reasoning, so you can challenge it."
+            ]
+          },
+          {
+            "group": "Six stages",
+            "texts": [
+              "Six stages, assessed separately",
+              "Component production", "Often easiest to buy for standard parts, hardest to buy for signature ones.",
+              "Finishing", "Where quality is most visible to customers, and control matters most.",
+              "Assembly", "Depends heavily on how customised your range is.",
+              "Warehousing", "Pays off in-house only at steady volumes.",
+              "Delivery and installation", "Where damage, reputation and cost meet.",
+              "After-sales service", "Where the customer relationship is won or lost."
+            ]
+          },
+          {
+            "group": "Three checks",
+            "texts": [
+              "Three checks for every stage",
+              "1 Strategic fit",
+              "Is this stage part of what customers pay you for, or part of your brand promise? Stages that create your advantage lean toward in-house.",
+              "2 Total cost of ownership",
+              "We compare make, buy and hybrid on full cost: labour, equipment, capital tied up, freight, rework, supplier management time. Not just the quote.",
+              "3 Risk and flexibility",
+              "Capacity, quality control, dependence on one supplier, intellectual property, and how easily the decision can be reversed."
+            ]
+          },
+          {
+            "group": "Worked reading  -  decision flow",
+            "texts": [
+              "How a verdict is reached",
+              "Strategic fit", "Cost", "Risk",
+              "Verdict", "Confidence",
+              "Revisit triggers",
+              "Illustrative flow for one stage."
+            ]
+          },
+          {
+            "group": "Evidence base",
+            "texts": [
+              "What our method rests on",
+              "Make-or-buy practice",
+              "Established procurement and operations guidance on comparing in-house and external supply on total cost, capability and risk.",
+              "Transaction cost thinking",
+              "Academic work on when markets or in-house production govern a transaction better, based on uncertainty, frequency and specificity.",
+              "Furniture supply chain research",
+              "Studies of how furniture makers have balanced outsourcing and control across production and logistics.",
+              "We publish the reasoning behind each verdict. We do not publish client names or data."
+            ]
+          },
+          {
+            "group": "Method limits",
+            "texts": [
+              "What the method cannot do",
+              "It cannot replace your knowledge of your customers and workshop.",
+              "It cannot see data you have not shared. We say so in the confidence level.",
+              "It cannot predict supplier behaviour. We give triggers instead.",
+              "It is not a guarantee of savings. It is a structured, reviewed starting position."
+            ]
+          },
+          {
+            "group": "Active indicator / How we work answer",
+            "texts": [
+              "We assess the capabilities your operation needs and the trade-offs of each sourcing route. We do not accept supplier commissions, so our advice stays independent of who you choose to work with."
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sample Blueprint Overview - Desktop 1440",
+        "sections": [
+          {
+            "group": "Sample notice / Callout",
+            "texts": [
+              "Sample for a fictional client, Kalyan Woodcraft Pvt. Ltd. Figures are illustrative.",
+              "Illustrative sample, fictional client."
+            ]
+          },
+          {
+            "group": "Blueprint introduction",
+            "texts": [
+              "Home", "Sample Blueprint",
+              "SAMPLE SOURCING BLUEPRINT",
+              "Kalyan Woodcraft Pvt. Ltd., Saharanpur",
+              "Prepared by Meera Kapoor and Arjun Rao. Diagnostic completed in 3 weeks.",
+              "Request your own diagnostic",
+              "Independent sourcing advisory for residential furniture makers"
+            ]
+          },
+          {
+            "group": "Client profile",
+            "texts": [
+              "Business", "Residential furniture maker, 62 staff",
+              "Range", "70% standard, 30% made-to-order",
+              "Channels", "120 dealers, 18% online",
+              "Volume", "About 640 orders a month"
+            ]
+          },
+          {
+            "group": "Summary and priorities",
+            "texts": [
+              "Summary",
+              "Kalyan Woodcraft's finishing and after-sales are its strengths and should stay in-house. Delivery is the weakest link: it is the largest source of damage and customer complaints. A hybrid model, using its own crews around Delhi NCR and a vetted partner beyond, gives the best balance of cost and quality. Warehousing is the least certain verdict because current storage costs were not available.",
+              "Priorities for the next 90 days",
+              "1 Restructure delivery and installation",
+              "2 Source costing for outer-region storage",
+              "3 Standardise assembly checks"
+            ]
+          },
+          {
+            "group": "Verdict by stage",
+            "texts": [
+              "Verdict by stage",
+              "Component production", "Buy standard turned and machined parts. Keep signature carved pieces in-house.",
+              "Finishing", "Finish quality is the brand's strongest signal. Keep control.",
+              "Assembly", "Made-to-order share makes outside assembly risky. Revisit if range standardises.",
+              "Warehousing", "Third-party storage near Delhi likely cheaper, but current costs were not provided.",
+              "Delivery and installation", "Own crews within 60 km of Delhi NCR. Vetted partners beyond.",
+              "After-sales service", "Repairs protect dealer trust. Keep the team and spare stock in-house."
+            ]
+          },
+          {
+            "group": "Blueprint legend",
+            "texts": [
+              "How to read this blueprint",
+              "Make: do it in-house",
+              "Buy: outsource this stage",
+              "Hybrid: split responsibility",
+              "Read the full reasoning"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sample Blueprint Stage Detail - Desktop 1440",
+        "sections": [
+          {
+            "group": "Stage detail hero",
+            "texts": [
+              "Home", "Sample Blueprint", "Finishing",
+              "Stage 03  -  Finishing",
+              "Surface preparation, coating and final cure.",
+              "Illustrative sample, fictional client."
+            ]
+          },
+          {
+            "group": "Verdict panel",
+            "texts": [
+              "Verdict", "Make",
+              "High confidence",
+              "Read the full reasoning"
+            ]
+          },
+          {
+            "group": "Client fact grid",
+            "texts": [
+              "Business", "Residential furniture maker, 62 staff",
+              "Range", "70% standard, 30% made-to-order"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Independence - Desktop 1440",
+        "sections": [
+          {
+            "group": "Introduction",
+            "texts": [
+              "Home",
+              "INDEPENDENCE",
+              "Advice with no one else's interests in it",
+              "We do not sell suppliers, logistics services or implementation. Our fee is fixed and agreed before we begin.",
+              "How we are paid"
+            ]
+          },
+          {
+            "group": "Commitments",
+            "texts": [
+              "No supplier or partner commissions",
+              "No implementation upsell",
+              "Fixed fee, agreed upfront"
+            ]
+          },
+          {
+            "group": "Testimonials",
+            "texts": [
+              "Rohit Malhotra",
+              "Managing Director, Malhotra Home Furnishings, Panipat",
+              "We were about to buy a second finishing line. The blueprint showed our real constraint was delivery. It saved us from a very expensive mistake.",
+              "Neha Bansal",
+              "Operations Head, Oakline Living, Noida",
+              "It was the first time an advisor showed me the reasoning, not just a recommendation. I could challenge every number."
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Contact - Desktop 1440",
+        "sections": [
+          {
+            "group": "Contact hero",
+            "texts": [
+              "Home", "Contact",
+              "CONTACT",
+              "Start with a scoping call",
+              "A 30-minute conversation about your products, channels and the decision you are facing. No fee, no obligation.",
+              "Request a scoping call"
+            ]
+          },
+          {
+            "group": "Contact form",
+            "texts": [
+              "Request a scoping call",
+              "Full name",
+              "Business name",
+              "Role",
+              "Email",
+              "Phone (optional)",
+              "Briefly describe the decision you are facing",
+              "I agree to be contacted about my request and to the Privacy policy.",
+              "Request a scoping call",
+              "We reply within one working day."
+            ]
+          },
+          {
+            "group": "Contact details",
+            "texts": [
+              "Sourcewright Advisory Pvt. Ltd.",
+              "Hindon Business Centre, Ghaziabad, Uttar Pradesh 201002",
+              "+91 98100 00000",
+              "hello@sourcewright.in"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "Wave 2 Desktop": {
+    "frames": [
+      {
+        "name": "Who we serve - Desktop 1440",
+        "sections": [
+          {
+            "group": "Who we serve hero",
+            "texts": [
+              "Home", "Who we serve",
+              "WHO WE SERVE",
+              "Built for furniture makers deciding how to grow",
+              "We work with residential furniture makers in India, from ten-person workshops to factories of two hundred, at the moment a sourcing decision starts to matter."
+            ]
+          },
+          {
+            "group": "Business segments",
+            "texts": [
+              "Four kinds of business we see most",
+              "Made-to-order workshops",
+              "Ten to eighty people, customising for homes and interior designers.",
+              "Typical decision: how to add capacity without losing finish quality.",
+              "Stages that usually matter: finishing, assembly, after-sales.",
+              "Standard-range brands",
+              "Selling through dealers, managing volume and consistency.",
+              "Typical decision: which parts to buy in and how to keep delivery reliable.",
+              "Stages that usually matter: component production, delivery, warehousing.",
+              "Online-first labels",
+              "Growing quickly, often outsourcing most stages.",
+              "Typical decision: what to bring in-house as order volumes become predictable.",
+              "Stages that usually matter: assembly, warehousing, delivery.",
+              "Dealer-led regional makers",
+              "Strong in one region, expanding to neighbouring states.",
+              "Typical decision: whether to extend own crews or use partners in new regions.",
+              "Stages that usually matter: delivery, warehousing, after-sales."
+            ]
+          },
+          {
+            "group": "Decision moments",
+            "texts": [
+              "When clients call us"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Stage page Delivery and installation - Desktop 1440",
+        "sections": [
+          {
+            "group": "Stage page hero",
+            "texts": [
+              "Home", "Services", "Stage Deep-Dive",
+              "STAGE DEEP-DIVE",
+              "Delivery and installation",
+              "Getting furniture to homes, assembled.",
+              "Stage 05 of 06"
+            ]
+          },
+          {
+            "group": "Verdict and confidence",
+            "texts": [
+              "Verdict", "Hybrid",
+              "Medium confidence",
+              "Own crews within 60 km of Delhi NCR. Vetted partners beyond."
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Insights hub - Desktop 1440",
+        "sections": [
+          {
+            "group": "Insights hub hero",
+            "texts": [
+              "Home", "Insights",
+              "INSIGHTS",
+              "Evidence and thinking for furniture makers",
+              "Practical pieces on make-or-buy decisions, production logistics and sourcing clarity."
+            ]
+          },
+          {
+            "group": "Article cards",
+            "texts": [
+              "Before you outsource finishing, test the process.",
+              "Five questions to ask before moving a critical production stage outside the workshop.",
+              "Evidence last reviewed: 12 October 2026"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Insight article - Desktop 1440",
+        "sections": [
+          {
+            "group": "Article hero",
+            "texts": [
+              "Home", "Insights",
+              "INSIGHTS",
+              "Before you outsource finishing, test the process.",
+              "Five questions to ask before moving a critical production stage outside the workshop.",
+              "Evidence last reviewed: 12 October 2026",
+              "Arjun Rao"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "About - Desktop 1440",
+        "sections": [
+          {
+            "group": "About hero",
+            "texts": [
+              "Home", "About",
+              "ABOUT",
+              "Independent sourcing advisory for furniture makers",
+              "We work with residential furniture makers in India who are deciding which stages of their operation to run in-house and which to partner out.",
+              "Meera Kapoor", "Partner",
+              "Arjun Rao", "Partner",
+              "Arjun Rao", "Principal, Sourcing Advisory"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Quick fit check - Desktop 1440",
+        "sections": [
+          {
+            "group": "Quick fit check hero",
+            "texts": [
+              "Home", "Quick fit check",
+              "QUICK FIT CHECK",
+              "See if a diagnostic makes sense for your business",
+              "Six questions, about two minutes."
+            ]
+          },
+          {
+            "group": "Quick fit check questions",
+            "texts": [
+              "How many people work in your production operation?",
+              "Under 10", "10 to 50", "50 to 200", "Over 200",
+              "Which best describes your current approach to sourcing?",
+              "Mostly in-house", "Mostly outsourced", "Mixed, without a clear policy",
+              "Have you had a sourcing decision stall or go badly in the last two years?",
+              "Yes", "No", "Not sure",
+              "Do you currently have figures for your cost per stage?",
+              "Yes, most stages", "Some stages", "No",
+              "What is the main decision you are facing now?",
+              "Adding capacity", "Reducing costs", "Fixing a quality or reliability problem", "Deciding before we scale",
+              "How soon do you need a decision?",
+              "In the next month", "In the next quarter", "Later this year"
+            ]
+          },
+          {
+            "group": "Quick fit check example result",
+            "texts": [
+              "A diagnostic is likely a good fit.",
+              "Your operation is at a size and decision point where a Sourcing Blueprint gives clear value. The next step is a 30-minute scoping call.",
+              "Request a scoping call"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Diagnostic intake - Desktop 1440",
+        "sections": [
+          {
+            "group": "Intake hero",
+            "texts": [
+              "DIAGNOSTIC INTAKE",
+              "Your Sourcing Blueprint starts here",
+              "About 45 minutes. We will walk through this with you.",
+              "Business", "Products", "Production", "Partners", "Priorities", "Review"
+            ]
+          },
+          {
+            "group": "Section: Business",
+            "texts": [
+              "Tell us about your business",
+              "Business name",
+              "Location (city or state)",
+              "Number of people in production",
+              "Annual revenue range (optional)"
+            ]
+          },
+          {
+            "group": "Step progress",
+            "texts": [
+              "Business", "Complete",
+              "Products", "Complete",
+              "03", "Production", "Current step",
+              "04", "Partners", "Upcoming",
+              "05", "Priorities", "Upcoming",
+              "06", "Review", "Upcoming"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Booking confirmation - Desktop 1440",
+        "sections": [
+          {
+            "group": "Confirmation",
+            "texts": [
+              "Your scoping call is confirmed",
+              "We will send a calendar invite and a short preparation checklist to your email.",
+              "What to prepare",
+              "Product mix: share of standard versus made-to-order",
+              "Monthly order volumes and seasonality",
+              "Sales channels and delivery geography",
+              "Current cost per stage (rough figures are fine)",
+              "Existing supplier or partner quotes, if any",
+              "Your growth plans for the next two years",
+              "Back to home"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "Wave 3 Desktop and Mobile": {
+    "frames": [
+      {
+        "name": "Legal template - Desktop 1440",
+        "sections": [
+          {
+            "group": "Legal hero",
+            "texts": [
+              "Home", "Privacy",
+              "Privacy policy",
+              "Last updated: November 2026"
+            ]
+          },
+          {
+            "group": "Privacy policy body",
+            "texts": [
+              "What we collect",
+              "We collect the information you give us through our contact form and intake: your name, email, phone, business name and the information you provide about your operation.",
+              "How we use it",
+              "We use your information only to deliver and improve the diagnostic service. We do not sell it or share it with third parties except to operate the service (for example, calendar software).",
+              "Confidentiality",
+              "All client data is covered by a confidentiality agreement. We do not publish client names or business figures.",
+              "Cookies",
+              "This site uses only functional cookies. No advertising or tracking cookies are used.",
+              "Contact",
+              "To ask about your data, email hello@sourcewright.in."
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Home - Mobile 390",
+        "sections": [
+          {
+            "group": "Mobile header",
+            "texts": [
+              "Sourcewright",
+              "Request a diagnostic"
+            ]
+          },
+          {
+            "group": "Mobile hero",
+            "texts": [
+              "THE REAL QUESTION",
+              "The question is rarely 'should we outsource?'",
+              "Most furniture makers do some things best in-house and others better with a partner."
+            ]
+          },
+          {
+            "group": "Mobile six decisions summary",
+            "texts": [
+              "Six stages, six decisions",
+              "1 Component production",
+              "2 Finishing",
+              "3 Assembly",
+              "4 Warehousing",
+              "5 Delivery and installation",
+              "6 After-sales service"
+            ]
+          },
+          {
+            "group": "Mobile inverse statistic",
+            "texts": [
+              "Value-chain stages assessed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sample Blueprint Overview - Mobile 390",
+        "sections": [
+          {
+            "group": "Mobile blueprint overview",
+            "texts": [
+              "SAMPLE SOURCING BLUEPRINT",
+              "Kalyan Woodcraft Pvt. Ltd., Saharanpur",
+              "Prepared by Meera Kapoor and Arjun Rao.",
+              "Illustrative sample, fictional client.",
+              "Stage 03", "Finishing",
+              "Surface preparation, coating and final cure.",
+              "Hybrid", "Medium confidence"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Contact - Mobile 390",
+        "sections": [
+          {
+            "group": "Mobile contact",
+            "texts": [
+              "Start with a scoping call",
+              "A 30-minute conversation about your products, channels and the decision you are facing.",
+              "Request a scoping call",
+              "Full name", "Business name", "Role", "Email", "Phone (optional)",
+              "Briefly describe the decision you are facing",
+              "I agree to be contacted about my request and to the Privacy policy.",
+              "Request a scoping call",
+              "We reply within one working day.",
+              "Request a scoping call"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Menu open - Mobile 390",
+        "sections": [
+          {
+            "group": "Mobile menu open",
+            "texts": [
+              "Sourcewright",
+              "Services",
+              "How we work",
+              "Sample Blueprint",
+              "Insights",
+              "About",
+              "Request a diagnostic"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

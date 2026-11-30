@@ -1,0 +1,22 @@
+=== TASK 4: PART 2 ITEMS AUDIT ===
+
+1. Insights newsletter band:
+   Present: YES
+   File: sourcewright-prototype/insights.html
+   Selector: .newsletter-band (or section.newsletter-band)
+
+2. Article author card:
+   Present: YES
+   File: sourcewright-prototype/insight-article.html
+   Selector: .author-card (or .team-card.author-card)
+
+3. Article "Keep reading" cards:
+   Present: YES
+   File: sourcewright-prototype/insight-article.html
+   Selector: .keep-reading-cards (or .grid-3.keep-reading-cards)
+
+4. Stage page "Other stages" list with "Current" marked:
+   Present: YES
+   File: sourcewright-prototype/stage-delivery-installation.html
+   Selector: ul li (Text: "Delivery and installation (current, marked)")
+

@@ -1,0 +1,139 @@
+/* SourceWright Design System Tokens */
+
+/* Self-Hosted Fonts */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/inter-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/inter-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/source-serif-4-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/source-serif-4-700.woff2') format('woff2');
+}
+
+:root {
+  /* Canonical Color Tokens */
+  --color-ink-900: #14201C;
+  --color-forest-700: #12372F;
+  --color-forest-50: #E9F0ED;
+  --color-teak-600: #A65A22;
+  --color-teak-50: #F7EBDD;
+  --color-slate-700: #2F4A6B;
+  --color-slate-50: #E8EDF3;
+  --color-canvas: #F7F4EE;
+  --color-white: #FFFFFF;
+  --color-stone-600: #5B6460;
+  --color-stone-300: #D9D4C9;
+  --color-alert-600: #A33A2A;
+  --color-focus: #1F6FEB;
+
+  /* Additional Design Tokens to replace raw values */
+  --color-forest-900: #0c2721;
+  --color-teak-700: #853F12;
+  --color-stone-200: #C0C8C4;
+  --color-stone-400: #A3ACA7;
+  --color-stone-500: #8C9691;
+  --color-stone-700: #7A8480;
+  --overlay-ink-subtle: rgba(20, 32, 28, 0.04);
+  --overlay-ink-medium: rgba(20, 32, 28, 0.06);
+  --overlay-white-subtle: rgba(255, 255, 255, 0.1);
+
+  /* Typography Families */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Canonical Type Scale - Desktop */
+  --font-size-display: 56px;
+  --line-height-display: 64px;
+  --font-size-h1: 44px;
+  --line-height-h1: 52px;
+  --font-size-h2: 32px;
+  --line-height-h2: 40px;
+  --font-size-h3: 24px;
+  --line-height-h3: 32px;
+  --font-size-h4: 18px;
+  --line-height-h4: 26px;
+  --font-size-body-lg: 18px;
+  --line-height-body-lg: 28px;
+  --font-size-body: 16px;
+  --line-height-body: 26px;
+  --font-size-body-sm: 14px;
+  --line-height-body-sm: 20px;
+  --font-size-caption: 12px;
+  --line-height-caption: 18px;
+  --font-size-eyebrow: 12px;
+  --line-height-eyebrow: 18px;
+
+  /* Spacing Scale */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Section Padding */
+  --section-padding: 96px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+
+  /* Layout */
+  --container-max-width: 1200px;
+  --grid-gutter: 24px;
+}
+
+/* Mobile Type Scale & Spacing Overrides (<=768px) */
+@media (max-width: 768px) {
+  :root {
+    --font-size-display: 36px;
+    --line-height-display: 44px;
+    --font-size-h1: 32px;
+    --line-height-h1: 40px;
+    --font-size-h2: 26px;
+    --line-height-h2: 34px;
+    --font-size-h3: 21px;
+    --line-height-h3: 28px;
+    --font-size-body: 16px;
+    --line-height-body: 26px;
+    --section-padding: 56px;
+  }
+}

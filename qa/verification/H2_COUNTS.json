@@ -1,0 +1,114 @@
+{
+  "totalRequestDiagnosticButtons": 0,
+  "layoutReqMatches": 0,
+  "counts": [
+    {
+      "file": "about.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 1,
+      "book_free_call": 0
+    },
+    {
+      "file": "booking-confirmation.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 0,
+      "book_free_call": 0
+    },
+    {
+      "file": "contact.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 1,
+      "book_free_call": 0
+    },
+    {
+      "file": "diagnostic-intake.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 0,
+      "book_free_call": 0
+    },
+    {
+      "file": "how-we-work.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 1,
+      "book_free_call": 0
+    },
+    {
+      "file": "independence.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 1,
+      "book_free_call": 0
+    },
+    {
+      "file": "index.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 2,
+      "book_free_call": 0
+    },
+    {
+      "file": "insight-article.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 1,
+      "book_free_call": 0
+    },
+    {
+      "file": "insights.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 1,
+      "book_free_call": 0
+    },
+    {
+      "file": "privacy.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 0,
+      "book_free_call": 0
+    },
+    {
+      "file": "quick-fit-check.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 1,
+      "book_free_call": 0
+    },
+    {
+      "file": "sample-blueprint-delivery.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 1,
+      "book_free_call": 0
+    },
+    {
+      "file": "sample-blueprint.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 2,
+      "book_free_call": 0
+    },
+    {
+      "file": "services.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 2,
+      "book_free_call": 0
+    },
+    {
+      "file": "sourcing-blueprint.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 2,
+      "book_free_call": 0
+    },
+    {
+      "file": "stage-delivery-installation.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 1,
+      "book_free_call": 0
+    },
+    {
+      "file": "styleguide.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 0,
+      "book_free_call": 0
+    },
+    {
+      "file": "who-we-serve.html",
+      "req_diagnostic_buttons": 0,
+      "book_free_30min_call": 1,
+      "book_free_call": 0
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+=== TASK 5: INSIGHTS FILTER PILLS & CARD COUNT AUDIT ===
+
+DOM Article Card Count (.article-card): 6 (Confirmed exactly 6 cards)
+
+Pill "All" (filter="all"): Visible cards = 6 | Label = "6 articles"
+Pill "Delivery" (filter="delivery"): Visible cards = 1 | Label = "1 article"
+Pill "Components" (filter="components"): Visible cards = 1 | Label = "1 article"
+Pill "Finishing" (filter="finishing"): Visible cards = 1 | Label = "1 article"
+Pill "Warehousing" (filter="warehousing"): Visible cards = 1 | Label = "1 article"
+Pill "Costing" (filter="costing"): Visible cards = 1 | Label = "1 article"
+Pill "Decisions" (filter="decisions"): Visible cards = 1 | Label = "1 article"
+
+Card linking to insight-article.html:
+  Title: "The 60 km question: when to own your delivery crews"
+  href:  "insight-article.html"
+
+Explanation of earlier 12-card finding: The initial verification query selected both article card containers and nested article title wrappers using a substring search ('[class*="article"]'), matching 6 card containers and 6 inner wrappers. In the actual HTML DOM, there are exactly 6 article cards.

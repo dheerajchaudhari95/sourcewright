@@ -1,0 +1,90 @@
+=== SECTION B: MOBILE AND RESPONSIVE AUDIT ===
+
+B1: MOBILE 390PX VIEWPORT AUDIT (All 17 pages)
+| Page | Horizontal Overflow | document.scrollWidth | window.innerWidth | Overflow Elements | Narrowest Content Column (px) | Text Cut Off | Screenshot |
+|---|---|---|---|---|---|---|---|
+| index.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_index.png |
+| services.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_services.png |
+| sourcing-blueprint.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_sourcing-blueprint.png |
+| how-we-work.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_how-we-work.png |
+| sample-blueprint.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_sample-blueprint.png |
+| sample-blueprint-delivery.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_sample-blueprint-delivery.png |
+| independence.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_independence.png |
+| contact.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_contact.png |
+| who-we-serve.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_who-we-serve.png |
+| stage-delivery-installation.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_stage-delivery-installation.png |
+| insights.html | PASS (No overflow) | 390 | 390 | None | 390 | "Work email..." | b1_390_insights.png |
+| insight-article.html | PASS (No overflow) | 390 | 390 | None | 350 | None | b1_390_insight-article.png |
+| about.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_about.png |
+| quick-fit-check.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_quick-fit-check.png |
+| diagnostic-intake.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_diagnostic-intake.png |
+| booking-confirmation.html | PASS (No overflow) | 390 | 390 | None | 390 | None | b1_390_booking-confirmation.png |
+| privacy.html | PASS (No overflow) | 390 | 390 | None | 350 | None | b1_390_privacy.png |
+
+B2: HOME AT 390PX LAYOUT DETAIL
+Home sections order:
+  1. Know what to make, what to buy, and what to share. Stage by stage.
+  2. 
+  3. The question is rarely 'should we outsource?'
+  4. Six stages. One clear position for each.
+  5. From first call to a decision you can act on
+  6. A blueprint you can read, challenge and act on
+  7. Advice with no one else's interests in it
+  8. section section--bordered
+  9. Ready to clarify your sourcing positions?
+Stat grid display: block, columns: none
+Hero card width: 390px
+Buttons width check:
+  - "Request a diagnostic": width=145px, parentWidth=203px, fullWidth=false
+  - "Request a diagnostic": width=0px, parentWidth=0px, fullWidth=true
+  - "Request a diagnostic": width=168px, parentWidth=350px, fullWidth=false
+  - "See a sample blueprint": width=179px, parentWidth=350px, fullWidth=false
+  - "Read how we decide →": width=181px, parentWidth=350px, fullWidth=false
+
+B3: SAMPLE BLUEPRINT OVERVIEW AT 390PX
+Fictional client callout: Missing ("(None)")
+Client profile columns: N/A
+Verdict cards count: 6
+Signals table: Present, display=table
+
+B4: CONTACT AT 390PX
+Form present: true (24 field elements)
+Error-state example below form: Missing (None)
+Side cards count: 0
+Map placeholder present: false
+CTA band present: PASS (No CTA band as expected)
+FAQ count: 0
+
+B5: MOBILE MENU OPEN AT 390PX
+Tapping hamburger button (.header__hamburger)...
+Menu open class active: true
+Menu visible after tap: true
+Nav links in open menu: Home, Services, How we work, Sourcing Blueprint, Sample Blueprint, Who we serve, Insights, About, Independence, Quick Fit Check, Request a diagnostic
+Request diagnostic button in menu: true ("Request a diagnostic")
+Testing close with Escape key...
+Closed on Escape: true
+Testing close on link click...
+Closed on link click: true (Navigated to new page)
+Testing behavior when resized past 768px (to 1024px)...
+Closed on resize past 768px: true
+
+B6: MULTI-VIEWPORT OVERFLOW AUDIT (1440, 1024, 768, 390)
+| Page | 1440px | 1024px | 768px | 390px | Status |
+|---|---|---|---|---|---|
+| index.html | PASS | PASS | PASS | PASS | PASS |
+| services.html | PASS | PASS | PASS | PASS | PASS |
+| sourcing-blueprint.html | PASS | PASS | PASS | PASS | PASS |
+| how-we-work.html | PASS | PASS | PASS | PASS | PASS |
+| sample-blueprint.html | PASS | PASS | PASS | PASS | PASS |
+| sample-blueprint-delivery.html | PASS | PASS | PASS | PASS | PASS |
+| independence.html | PASS | PASS | PASS | PASS | PASS |
+| contact.html | PASS | PASS | PASS | PASS | PASS |
+| who-we-serve.html | PASS | PASS | PASS | PASS | PASS |
+| stage-delivery-installation.html | PASS | PASS | PASS | PASS | PASS |
+| insights.html | PASS | PASS | PASS | PASS | PASS |
+| insight-article.html | PASS | PASS | PASS | PASS | PASS |
+| about.html | PASS | PASS | PASS | PASS | PASS |
+| quick-fit-check.html | PASS | PASS | PASS | PASS | PASS |
+| diagnostic-intake.html | PASS | PASS | PASS | PASS | PASS |
+| booking-confirmation.html | PASS | PASS | PASS | PASS | PASS |
+| privacy.html | PASS | PASS | PASS | PASS | PASS |
