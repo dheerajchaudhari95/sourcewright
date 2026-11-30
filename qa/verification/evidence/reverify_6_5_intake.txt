@@ -1,6 +1,0 @@
-=== 6.5 INTAKE WIZARD VERIFICATION ===
-
-Initial active step: 3
-Skip step 3 checked -> all 16 fields disabled: true
-Reload persistence check: businessName="", skipChecked=true
-Step 6 continue click redirect URL: http://127.0.0.1:51866/booking-confirmation.html

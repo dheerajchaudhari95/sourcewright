@@ -1,8 +1,0 @@
-=== 6.2 INSIGHTS FILTER PILLS & NEWSLETTER VERIFICATION ===
-
-Pills found: [{"text":"All","filter":"all"},{"text":"Delivery","filter":"delivery"},{"text":"Components","filter":"components"},{"text":"Finishing","filter":"finishing"},{"text":"Warehousing","filter":"warehousing"},{"text":"Costing","filter":"costing"},{"text":"Decisions","filter":"decisions"}]
-Initial count label: 6 articles
-After Delivery pill: countLabel=1 article, visibleCards=1
-After All pill: countLabel=6 articles, visibleCards=6
-Newsletter invalid input message: "Enter a valid email address"
-Newsletter valid input message: "Thank you for subscribing. We will send our monthly notes to test@example.com."

@@ -1,5 +1,15 @@
 {
+  "name": "sourcewright-advisory",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "serve": "node tools/serve.js",
+    "qa": "node tools/qa/run-all.js",
+    "audit:copy": "python tools/audit_copy.py",
+    "bump": "node tools/bump-versions.js"
+  },
   "dependencies": {
+    "axe-core": "^4.11.1",
     "puppeteer-core": "^25.2.1"
   }
 }
