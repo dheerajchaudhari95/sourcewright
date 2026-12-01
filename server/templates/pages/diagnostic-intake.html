@@ -54,6 +54,7 @@
               <p class="body-lg mb-24">Tell us what your team can do today. A rough answer is fine.</p>
               
               <form id="wizard-form" novalidate>
+                <div class="sr-only" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-label="Website"></div>
                 <!-- Step 1 Container -->
                 <div class="wizard-pane" id="pane-1" style="display: none;">
                   <h3 class="h3-title mb-16">1 Business profile</h3>
@@ -99,7 +100,7 @@
                     <div class="flex flex-col gap-8">
                       <div class="flex-between pb-6" style="border-bottom: 1px solid var(--color-stone-300)">
                         <span class="body-sm">Component production</span>
-                        <select class="form-select" aria-label="Component production skill" style="width: 140px; padding: 4px 8px;">
+                        <select id="p3-skill-components" class="form-select" aria-label="Component production skill" style="width: 140px; padding: 4px 8px;">
                           <option value="Strong" selected>Strong</option>
                           <option value="Adequate">Adequate</option>
                           <option value="Weak">Weak</option>
@@ -108,7 +109,7 @@
                       </div>
                       <div class="flex-between pb-6" style="border-bottom: 1px solid var(--color-stone-300)">
                         <span class="body-sm">Finishing</span>
-                        <select class="form-select" aria-label="Finishing skill" style="width: 140px; padding: 4px 8px;">
+                        <select id="p3-skill-finishing" class="form-select" aria-label="Finishing skill" style="width: 140px; padding: 4px 8px;">
                           <option value="Strong" selected>Strong</option>
                           <option value="Adequate">Adequate</option>
                           <option value="Weak">Weak</option>
@@ -117,7 +118,7 @@
                       </div>
                       <div class="flex-between pb-6" style="border-bottom: 1px solid var(--color-stone-300)">
                         <span class="body-sm">Assembly</span>
-                        <select class="form-select" aria-label="Assembly skill" style="width: 140px; padding: 4px 8px;">
+                        <select id="p3-skill-assembly" class="form-select" aria-label="Assembly skill" style="width: 140px; padding: 4px 8px;">
                           <option value="Strong">Strong</option>
                           <option value="Adequate" selected>Adequate</option>
                           <option value="Weak">Weak</option>
@@ -126,7 +127,7 @@
                       </div>
                       <div class="flex-between pb-6" style="border-bottom: 1px solid var(--color-stone-300)">
                         <span class="body-sm">Warehousing</span>
-                        <select class="form-select" aria-label="Warehousing skill" style="width: 140px; padding: 4px 8px;">
+                        <select id="p3-skill-warehousing" class="form-select" aria-label="Warehousing skill" style="width: 140px; padding: 4px 8px;">
                           <option value="Strong">Strong</option>
                           <option value="Adequate" selected>Adequate</option>
                           <option value="Weak">Weak</option>
@@ -135,7 +136,7 @@
                       </div>
                       <div class="flex-between pb-6" style="border-bottom: 1px solid var(--color-stone-300)">
                         <span class="body-sm">Delivery and installation</span>
-                        <select class="form-select" aria-label="Delivery and installation skill" style="width: 140px; padding: 4px 8px;">
+                        <select id="p3-skill-delivery" class="form-select" aria-label="Delivery and installation skill" style="width: 140px; padding: 4px 8px;">
                           <option value="Strong">Strong</option>
                           <option value="Adequate">Adequate</option>
                           <option value="Weak" selected>Weak</option>
@@ -144,7 +145,7 @@
                       </div>
                       <div class="flex-between pb-6">
                         <span class="body-sm">After-sales service</span>
-                        <select class="form-select" aria-label="After-sales service skill" style="width: 140px; padding: 4px 8px;">
+                        <select id="p3-skill-aftersales" class="form-select" aria-label="After-sales service skill" style="width: 140px; padding: 4px 8px;">
                           <option value="Strong" selected>Strong</option>
                           <option value="Adequate">Adequate</option>
                           <option value="Weak">Weak</option>
@@ -217,6 +218,7 @@
                     <label class="form-label" for="p6-cost-per-piece">Estimated manufacturing cost per piece</label>
                     <input type="text" id="p6-cost-per-piece" class="form-input" placeholder="e.g. Rs 8,500" aria-label="Estimated manufacturing cost per piece">
                   </div>
+                  {% if DEMO_MODE %}<p class="caption-text mt-16 demo-notice" style="color: var(--color-stone-600)">This is a concept project. Details you enter are used only for the assignment and may be deleted at any time.</p>{% endif %}
                 </div>
 
                 <!-- Buttons -->

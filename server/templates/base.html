@@ -34,6 +34,7 @@
   {% include "partials/_footer.html" %}
   {% if not hide_sticky_bar %}{% include "partials/_sticky_bar.html" %}{% endif %}
 
+  <script>window.SW_CONFIG = {{ sw_config_json }};</script>
   <script src="{% static 'js/core/main.js' %}"></script>
   {% block page_scripts %}{% endblock %}
 </body>

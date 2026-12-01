@@ -95,8 +95,11 @@
                 </div>
 
                 <button type="submit" class="btn btn--primary btn--full">Book a free 30-minute call</button>
+                <div class="sr-only" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-label="Website"></div>
+                {% if TURNSTILE_SITE_KEY %}<div class="cf-turnstile mt-12" data-sitekey="{{ TURNSTILE_SITE_KEY }}"></div>{% endif %}
                 <a href="{% url 'booking_confirmation' %}" style="display: none;" aria-hidden="true" tabindex="-1">Booking confirmation</a>
                 <p class="caption-text mt-12 text-center" style="color: var(--color-stone-600)">We reply within one working day.</p>
+                {% if DEMO_MODE %}<p class="caption-text mt-8 text-center demo-notice" style="color: var(--color-stone-600)">This is a concept project. Details you enter are used only for the assignment and may be deleted at any time.</p>{% endif %}
               </form>
             </div>
           </div>

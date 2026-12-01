@@ -11,6 +11,7 @@ from .navigation import (
     NAV_ITEMS,
     SITE_INFO,
 )
+from .security import sign_form_timestamp
 
 
 def _safe_reverse(url_name: str, fragment: str = "") -> str:
@@ -42,8 +43,30 @@ def _build_organization_json_ld(site_url: str) -> str:
     return mark_safe(json.dumps(payload, ensure_ascii=True))
 
 
+def _build_sw_config_json() -> str:
+    api_mode = getattr(settings, "SW_API_MODE", "live")
+    if api_mode not in ("live", "mock"):
+        api_mode = "live"
+    payload = {
+        "mode": api_mode,
+        "apiBase": "/api/v1",
+        "demoMode": bool(getattr(settings, "DEMO_MODE", True)),
+        "consentTextVersion": getattr(settings, "PRIVACY_POLICY_VERSION", "2026-10-01"),
+        "formStartedAt": sign_form_timestamp(),
+        "turnstileSiteKey": getattr(settings, "TURNSTILE_SITE_KEY", ""),
+        "urls": {
+            "contact": _safe_reverse("contact"),
+            "bookingConfirmation": _safe_reverse("booking_confirmation"),
+            "diagnosticIntake": _safe_reverse("diagnostic_intake"),
+            "newsletterConfirmed": _safe_reverse("newsletter_confirmed"),
+            "insights": _safe_reverse("insights"),
+        },
+    }
+    return mark_safe(json.dumps(payload, ensure_ascii=True))
+
+
 def site_context(request):
-    """Inject navigation, chrome visibility flags, canonical URL, and JSON-LD."""
+    """Inject navigation, chrome visibility flags, canonical URL, JSON-LD, and SW_CONFIG."""
     resolver_match = getattr(request, "resolver_match", None)
     url_name = resolver_match.url_name if resolver_match else ""
     site_url = getattr(settings, "SITE_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -85,6 +108,8 @@ def site_context(request):
     return {
         "SITE_URL": site_url,
         "SITE_INFO": SITE_INFO,
+        "DEMO_MODE": bool(getattr(settings, "DEMO_MODE", True)),
+        "TURNSTILE_SITE_KEY": getattr(settings, "TURNSTILE_SITE_KEY", ""),
         "canonical_url": canonical_url,
         "nav_items": nav_items,
         "mobile_extra_items": mobile_extra_items,
@@ -92,4 +117,5 @@ def site_context(request):
         "hide_header_cta": url_name in HIDE_HEADER_CTA_URLS,
         "hide_sticky_bar": url_name in HIDE_STICKY_BAR_URLS,
         "organization_json_ld": _build_organization_json_ld(site_url),
+        "sw_config_json": _build_sw_config_json(),
     }

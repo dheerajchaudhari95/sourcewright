@@ -1,9 +1,10 @@
-// Contact form validation & session storage
+// Contact form validation & live API submission
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contact-form') || document.getElementById('scoping-form');
   if (!form) return;
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const cfg = window.SW_CONFIG || {};
 
   function clearErrors() {
     form.querySelectorAll('.form-error').forEach(el => el.remove());
@@ -13,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function showError(inputEl, message) {
+    if (!inputEl) return;
     inputEl.classList.add('form-input--error');
     const parent = inputEl.closest('.form-group') || inputEl.parentElement;
     parent.classList.add('form-field--error');
@@ -34,28 +36,24 @@ document.addEventListener('DOMContentLoaded', () => {
     clearErrors();
     let hasError = false;
 
-    // Full name
     const nameEl = document.getElementById('full-name');
     if (nameEl && !nameEl.value.trim()) {
       showError(nameEl, 'This field is required');
       hasError = true;
     }
 
-    // Company name
     const companyEl = document.getElementById('company-name');
     if (companyEl && !companyEl.value.trim()) {
       showError(companyEl, 'This field is required');
       hasError = true;
     }
 
-    // Phone number
     const phoneEl = document.getElementById('phone-number');
     if (phoneEl && !phoneEl.value.trim()) {
       showError(phoneEl, 'This field is required');
       hasError = true;
     }
 
-    // Work email
     const emailEl = document.getElementById('work-email');
     if (emailEl) {
       const emailVal = emailEl.value.trim();
@@ -68,7 +66,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Consent checkbox
     const consentEl = document.getElementById('consent-check');
     if (consentEl && !consentEl.checked) {
       showError(consentEl, 'This field is required');
@@ -85,7 +82,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const roleEl = document.getElementById('your-role');
     const cityEl = document.getElementById('city-state');
-    const decisionEl = document.getElementById('decision-desc');
+    const decisionEl = document.getElementById('decision-facing') || document.getElementById('decision-desc');
+    const honeypotEl = form.querySelector('input[name="website"]');
+    const turnstileEl = form.querySelector('input[name="cf-turnstile-response"]');
 
     const payload = {
       fullName: nameEl ? nameEl.value.trim() : '',
@@ -96,14 +95,48 @@ document.addEventListener('DOMContentLoaded', () => {
       email: emailEl ? emailEl.value.trim() : '',
       message: decisionEl ? decisionEl.value.trim() : '',
       consent: !!(consentEl && consentEl.checked),
-      consentTextVersion: (window.SW_CONFIG && window.SW_CONFIG.CONSENT_TEXT_VERSION) || '2026-10-01'
+      consentTextVersion: cfg.consentTextVersion || '2026-10-01',
+      website: honeypotEl ? honeypotEl.value : '',
+      formStartedAt: cfg.formStartedAt || '',
+      turnstileToken: turnstileEl ? turnstileEl.value : ''
     };
 
     try {
-      await window.SW_API.submitContact(payload);
-      window.location.href = '/booking-confirmation/';
+      const result = await window.SW_API.submitContact(payload);
+      try {
+        sessionStorage.setItem(
+          'sw_booking_conf',
+          JSON.stringify({ reference: result.reference, token: result.confirmationToken })
+        );
+      } catch (storageErr) {}
+      const targetUrl = (cfg.urls && cfg.urls.bookingConfirmation) || '';
+      if (targetUrl) {
+        window.location.href = targetUrl;
+      }
     } catch (err) {
-      showError(emailEl || form, err.message || 'Unable to submit request. Please try again.');
+      const fields = (err.details && err.details.fields) || null;
+      if (fields) {
+        const map = {
+          fullName: nameEl,
+          company: companyEl,
+          phone: phoneEl,
+          email: emailEl,
+          consent: consentEl,
+          message: decisionEl
+        };
+        let mappedAny = false;
+        Object.keys(fields).forEach((k) => {
+          if (map[k]) {
+            showError(map[k], fields[k]);
+            mappedAny = true;
+          }
+        });
+        if (!mappedAny) {
+          showError(emailEl || form, err.message || 'Unable to submit request. Please try again.');
+        }
+      } else {
+        showError(emailEl || form, err.message || 'Unable to submit request. Please try again.');
+      }
     }
   });
 });

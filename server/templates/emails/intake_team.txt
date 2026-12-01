@@ -1,0 +1,13 @@
+Diagnostic intake submitted.
+
+Reference: {{ reference }}
+Draft ID: {{ draft.draft_id }}
+Lead: {{ lead_summary }}
+Skipped steps: {{ skipped_steps }}
+Demo: {{ draft.is_demo }}
+
+Submitted data:
+{{ data_json }}
+
+Admin link:
+{{ admin_url }}

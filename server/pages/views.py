@@ -3,12 +3,14 @@ from django.contrib.staticfiles import finders
 from django.http import Http404, HttpResponse, HttpResponsePermanentRedirect
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.generic import TemplateView
-
 
 from core.navigation import BREADCRUMBS
 
 
+@method_decorator(ensure_csrf_cookie, name="dispatch")
 class StaticPageView(TemplateView):
     meta_title = ""
     meta_description = ""
@@ -22,6 +24,7 @@ class StaticPageView(TemplateView):
         return ctx
 
 
+@ensure_csrf_cookie
 def styleguide_view(request):
     """Serve the design system styleguide in dev or for staff / ALLOW_STYLEGUIDE."""
     allowed = (

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block robots %}noindex{% endblock %}
+{% block content %}
+    <section class="section section--hero">
+      <div class="container">
+        <div class="max-w-800">
+          <span class="eyebrow">THE SOURCING NOTE</span>
+          <h1 class="display-title mb-16">You are subscribed</h1>
+          <p class="body-lg mb-32">Thank you. You will receive our monthly notes. You can unsubscribe at any time from any email.</p>
+          <div class="flex gap-16" style="flex-wrap: wrap;">
+            <a href="{% url 'insights' %}" class="btn btn--primary">Go to Insights</a>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock %}

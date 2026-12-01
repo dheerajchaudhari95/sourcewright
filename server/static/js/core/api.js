@@ -1,7 +1,6 @@
 /**
- * Sourcewright Advisory - Backend Seam (Mock / Live API Client)
- * In mock mode (API_BASE === ''), uses sessionStorage/localStorage to preserve prototype behaviour.
- * In live mode, calls fetch() against API_BASE + /api/v1/... endpoints.
+ * Sourcewright Advisory - Backend Seam (Live CSRF API / Mock Fallback)
+ * Live mode is active unless window.SW_CONFIG.mode === 'mock'.
  */
 (function(global) {
   const STORAGE_KEYS = {
@@ -10,22 +9,47 @@
     COMPANY: 'sw_company',
     REFERENCE: 'sw_reference',
     INTAKE_DRAFT: 'sourcewright_diagnostic_intake',
-    CONFIRMED_CLIENT: 'sourcewright_confirmed_client'
+    CONFIRMED_CLIENT: 'sourcewright_confirmed_client',
+    BOOKING_CONF: 'sw_booking_conf',
+    DRAFT_AUTH: 'sw_intake_draft'
   };
 
+  function getConfig() {
+    return global.SW_CONFIG || {};
+  }
+
   function isMockMode() {
-    const cfg = global.SW_CONFIG || {};
-    return !cfg.API_BASE || cfg.MODE === 'mock';
+    return getConfig().mode === 'mock';
   }
 
   function getApiBase() {
-    return (global.SW_CONFIG && global.SW_CONFIG.API_BASE) || '';
+    return getConfig().apiBase || '';
   }
 
-  async function requestJson(path, options) {
-    const resp = await fetch(getApiBase() + path, Object.assign({
-      headers: { 'Content-Type': 'application/json' }
-    }, options));
+  function getCookie(name) {
+    const cookies = document.cookie ? document.cookie.split(';') : [];
+    for (let i = 0; i < cookies.length; i++) {
+      const part = cookies[i].trim();
+      if (part.startsWith(name + '=')) {
+        return decodeURIComponent(part.substring(name.length + 1));
+      }
+    }
+    return '';
+  }
+
+  async function requestJson(endpointPath, options) {
+    const opts = Object.assign({ credentials: 'same-origin' }, options || {});
+    const method = (opts.method || 'GET').toUpperCase();
+    const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+    if (method !== 'GET' && method !== 'HEAD') {
+      const csrf = getCookie('csrftoken');
+      if (csrf) {
+        headers['X-CSRFToken'] = csrf;
+      }
+    }
+    opts.headers = headers;
+
+    const resp = await fetch(getApiBase() + endpointPath, opts);
     const body = await resp.json().catch(() => ({}));
     if (!resp.ok) {
       const err = new Error(body.message || 'Request failed');
@@ -46,14 +70,20 @@
         sessionStorage.setItem(STORAGE_KEYS.EMAIL, payload.email || '');
         sessionStorage.setItem(STORAGE_KEYS.COMPANY, payload.company || '');
         sessionStorage.setItem(STORAGE_KEYS.REFERENCE, reference);
-      } catch (e) {
-        // Storage fallback
-      }
-      return { reference, confirmationToken: 'mock-token' };
+      } catch (e) {}
+      return { reference, confirmationToken: 'mock-token', firstName, email: payload.email || '' };
     }
-    return requestJson('/api/v1/leads', {
+    const cfg = getConfig();
+    const bodyPayload = Object.assign(
+      {
+        consentTextVersion: cfg.consentTextVersion || '2026-10-01',
+        formStartedAt: cfg.formStartedAt || ''
+      },
+      payload
+    );
+    return requestJson('/leads/', {
       method: 'POST',
-      body: JSON.stringify(payload)
+      body: JSON.stringify(bodyPayload)
     });
   }
 
@@ -69,40 +99,65 @@
         return { firstName: '', email: '', reference: reference || '' };
       }
     }
-    const qs = token ? `?token=${encodeURIComponent(token)}` : '';
-    return requestJson(`/api/v1/confirmations/${encodeURIComponent(reference)}${qs}`, {
-      method: 'GET'
-    });
+    if (!reference || !token) {
+      return null;
+    }
+    const qs = `?token=${encodeURIComponent(token)}`;
+    try {
+      return await requestJson(`/confirmations/${encodeURIComponent(reference)}/${qs}`, {
+        method: 'GET'
+      });
+    } catch (e) {
+      return null;
+    }
   }
 
-  async function subscribeNewsletter(email) {
+  async function subscribeNewsletter(email, extra) {
     if (isMockMode()) {
       return { accepted: true, email };
     }
-    return requestJson('/api/v1/newsletter', {
+    const cfg = getConfig();
+    const payload = Object.assign(
+      {
+        email,
+        consent: true,
+        consentTextVersion: cfg.consentTextVersion || '2026-10-01',
+        formStartedAt: cfg.formStartedAt || ''
+      },
+      extra || {}
+    );
+    return requestJson('/newsletter/', {
       method: 'POST',
-      body: JSON.stringify({ email })
+      body: JSON.stringify(payload)
     });
   }
 
-  async function saveIntakeDraft(draftId, step, data) {
+  async function createIntakeDraft(extra) {
+    if (isMockMode()) {
+      return { draftId: 'current', resumeToken: 'mock-resume' };
+    }
+    return requestJson('/intake/', {
+      method: 'POST',
+      body: JSON.stringify(extra || {})
+    });
+  }
+
+  async function saveIntakeDraft(draftId, resumeToken, step, data, skipped) {
     if (isMockMode()) {
       try {
         const key = draftId ? `${STORAGE_KEYS.INTAKE_DRAFT}_${draftId}` : STORAGE_KEYS.INTAKE_DRAFT;
-        const payload = Object.assign({ step }, data);
-        localStorage.setItem(key, JSON.stringify(payload));
-      } catch (e) {
-        // Storage fallback
-      }
+        localStorage.setItem(key, JSON.stringify(Object.assign({ step }, data)));
+      } catch (e) {}
       return { saved: true, step };
     }
-    return requestJson(`/api/v1/intake/${encodeURIComponent(draftId || 'current')}`, {
+    return requestJson(`/intake/${encodeURIComponent(draftId)}/`, {
       method: 'PUT',
-      body: JSON.stringify({ step, data })
+      headers: { 'X-Resume-Token': resumeToken || '' },
+      body: JSON.stringify({ step, data, skipped })
     });
   }
 
-  async function loadIntakeDraft(draftId) {
+  async function loadIntakeDraft(draftId, resumeToken) {
     if (isMockMode()) {
       try {
         const key = draftId ? `${STORAGE_KEYS.INTAKE_DRAFT}_${draftId}` : STORAGE_KEYS.INTAKE_DRAFT;
@@ -112,30 +167,41 @@
         return null;
       }
     }
+    if (!draftId || !resumeToken) return null;
     try {
-      return await requestJson(`/api/v1/intake/${encodeURIComponent(draftId || 'current')}`, {
-        method: 'GET'
+      return await requestJson(`/intake/${encodeURIComponent(draftId)}/`, {
+        method: 'GET',
+        headers: { 'X-Resume-Token': resumeToken }
       });
     } catch (e) {
       return null;
     }
   }
 
-  async function submitIntake(draftId, payload) {
+  async function submitIntake(draftId, resumeToken, payload) {
     if (isMockMode()) {
       try {
         if (payload && payload.businessName) {
           localStorage.setItem(STORAGE_KEYS.CONFIRMED_CLIENT, payload.businessName);
         }
-      } catch (e) {
-        // Storage fallback
-      }
+      } catch (e) {}
       const ref = (function() {
         try { return sessionStorage.getItem(STORAGE_KEYS.REFERENCE); } catch (e) { return null; }
       })() || 'SW-2026-0142';
       return { reference: ref };
     }
-    return requestJson(`/api/v1/intake/${encodeURIComponent(draftId || 'current')}/submit`, {
+    return requestJson(`/intake/${encodeURIComponent(draftId)}/submit/`, {
+      method: 'POST',
+      headers: { 'X-Resume-Token': resumeToken || '' },
+      body: JSON.stringify(payload || {})
+    });
+  }
+
+  async function submitFitCheck(payload) {
+    if (isMockMode()) {
+      return { saved: true };
+    }
+    return requestJson('/fit-checks/', {
       method: 'POST',
       body: JSON.stringify(payload || {})
     });
@@ -145,8 +211,10 @@
     submitContact,
     getConfirmation,
     subscribeNewsletter,
+    createIntakeDraft,
     saveIntakeDraft,
     loadIntakeDraft,
-    submitIntake
+    submitIntake,
+    submitFitCheck
   };
 })(window);

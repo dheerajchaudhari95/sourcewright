@@ -29,7 +29,9 @@ const CLEAN_ROUTES = [
   '/diagnostic-intake/',
   '/booking-confirmation/',
   '/privacy/',
-  '/styleguide/'
+  '/styleguide/',
+  '/newsletter/confirmed/',
+  '/newsletter/unsubscribed/'
 ];
 
 function findChrome() {

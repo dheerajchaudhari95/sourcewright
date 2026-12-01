@@ -1,0 +1,18 @@
+New scoping request received.
+
+Reference: {{ lead.reference }}
+Full name: {{ lead.full_name }}
+Role: {{ lead.role|default:"Not provided" }}
+Company: {{ lead.company }}
+City and state: {{ lead.city_state|default:"Not provided" }}
+Phone: {{ lead.phone }}
+Email: {{ lead.email }}
+Source: {{ lead.source }}
+Consent version: {{ lead.consent_text_version }}
+Demo: {{ lead.is_demo }}
+
+Message:
+{{ lead.message|default:"None" }}
+
+Admin link:
+{{ admin_url }}

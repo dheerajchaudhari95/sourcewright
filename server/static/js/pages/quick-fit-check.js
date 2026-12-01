@@ -1,4 +1,4 @@
-// Quick fit check dynamic calculation
+// Quick fit check dynamic calculation & anonymous API persistence
 const QUICK_FIT_RULES = {
   stageDescriptions: {
     'Component production': 'Which parts to buy in and which to keep.',
@@ -19,26 +19,22 @@ const QUICK_FIT_RULES = {
     notFit: {
       status: 'Probably not the right fit',
       desc: 'A diagnostic is built for residential furniture makers weighing make, buy or hybrid decisions across their operation. From your answers, we are probably not the right advisors for this decision. Write to us and we will tell you plainly, within one working day.',
-      btnText: 'Contact us',
-      btnHref: '/contact/'
+      btnText: 'Contact us'
     },
     scopeFirst: {
       status: 'Possibly a fit, scope first',
       desc: 'A diagnostic could help, but the scope needs a conversation first. Office and hospitality furniture involves different suppliers and project cycles, so we would agree what a diagnostic covers before you commit to anything.',
-      btnText: 'Book a free 30-minute call',
-      btnHref: '/contact/'
+      btnText: 'Book a free 30-minute call'
     },
     conversationFirst: {
       status: 'A conversation first',
       desc: 'You are still exploring, and a full diagnostic may be more than you need right now. A free 30-minute scoping call is a better first step. We will tell you which decisions are worth studying and which can wait.',
-      btnText: 'Book a free 30-minute call',
-      btnHref: '/contact/'
+      btnText: 'Book a free 30-minute call'
     },
     goodFit: {
       status: 'A good fit',
       desc: 'You make residential furniture, you have a real decision ahead, and you want to decide yourself. A diagnostic should help.',
-      btnText: 'Book a free 30-minute call',
-      btnHref: '/contact/'
+      btnText: 'Book a free 30-minute call'
     }
   }
 };
@@ -49,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultDesc = document.getElementById('result-desc');
   const stagesContainer = document.getElementById('stages-container');
   const resultCtaBtn = document.getElementById('result-cta-btn');
+  const cfg = window.SW_CONFIG || {};
 
   if (!form) return;
 
@@ -59,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return QUICK_FIT_RULES.outcomes.goodFit;
   }
 
-  function updateResult() {
+  function updateResult(sendToApi) {
     const getVal = (name) => {
       const radio = form.querySelector(`input[name="${name}"]:checked`);
       return radio ? radio.value : null;
@@ -88,12 +85,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const outcome = evaluateOutcome(q1, q2, q4, q6);
+    const contactHref = (cfg.urls && cfg.urls.contact) || (resultCtaBtn ? resultCtaBtn.getAttribute('href') : '');
 
     if (resultStatus) resultStatus.textContent = outcome.status;
     if (resultDesc) resultDesc.textContent = outcome.desc;
     if (resultCtaBtn) {
       resultCtaBtn.textContent = outcome.btnText;
-      resultCtaBtn.href = outcome.btnHref;
+      if (contactHref) resultCtaBtn.href = contactHref;
     }
 
     const stages = QUICK_FIT_RULES.decisionTriples[q3] || ['Delivery and installation', 'Warehousing', 'Component production'];
@@ -110,15 +108,25 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    if (sendToApi && window.SW_API && window.SW_API.submitFitCheck) {
+      try {
+        window.SW_API.submitFitCheck({
+          answers: { q1, q2, q3, q4, q5, q6 },
+          result: outcome.status,
+          recommendedStages: stages
+        }).catch(() => {});
+      } catch (err) {}
+    }
+
     return true;
   }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    updateResult();
+    updateResult(true);
   });
 
   form.addEventListener('change', () => {
-    updateResult();
+    updateResult(false);
   });
 });

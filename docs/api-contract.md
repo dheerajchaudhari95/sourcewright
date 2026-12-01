@@ -1,84 +1,86 @@
 # Sourcewright Advisory - Backend API Contract (`/api/v1`)
 
-This document defines the planned JSON API consumed by `web/assets/js/core/api.js` when `SW_CONFIG.API_BASE` is configured for production (`MODE: "live"`). All endpoints use JSON (`Content-Type: application/json`) over HTTPS.
+All API endpoints are served on the same origin under `/api/v1/` by Django REST Framework, use JSON (`Content-Type: application/json`), enforce `X-CSRFToken` on state-changing requests (`POST`, `PUT`), and reject payloads over `65536` bytes or malformed JSON cleanly.
 
 ---
 
 ## 1. Endpoints
 
-### `POST /api/v1/leads`
-Submits a free 30-minute scoping call request from `contact.html`.
+### `POST /api/v1/leads/`
+Submits a scoping call request from `/contact/`. Enforces the `website` honeypot (filled returns fake `201` without saving), `formStartedAt` signed timestamp (`>= 3s`), `leads` rate limit (`5/hour`), and optional Cloudflare Turnstile verification.
 
 **Request Body:**
 ```json
 {
-  "fullName": "Rajesh Sharma",
+  "fullName": "Rohit Malhotra",
   "role": "Owner or Managing Director",
-  "company": "Sharma Woodworks",
+  "company": "Malhotra Home Furnishings",
   "cityState": "Panipat, Haryana",
-  "phone": "+91 98765 43210",
-  "email": "rajesh@sharmawood.com",
+  "phone": "+91 98100 00000",
+  "email": "rohit@malhotrafurnishings.in",
   "message": "Evaluating whether to partner on outer-region delivery.",
   "consent": true,
-  "consentTextVersion": "2026-10-01"
+  "consentTextVersion": "2026-10-01",
+  "website": "",
+  "formStartedAt": "<signed-timestamp>"
 }
 ```
 
-**Validation Rules (mirrors client validation):**
-- `fullName`: required, non-empty string (max 120 chars).
-- `company`: required, non-empty string (max 160 chars).
-- `phone`: required, non-empty string (7 to 25 chars).
-- `email`: required, valid email format (`^[^\s@]+@[^\s@]+\.[^\s@]+$`).
-- `role`: optional string.
-- `cityState`: optional string.
-- `message`: optional string (max 4,000 chars).
-- `consent`: required boolean, must be `true`.
-- `consentTextVersion`: required string identifying the privacy/consent wording version.
+**Validation Rules:**
+- `fullName`: required, stripped of HTML (max 120 chars). Error: `"This field is required"`.
+- `company`: required, stripped of HTML (max 160 chars). Error: `"This field is required"`.
+- `phone`: required, Indian 10-digit formats with optional `+91` / leading `0` (spaces and dashes tolerated). Error: `"This field is required"` or `"Enter a valid 10-digit Indian phone number"`.
+- `email`: required, valid email format (max 254 chars). Error: `"This field is required"` or `"Enter a valid email address"`.
+- `role`, `cityState` (max 120 chars), `message` (max 4,000 chars): optional, HTML stripped.
+- `consent`: required boolean `true`. Error: `"This field is required"`.
 
 **Success Response (`201 Created`):**
 ```json
 {
-  "reference": "SW-2026-0142",
-  "confirmationToken": "opaque-signed-token"
+  "reference": "SW-2026-0001",
+  "confirmationToken": "opaque-token-returned-once",
+  "firstName": "Rohit",
+  "email": "rohit@malhotrafurnishings.in"
 }
 ```
 
 **Error Responses:**
 - `400 Bad Request`: `{ "error": "VALIDATION_ERROR", "fields": { "email": "Enter a valid email address" } }`
+- `403 Forbidden`: missing or invalid CSRF token
 - `429 Too Many Requests`: `{ "error": "RATE_LIMITED", "message": "Please wait before submitting again." }`
 
 ---
 
-### `GET /api/v1/confirmations/{reference}?token={confirmationToken}`
-Retrieves minimal non-sensitive confirmation details for `booking-confirmation.html`.
+### `GET /api/v1/confirmations/{reference}/?token={confirmationToken}`
+Returns confirmation details only when `token` matches the SHA-256 hash stored on the lead.
 
 **Success Response (`200 OK`):**
 ```json
 {
-  "reference": "SW-2026-0142",
-  "firstName": "Rajesh",
-  "email": "rajesh@sharmawood.com"
+  "firstName": "Rohit",
+  "email": "rohit@malhotrafurnishings.in",
+  "reference": "SW-2026-0001"
 }
 ```
 
-**Error Responses:**
-- `401 Unauthorized` / `403 Forbidden`: invalid or expired `token`.
+**Error Response:**
 - `404 Not Found`: `{ "error": "NOT_FOUND", "message": "Reference not found." }`
 
 ---
 
-### `POST /api/v1/newsletter`
-Subscribes an email address to *The Sourcing Note* from `insights.html`.
+### `POST /api/v1/newsletter/`
+Starts double opt-in subscription for *The Sourcing Note*. Always returns `202 Accepted` on valid payloads without revealing whether an email is already subscribed. Enforces `website` honeypot, `formStartedAt` (`>= 3s`), `newsletter` rate limit (`5/hour`), and optional Turnstile.
 
 **Request Body:**
 ```json
 {
-  "email": "rajesh@sharmawood.com"
+  "email": "rohit@malhotrafurnishings.in",
+  "consent": true,
+  "consentTextVersion": "2026-10-01",
+  "website": "",
+  "formStartedAt": "<signed-timestamp>"
 }
 ```
-
-**Validation Rules:**
-- `email`: required, valid email format (`^[^\s@]+@[^\s@]+\.[^\s@]+$`).
 
 **Success Response (`202 Accepted`):**
 ```json
@@ -87,77 +89,54 @@ Subscribes an email address to *The Sourcing Note* from `insights.html`.
 }
 ```
 
-**Error Responses:**
-- `400 Bad Request`: `{ "error": "VALIDATION_ERROR", "message": "Enter a valid email address" }`
-- `429 Too Many Requests`: `{ "error": "RATE_LIMITED" }`
+Double opt-in web routes:
+- `GET /newsletter/confirm/{token}/` confirms subscriber and redirects to `/newsletter/confirmed/` (`noindex`).
+- `GET /newsletter/unsubscribe/{token}/` marks unsubscribed and redirects to `/newsletter/unsubscribed/` (`noindex`).
 
 ---
 
-### `PUT /api/v1/intake/{draftId}`
-Saves partial progress for the 6-step diagnostic intake form (`diagnostic-intake.html`).
+### `POST /api/v1/intake/`
+Creates a new 6-step diagnostic intake draft (`intake` rate limit: `120/hour`). Optionally links a valid booking confirmation via `leadReference` + `confirmationToken`.
 
-**Request Body:**
+**Success Response (`201 Created`):**
+```json
+{
+  "draftId": "uuid",
+  "resumeToken": "opaque-resume-token"
+}
+```
+
+### `GET /api/v1/intake/{draftId}/` and `PUT /api/v1/intake/{draftId}/`
+Both require header `X-Resume-Token: {resumeToken}` (returns `404` if missing or invalid).
+
+`PUT` request body:
 ```json
 {
   "step": 3,
-  "data": {
-    "skipStep3": false,
-    "inputs": {
-      "p1-business-name": "Sharma Woodworks"
-    }
-  }
+  "data": { "skipStep3": false, "inputs": {} },
+  "skipped": false
 }
 ```
 
-**Validation Rules:**
-- `step`: integer between `1` and `6`.
-- `data`: JSON object containing step field values.
+`PUT` response (`200 OK`): `{ "saved": true, "step": 3, "skippedSteps": [] }`
 
-**Success Response (`200 OK`):**
+### `POST /api/v1/intake/{draftId}/submit/`
+Requires `X-Resume-Token`. Attaches to a valid lead via `(leadReference, confirmationToken)` or creates a `Lead` with `source="intake"` from contact details in the payload/data, marks the draft submitted, emails the team notification, and returns `200 OK`:
+```json
+{
+  "reference": "SW-2026-0001"
+}
+```
+
+---
+
+### `POST /api/v1/fit-checks/`
+Stores anonymous Quick Fit Check results (`answers`, `result`, `recommendedStages`) with no PII and no IP hash (`fit_checks` rate limit: `60/hour`).
+
+**Success Response (`201 Created`):**
 ```json
 {
   "saved": true,
-  "step": 3
+  "id": 1
 }
 ```
-
-**Error Responses:**
-- `400 Bad Request`: invalid step or malformed payload.
-- `404 Not Found`: unknown `draftId`.
-
----
-
-### `POST /api/v1/intake/{draftId}/submit`
-Finalizes and submits the completed diagnostic intake.
-
-**Request Body:**
-```json
-{
-  "businessName": "Sharma Woodworks",
-  "data": {
-    "skipStep3": false,
-    "inputs": {}
-  }
-}
-```
-
-**Success Response (`200 OK`):**
-```json
-{
-  "reference": "SW-2026-0142"
-}
-```
-
-**Error Responses:**
-- `400 Bad Request`: `{ "error": "VALIDATION_ERROR", "message": "Draft incomplete." }`
-- `404 Not Found`: unknown `draftId`.
-
----
-
-## 2. Security, Privacy & Operational Notes
-
-- **Consent Record:** Every `POST /api/v1/leads` submission must persist a consent audit record containing UTC timestamp, `consentTextVersion`, and client IP address.
-- **Spam Protection:** Apply a hidden honeypot field on public forms, per-IP rate limiting (e.g., 5 requests/minute on `/leads` and `/newsletter`), and server-verified CAPTCHA if automated abuse occurs.
-- **Email Notification:** On valid `POST /api/v1/leads`, enqueue an internal notification to `hello@sourcewright.in` and a confirmation email to the submitter.
-- **CORS:** Restrict `Access-Control-Allow-Origin` to the production website origin only.
-- **No PII in Browser Storage in Production:** In `MODE: "live"`, do not store names, emails, phone numbers, or intake answers in `sessionStorage` or `localStorage`; pass only the opaque `reference` and short-lived `confirmationToken` via URL or HTTP-only session cookie.

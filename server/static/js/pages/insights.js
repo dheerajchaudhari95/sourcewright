@@ -1,8 +1,9 @@
-// Insights hub filtering & newsletter validation
+// Insights hub filtering & newsletter subscription
 document.addEventListener('DOMContentLoaded', () => {
   const pills = document.querySelectorAll('.pill, .filter-pill');
   const cards = document.querySelectorAll('.article-card');
   const countEl = document.getElementById('article-count-label') || document.getElementById('article-count');
+  const cfg = window.SW_CONFIG || {};
 
   pills.forEach(pill => {
     pill.addEventListener('click', (e) => {
@@ -33,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Newsletter Validation
+  // Newsletter Validation & Double Opt-In Submit
   const form = document.getElementById('newsletter-form');
   const emailInput = document.getElementById('newsletter-email');
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -56,15 +57,22 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      const honeypotEl = form.querySelector('input[name="website"]');
+      const turnstileEl = form.querySelector('input[name="cf-turnstile-response"]');
+
       try {
-        await window.SW_API.subscribeNewsletter(val);
+        await window.SW_API.subscribeNewsletter(val, {
+          website: honeypotEl ? honeypotEl.value : '',
+          formStartedAt: cfg.formStartedAt || '',
+          turnstileToken: turnstileEl ? turnstileEl.value : ''
+        });
         const success = document.createElement('div');
         success.className = 'form-success';
         success.style.color = '#A7F3D0';
         success.style.fontSize = '14px';
         success.style.width = '100%';
         success.style.marginTop = '8px';
-        success.textContent = 'Thank you for subscribing. We will send our monthly notes to ' + val + '.';
+        success.textContent = 'Check your email to confirm your subscription.';
         form.appendChild(success);
         if (emailInput) emailInput.value = '';
       } catch (errResp) {

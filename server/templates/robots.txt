@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /styleguide/
 Disallow: /booking-confirmation/
+Disallow: /newsletter/
 
 Sitemap: {{ SITE_URL }}/sitemap.xml

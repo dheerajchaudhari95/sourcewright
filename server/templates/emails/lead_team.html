@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #161A18; line-height: 1.6; max-width: 600px; margin: 0 auto; padding: 24px;">
+  <h2 style="color: #12372F;">New request {{ lead.reference }}</h2>
+  <ul>
+    <li><strong>Full name:</strong> {{ lead.full_name }}</li>
+    <li><strong>Role:</strong> {{ lead.role|default:"Not provided" }}</li>
+    <li><strong>Company:</strong> {{ lead.company }}</li>
+    <li><strong>City and state:</strong> {{ lead.city_state|default:"Not provided" }}</li>
+    <li><strong>Phone:</strong> {{ lead.phone }}</li>
+    <li><strong>Email:</strong> {{ lead.email }}</li>
+    <li><strong>Source:</strong> {{ lead.source }}</li>
+    <li><strong>Consent version:</strong> {{ lead.consent_text_version }}</li>
+    <li><strong>Demo:</strong> {{ lead.is_demo }}</li>
+  </ul>
+  <p><strong>Message:</strong><br>{{ lead.message|default:"None"|linebreaksbr }}</p>
+  <p><a href="{{ admin_url }}" style="color: #12372F; font-weight: 600;">View in Django admin</a></p>
+</body>
+</html>

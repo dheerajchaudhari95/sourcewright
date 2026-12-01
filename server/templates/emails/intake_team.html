@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #161A18; line-height: 1.6; max-width: 600px; margin: 0 auto; padding: 24px;">
+  <h2 style="color: #12372F;">Diagnostic intake submitted: {{ reference }}</h2>
+  <ul>
+    <li><strong>Draft ID:</strong> {{ draft.draft_id }}</li>
+    <li><strong>Lead:</strong> {{ lead_summary }}</li>
+    <li><strong>Skipped steps:</strong> {{ skipped_steps }}</li>
+    <li><strong>Demo:</strong> {{ draft.is_demo }}</li>
+  </ul>
+  <pre style="background: #F4F2EE; padding: 12px; border-radius: 4px; overflow-x: auto;">{{ data_json }}</pre>
+  <p><a href="{{ admin_url }}" style="color: #12372F; font-weight: 600;">View draft in Django admin</a></p>
+</body>
+</html>

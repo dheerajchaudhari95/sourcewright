@@ -8,7 +8,7 @@
       </div>
       {% for col in footer_columns %}
       <div class="footer__col">
-        <div class="footer__heading" role="heading" aria-level="3">{{ col.heading }}</div>
+        <div class="footer__heading" role="heading" aria-level="2">{{ col.heading }}</div>
         <ul class="footer__list">
           {% for lnk in col.links %}
           <li><a href="{{ lnk.url }}" class="footer__link">{{ lnk.label }}</a></li>
@@ -17,7 +17,7 @@
       </div>
       {% endfor %}
       <div class="footer__col">
-        <div class="footer__heading" role="heading" aria-level="3">Office &amp; Contact</div>
+        <div class="footer__heading" role="heading" aria-level="2">Office &amp; Contact</div>
         <address class="footer__address">
           {{ SITE_INFO.address.name }}<br>
           {{ SITE_INFO.address.street }}<br>

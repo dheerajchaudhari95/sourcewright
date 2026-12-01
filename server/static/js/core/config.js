@@ -1,12 +1,15 @@
 /**
- * Sourcewright Advisory - Runtime Configuration
- * Set API_BASE (e.g. 'https://api.sourcewright.in') and MODE: 'live' when connecting a backend.
+ * Sourcewright Advisory - Runtime Configuration Fallback
+ * Server-rendered base.html populates window.SW_CONFIG directly.
  */
 (function(global) {
-  const apiBase = '';
-  global.SW_CONFIG = {
-    API_BASE: apiBase,
-    MODE: apiBase ? 'live' : 'mock',
-    CONSENT_TEXT_VERSION: '2026-10-01'
-  };
+  if (!global.SW_CONFIG) {
+    global.SW_CONFIG = {
+      mode: 'live',
+      apiBase: '/api/v1',
+      demoMode: true,
+      consentTextVersion: '2026-10-01',
+      urls: {}
+    };
+  }
 })(window);
