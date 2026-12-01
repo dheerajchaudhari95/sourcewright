@@ -1,0 +1,37 @@
+<footer id="footer-mount" class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="{% url 'home' %}" class="footer__logo">{{ SITE_INFO.brand }}</a>
+        <p class="footer__tagline">{{ SITE_INFO.footer_tagline }}</p>
+        <p class="footer__footnote">{{ SITE_INFO.fictional_notice }}</p>
+      </div>
+      {% for col in footer_columns %}
+      <div class="footer__col">
+        <div class="footer__heading" role="heading" aria-level="3">{{ col.heading }}</div>
+        <ul class="footer__list">
+          {% for lnk in col.links %}
+          <li><a href="{{ lnk.url }}" class="footer__link">{{ lnk.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+      <div class="footer__col">
+        <div class="footer__heading" role="heading" aria-level="3">Office &amp; Contact</div>
+        <address class="footer__address">
+          {{ SITE_INFO.address.name }}<br>
+          {{ SITE_INFO.address.street }}<br>
+          {{ SITE_INFO.address.city }}, {{ SITE_INFO.address.region }} {{ SITE_INFO.address.postal_code }}<br><br>
+          Phone: <a href="{{ SITE_INFO.phone_href }}" class="footer__link">{{ SITE_INFO.phone_display }}</a><br>
+          Email: <a href="{{ SITE_INFO.email_href }}" class="footer__link">{{ SITE_INFO.email }}</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; {{ SITE_INFO.copyright }}</p>
+      <div class="footer__bottom-links">
+        <a href="{% url 'privacy' %}" class="footer__link">Privacy policy</a>
+      </div>
+    </div>
+  </div>
+</footer>

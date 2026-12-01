@@ -1,0 +1,9 @@
+<div class="accordion-item{% if is_open %} accordion-item--open{% endif %}">
+  <button class="accordion-header" aria-expanded="{% if is_open %}true{% else %}false{% endif %}">
+    <span>{{ question }}</span>
+    <span class="accordion-icon" aria-hidden="true">{% if is_open %}&minus;{% else %}+{% endif %}</span>
+  </button>
+  <div class="accordion-content">
+    <p>{{ answer }}</p>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<header id="header-mount" class="header" role="banner">
+  <div class="container">
+    <div class="header__inner">
+      <a href="{% url 'home' %}" class="header__logo">{{ SITE_INFO.brand }}</a>
+      <nav class="header__nav" aria-label="Main Navigation">
+        <ul class="nav__list">
+          {% for item in nav_items %}
+          <li><a href="{{ item.url }}" class="nav__link {% if item.is_active %}nav__link--active{% endif %}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <div class="header__actions">
+        {% if not hide_header_cta %}<a href="{% url 'contact' %}" class="btn btn--primary">Book a free call</a>{% endif %}
+        <button class="header__hamburger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  {% include "partials/_mobile_menu.html" %}
+</header>

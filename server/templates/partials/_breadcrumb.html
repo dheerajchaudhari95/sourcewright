@@ -1,0 +1,10 @@
+<nav class="breadcrumb{% if extra_class %} {{ extra_class }}{% endif %}" aria-label="Breadcrumb">
+  {% for crumb in crumbs %}
+    {% if not forloop.first %}<span class="breadcrumb__separator">/</span>{% endif %}
+    {% if crumb.url_name %}
+      <a href="{% url crumb.url_name %}">{{ crumb.label }}</a>
+    {% else %}
+      <span class="breadcrumb__current">{{ crumb.label }}</span>
+    {% endif %}
+  {% endfor %}
+</nav>

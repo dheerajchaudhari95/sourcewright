@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <section class="section section--hero">
+      <div class="container">
+        {% include "partials/_breadcrumb.html" with crumbs=breadcrumbs %}
+        <span class="eyebrow">ABOUT SOURCEWRIGHT</span>
+        <h1 class="display-title mb-16">A small team with a narrow focus</h1>
+        <p class="body-lg max-w-800">We advise residential furniture makers on one question: what to make, what to buy, and what to share. Nothing else.</p>
+      </div>
+    </section>
+
+    <!-- Section B: Our story -->
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="grid-2" style="align-items: start;">
+          <div>
+            <h2 class="h2-title mb-16">Why we started</h2>
+          </div>
+          <div>
+            <p class="body-lg mb-16">Sourcewright began in 2022 in Ghaziabad. Our founders had spent years inside furniture and home-furnishing businesses and kept seeing the same pattern: owners made sourcing decisions by instinct or by whichever advisor called first, and many of those advisors earned more when the client outsourced more.</p>
+            <p class="body-lg">We built Sourcewright to be the advisor we wished those owners had: independent, specific to furniture, and willing to show the reasoning. Since 2022 we have completed 46 diagnostics for makers in nine states.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section C: The partners -->
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container">
+        <h2 class="h2-title mb-32">The partners</h2>
+        <div class="grid-2">
+          <!-- Meera -->
+          <div class="team-card">
+            <h3 class="h3-title mb-4">Meera Kapoor</h3>
+            <div class="caption-text mb-12" style="color: var(--color-forest-700); font-weight: 600">Founding Partner</div>
+            <p class="body-text">Meera has fifteen years of operations and strategy experience in furniture and home-furnishing companies across North India. She reviews every blueprint before it reaches a client.</p>
+          </div>
+
+          <!-- Arjun -->
+          <div class="team-card">
+            <h3 class="h3-title mb-4">Arjun Rao</h3>
+            <div class="caption-text mb-12" style="color: var(--color-forest-700); font-weight: 600">Partner, Supply Chain</div>
+            <p class="body-text">Arjun leads our work on delivery, warehousing and logistics decisions. He previously ran supply chain operations at a Delhi NCR modular furniture manufacturer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section D: How we work -->
+    <section class="section section--bordered">
+      <div class="container">
+        <h2 class="h2-title mb-32">How we work</h2>
+        <div class="grid-2">
+          <div class="content-card">
+            <h3 class="h4-title mb-8">Show the reasoning</h3>
+            <p class="body-text">If we cannot explain a verdict simply, we do not give it.</p>
+          </div>
+          <div class="content-card">
+            <h3 class="h4-title mb-8">Stay independent</h3>
+            <p class="body-text">No commissions, no implementation fees, no exceptions.</p>
+          </div>
+          <div class="content-card">
+            <h3 class="h4-title mb-8">Respect the workshop</h3>
+            <p class="body-text">Owners know their craft and their customers. We bring structure, not lectures.</p>
+          </div>
+          <div class="content-card">
+            <h3 class="h4-title mb-8">Say what we do not know</h3>
+            <p class="body-text">Every verdict carries a confidence level, and low data means low confidence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section E: Numbers (forest-700) -->
+    <section class="section" style="background-color: var(--color-forest-700); color: var(--color-white);">
+      <div class="container">
+        <div class="grid-4 text-center">
+          <div class="stat-block">
+            <div class="stat-block__value mb-8" style="color: var(--color-white); font-family: var(--font-serif); font-size: 48px; font-weight: 700">2022</div>
+            <div class="stat-block__label" style="color: var(--color-forest-50); font-size: 16px;">year we began</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-block__value mb-8" style="color: var(--color-white); font-family: var(--font-serif); font-size: 48px; font-weight: 700">46</div>
+            <div class="stat-block__label" style="color: var(--color-forest-50); font-size: 16px;">diagnostics completed</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-block__value mb-8" style="color: var(--color-white); font-family: var(--font-serif); font-size: 48px; font-weight: 700">9</div>
+            <div class="stat-block__label" style="color: var(--color-forest-50); font-size: 16px;">states where our clients operate</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-block__value mb-8" style="color: var(--color-white); font-family: var(--font-serif); font-size: 48px; font-weight: 700">2</div>
+            <div class="stat-block__label" style="color: var(--color-forest-50); font-size: 16px;">partners review every blueprint</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section F: Visit us (white) -->
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container">
+        <div class="grid-2" style="align-items: center; gap: var(--space-48);">
+          <div>
+            <h2 class="h2-title mb-16">Our office</h2>
+            <p class="body-lg mb-16">Sourcewright Advisory Pvt. Ltd., Hindon Business Centre, Ghaziabad, Uttar Pradesh 201002</p>
+            <p class="body-text mb-20" style="color: var(--color-stone-600)">Monday to Saturday, 10:00 to 18:00 IST</p>
+            <a href="{% url 'contact' %}" class="btn btn--secondary" style="display: inline-block;">Contact us</a>
+          </div>
+          <div class="text-center" style="background-color: var(--color-canvas); border: 1px solid var(--color-stone-300); border-radius: var(--radius-md); padding: var(--space-48)">
+            <span class="caption-text" style="color: var(--color-stone-600); font-weight: 500;">Map: Ghaziabad office</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    {% include "partials/_cta_band.html" with heading="Ready to work with an independent advisor?" body="Book an initial scoping call with Meera or Arjun to assess your options." btn_text="Book a free 30-minute call" %}
+{% endblock %}

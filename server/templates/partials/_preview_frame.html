@@ -1,0 +1,6 @@
+<a href="{% url 'sample_blueprint_document' %}#page-{{ page_num }}" class="doc-preview-card"{% if center %} style="margin: 0 auto;"{% endif %}>
+  <div class="doc-preview-viewport">
+    <iframe src="{% url 'sample_blueprint_document' %}?embed=1&amp;page={{ page_num }}" width="794" height="1123" scrolling="no" loading="lazy" title="{{ title }}" aria-hidden="true" tabindex="-1"></iframe>
+  </div>
+  <span class="doc-preview-caption">{{ caption }}</span>
+</a>

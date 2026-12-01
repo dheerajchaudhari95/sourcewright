@@ -1,29 +1,31 @@
 import os
 import re
+import sys
+import urllib.request
 from bs4 import BeautifulSoup
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SERVER_DIR = os.path.join(ROOT_DIR, "server")
 COPY_SOURCE = os.path.join(ROOT_DIR, "content", "copy-source.txt")
-PROTOTYPE_DIR = os.path.join(ROOT_DIR, "web")
 
 PAGE_MAP = {
-    1: ("index.html", "Home"),
-    2: ("services.html", "Services"),
-    3: ("sourcing-blueprint.html", "Sourcing Blueprint"),
-    4: ("how-we-work.html", "How we work"),
-    5: ("sample-blueprint.html", "Sample Blueprint overview"),
-    6: ("sample-blueprint-document.html", "Sample Blueprint document"),
-    7: ("independence.html", "Independence"),
-    8: ("contact.html", "Contact"),
-    9: ("who-we-serve.html", "Who we serve"),
-    10: ("stage-delivery-installation.html", "Stage page Delivery and installation"),
-    11: ("insights.html", "Insights hub"),
-    12: ("insight-article.html", "Insight article"),
-    13: ("about.html", "About"),
-    14: ("quick-fit-check.html", "Quick fit check"),
-    15: ("diagnostic-intake.html", "Diagnostic intake"),
-    16: ("booking-confirmation.html", "Booking confirmation"),
-    17: ("privacy.html", "Privacy policy"),
+    1: ("/", "Home"),
+    2: ("/services/", "Services"),
+    3: ("/sourcing-blueprint/", "Sourcing Blueprint"),
+    4: ("/how-we-work/", "How we work"),
+    5: ("/sample-blueprint/", "Sample Blueprint overview"),
+    6: ("/sample-blueprint/document/", "Sample Blueprint document"),
+    7: ("/independence/", "Independence"),
+    8: ("/contact/", "Contact"),
+    9: ("/who-we-serve/", "Who we serve"),
+    10: ("/stages/delivery-and-installation/", "Stage page Delivery and installation"),
+    11: ("/insights/", "Insights hub"),
+    12: ("/insights/the-60-km-question/", "Insight article"),
+    13: ("/about/", "About"),
+    14: ("/quick-fit-check/", "Quick fit check"),
+    15: ("/diagnostic-intake/", "Diagnostic intake"),
+    16: ("/booking-confirmation/", "Booking confirmation"),
+    17: ("/privacy/", "Privacy policy"),
 }
 
 IGNORE_PROMPT_STRINGS = {
@@ -74,13 +76,15 @@ SHARED_IGNORE = {
     "RESULT", "Relevant stages we would look at first:"
 }
 
+
 def clean_text(text):
     text = text.replace('\xa0', ' ')
-    text = text.replace('’', "'").replace('‘', "'")
-    text = text.replace('“', '"').replace('”', '"')
+    text = text.replace('\u2019', "'").replace('\u2018', "'")
+    text = text.replace('\u201c', '"').replace('\u201d', '"')
     text = text.replace('\u2014', '-').replace('\u2013', '-')
     text = re.sub(r'\s+', ' ', text)
     return text.strip()
+
 
 def get_frame_text(frame_num, raw_text):
     pattern = rf"FRAME {frame_num}:(.*?)(?=(?:FRAME \d+:|GLOBAL RULES|$))"
@@ -88,6 +92,7 @@ def get_frame_text(frame_num, raw_text):
     if not match:
         return ""
     return match.group(1).strip()
+
 
 def extract_canonical_items(frame_text):
     raw_quotes = re.findall(r'"([^"\n\r]+)"', frame_text)
@@ -101,43 +106,61 @@ def extract_canonical_items(frame_text):
                 items.append(cleaned)
     return items
 
-def run_audit():
+
+def build_fetcher(base_url=None):
+    if base_url:
+        base = base_url.rstrip("/")
+
+        def fetch_http(route):
+            with urllib.request.urlopen(f"{base}{route}", timeout=10) as resp:
+                return resp.read().decode("utf-8")
+
+        return fetch_http
+
+    if SERVER_DIR not in sys.path:
+        sys.path.insert(0, SERVER_DIR)
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.dev")
+    import django
+    django.setup()
+    from django.test import Client
+
+    client = Client()
+
+    def fetch_django(route):
+        resp = client.get(route)
+        if resp.status_code != 200:
+            raise RuntimeError(f"GET {route} returned HTTP {resp.status_code}")
+        return resp.content.decode("utf-8")
+
+    return fetch_django
+
+
+def run_audit(base_url=None):
     with open(COPY_SOURCE, "r", encoding="utf-8") as f:
         full_copy = f.read()
 
+    fetch_page = build_fetcher(base_url)
     total_pages = len(PAGE_MAP)
     passed_pages = 0
-    all_results = []
 
     print("=" * 80)
     print("SOURCEWRIGHT ADVISORY - BIDIRECTIONAL CANONICAL AUDIT")
-    print("Authority: extract/copy-source.txt")
+    print("Authority: content/copy-source.txt")
     print("Criteria: Zero Missing Items AND Zero Extra Items (h1-h4, button, li)")
     print("=" * 80)
 
     for frame_num in range(1, 18):
-        html_file, page_title = PAGE_MAP[frame_num]
+        route, page_title = PAGE_MAP[frame_num]
         frame_raw = get_frame_text(frame_num, full_copy)
         frame_text = clean_text(frame_raw)
         items = extract_canonical_items(frame_raw)
 
-        html_path = os.path.join(PROTOTYPE_DIR, html_file)
-        if not os.path.exists(html_path):
-            print(f"FAILED: File {html_file} does not exist!")
-            continue
-
-        with open(html_path, "r", encoding="utf-8") as f:
-            html_content = f.read()
-
+        html_content = fetch_page(route)
         soup = BeautifulSoup(html_content, "html.parser")
 
-        # Strip scripts and styles
         for s in soup(["script", "style"]):
             s.extract()
 
-        # -------------------------------------------------------------
-        # FORWARD CHECK: Ensure all canonical items appear in HTML text
-        # -------------------------------------------------------------
         attr_texts = []
         for tag in soup.find_all(True):
             for attr in ['placeholder', 'alt', 'value', 'aria-label']:
@@ -154,7 +177,6 @@ def run_audit():
             if item in norm_page_text or item.lower() in norm_page_text.lower():
                 found.append(item)
             else:
-                # Check if item starts with a leading number displayed as a separate element
                 num_match = re.match(r'^(\d+)\s+(.+)$', item)
                 matched = False
                 if num_match:
@@ -170,24 +192,20 @@ def run_audit():
                     else:
                         missing.append(item)
 
-        # -------------------------------------------------------------
-        # REVERSE CHECK: Check h1-h4, button, and li elements for extras
-        # -------------------------------------------------------------
-        # Make a copy of soup for reverse checking and isolate main content
         rev_soup = BeautifulSoup(html_content, "html.parser")
         for s in rev_soup(["script", "style"]):
             s.extract()
-        # Remove shared chrome: header mount, utility bar, footer, and CTA band
         for m in rev_soup.find_all(id=re.compile(r'(utility-bar|header|footer)-mount')):
             m.decompose()
         for cta in rev_soup.find_all(class_=re.compile(r'cta-band')):
             cta.decompose()
+        for bar in rev_soup.find_all(class_=re.compile(r'mobile-sticky-bar')):
+            bar.decompose()
 
         rev_elements = rev_soup.find_all(['h1', 'h2', 'h3', 'h4', 'button', 'li'])
         extras = []
 
         for el in rev_elements:
-            # Skip modeled intake questions in panes 1, 2, 4, 5, 6
             if frame_num == 15:
                 if el.find_parent(id=re.compile(r'pane-[12456]')):
                     continue
@@ -200,7 +218,6 @@ def run_audit():
             if txt in SHARED_IGNORE:
                 continue
 
-            # Check if this heading, button or list item appears in the frame's copy
             txt_lower = txt.lower()
             frame_lower = frame_text.lower()
             if txt_lower not in frame_lower:
@@ -213,19 +230,7 @@ def run_audit():
         if status == "PASS":
             passed_pages += 1
 
-        all_results.append({
-            "frame": frame_num,
-            "title": page_title,
-            "file": html_file,
-            "status": status,
-            "found_count": len(found),
-            "missing_count": len(missing),
-            "missing": missing,
-            "extras_count": len(extras),
-            "extras": extras
-        })
-
-        print(f"[{status}] Frame {frame_num:2d} | {html_file:32} | Found: {len(found):2d} | Missing: {len(missing):2d} | Extras: {len(extras):2d}")
+        print(f"[{status}] Frame {frame_num:2d} | {route:34} | Found: {len(found):2d} | Missing: {len(missing):2d} | Extras: {len(extras):2d}")
         if missing:
             for m in missing:
                 print(f"       MISSING: {m}")
@@ -238,6 +243,10 @@ def run_audit():
     print("=" * 80)
     return passed_pages == total_pages
 
+
 if __name__ == "__main__":
-    success = run_audit()
-    exit(0 if success else 1)
+    arg_url = os.environ.get("AUDIT_BASE_URL")
+    if len(sys.argv) > 2 and sys.argv[1] == "--base-url":
+        arg_url = sys.argv[2]
+    success = run_audit(arg_url)
+    sys.exit(0 if success else 1)

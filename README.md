@@ -1,9 +1,9 @@
 # Sourcewright Advisory
 
-A static, deployable website prototype for **Sourcewright Advisory Pvt. Ltd.** (an independent sourcing advisory for residential furniture makers in India), structured with a clean frontend-to-backend seam, automated QA suite, and authoritative copy source.
+A Django 5 website for **Sourcewright Advisory Pvt. Ltd.** (an independent sourcing advisory for residential furniture makers in India), structured with server-rendered templates, clean URLs, automated QA checks, and an authoritative copy source.
 
 > [!NOTE]
-> **Project Status:** Prototype (frontend only). Forms and draft persistence currently run in `mock` mode via `web/assets/js/core/api.js` using browser storage; no backend server is implemented yet. Firm, partners, clients, and figures are fictional.
+> **Project Status (Phase A):** Server-rendered Django foundation serving all pages cleanly with zero database models yet. Forms and draft persistence continue to run in `mock` mode via `server/static/js/core/api.js` using browser storage until Phase B connects `/api/v1` endpoints. Firm, partners, clients, and figures are fictional.
 
 ---
 
@@ -11,50 +11,56 @@ A static, deployable website prototype for **Sourcewright Advisory Pvt. Ltd.** (
 
 | Path | Purpose |
 | :--- | :--- |
-| `web/` | Deployable static site root (`*.html`, `404.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`) |
-| `web/assets/css/` | Design tokens (`tokens.css`), base typography/reset (`base.css`), UI components (`components.css`), and A4 client document (`document.css`) |
-| `web/assets/fonts/` | Self-hosted WOFF2 fonts (`Inter` and `Source Serif 4`) |
-| `web/assets/js/core/` | Shared chrome (`layout.js`), UI interactions (`main.js`), runtime config (`config.js`), and API seam (`api.js`) |
-| `web/assets/js/pages/` | Page-specific scripts (`contact.js`, `booking-confirmation.js`, `diagnostic-intake.js`, `insights.js`, `quick-fit-check.js`, `insight-article.js`, `blueprint-document.js`) |
+| `server/config/` | Django settings (`settings/base.py`, `dev.py`, `prod.py`), WSGI/ASGI entrypoints, root `urls.py` |
+| `server/core/` | Shared navigation/breadcrumb data (`navigation.py`) and template context processor (`context_processors.py`) |
+| `server/pages/` | Page views (`views.py`), URL routes + 301 legacy redirects (`urls.py`), and `sitemaps.py` |
+| `server/templates/` | `base.html`, reusable `partials/`, `pages/` templates, `robots.txt` |
+| `server/static/` | Self-hosted WOFF2 fonts, CSS (`tokens.css`, `base.css`, `components.css`, `document.css`), vanilla JS, `favicon.svg` |
+| `server/tests/` | `pytest-django` suite verifying routes, clean URLs, SEO tags, 301 redirects, `robots.txt`, and `sitemap.xml` |
+| `server/requirements/` | `base.txt`, `dev.txt`, and `prod.txt` (`gunicorn`, `whitenoise`, `psycopg`) |
 | `content/` | Authoritative copy source (`copy-source.txt`) |
-| `tools/` | Dev server (`serve.js`), cache-version bumper (`bump-versions.js`), copy audit (`audit_copy.py`), em-dash check (`check-em-dash.py`), sitemap generator (`gen-sitemap.js`), and QA runner (`qa/run-all.js`) |
-| `server/` | Placeholder for future backend API implementation (`README.md`) |
-| `docs/` | Architecture (`architecture.md`), API contract (`api-contract.md`), design file (`design/SourceWright.fig`), and archived QA history (`qa-history/`) |
+| `tools/` | QA suite (`qa/run-all.js`, `qa/golden/`), copy audit (`audit_copy.py`), em-dash check (`check-em-dash.py`) |
+| `docs/` | Architecture (`architecture.md`), API contract (`api-contract.md`), Figma source (`design/SourceWright.fig`), archived QA (`qa-history/`) |
 
 ---
 
-## How to Run
+## Local Setup (Windows)
 
-1. Install QA/dev dependencies (only `puppeteer-core` and `axe-core`):
-   ```bash
+1. Create and activate a Python virtual environment, then install Django + QA dev dependencies:
+   ```powershell
+   py -m venv .venv
+   .venv\Scripts\activate
+   pip install -r server/requirements/dev.txt
    npm install
    ```
-2. Start the local dev server (serves `web/` on port `8000` with `Cache-Control: no-cache`, clean `/page` URLs, and `404.html`):
-   ```bash
-   npm run serve
+   (If working inside `server/`, run `pip install -r requirements/dev.txt`.)
+
+2. Optionally copy `server/.env.example` to `server/.env` and customize `DJANGO_SECRET_KEY` or `SITE_URL`.
+
+3. Start the Django development server on `http://127.0.0.1:8000/`:
+   ```powershell
+   python server/manage.py runserver
    ```
-   Open `http://localhost:8000/`.
+   Or using npm:
+   ```powershell
+   npm run dev
+   ```
 
 ---
 
-## How to Test
+## Testing and QA
 
-Run the full automated QA suite (starts its own server, runs link/asset crawl, multi-viewport overflow at 1440/1024/768/390, 12-page document geometry, axe-core accessibility audit, canonical copy audit, and em-dash scan):
-```bash
+Run the `pytest-django` test suite:
+```powershell
+npm run test
+```
+
+Run the full automated QA suite (boots Django `runserver` on a free port, crawls all clean URLs and static assets, checks overflow at 1440/1024/768/390, verifies 12-page A4 document geometry, runs axe-core accessibility, runs the canonical copy audit, and scans for em dashes):
+```powershell
 npm run qa
 ```
 
 Run the canonical copy audit standalone:
-```bash
+```powershell
 npm run audit:copy
 ```
-
----
-
-## Cache Busting & Content
-
-- **Cache versions:** Bump the `?v=YYYYMMDD` query string on all CSS and JS includes across `web/*.html` whenever static assets change:
-  ```bash
-  npm run bump
-  ```
-- **Where content lives:** `content/copy-source.txt` is the authoritative copy source for all pages, checked by `tools/audit_copy.py`.

@@ -4,94 +4,90 @@
 
 ```text
 d:/DPM/
-├── web/                                   # Deployable static frontend root
-│   ├── assets/
-│   │   ├── css/
-│   │   │   ├── tokens.css
-│   │   │   ├── base.css
-│   │   │   ├── components.css
-│   │   │   └── document.css
-│   │   ├── fonts/
-│   │   │   ├── inter-400.woff2
-│   │   │   ├── inter-500.woff2
-│   │   │   ├── inter-600.woff2
-│   │   │   ├── source-serif-4-600.woff2
-│   │   │   └── source-serif-4-700.woff2
-│   │   └── js/
-│   │       ├── core/
-│   │       │   ├── api.js                 # Mock / live API abstraction
-│   │       │   ├── config.js              # API_BASE and MODE configuration
-│   │       │   ├── layout.js              # Shared utility bar, header, footer, sticky bar
-│   │       │   └── main.js                # Accordions, mobile menu, preview scaling
-│   │       └── pages/
-│   │           ├── blueprint-document.js
-│   │           ├── booking-confirmation.js
-│   │           ├── contact.js
-│   │           ├── diagnostic-intake.js
-│   │           ├── insight-article.js
-│   │           ├── insights.js
-│   │           └── quick-fit-check.js
-│   ├── *.html                             # Public pages + 404.html
-│   ├── favicon.svg
-│   ├── robots.txt
-│   └── sitemap.xml
+├── server/                                # Django 5 project root
+│   ├── config/
+│   │   ├── settings/
+│   │   │   ├── base.py                    # Shared apps, middleware, WhiteNoise, template context
+│   │   │   ├── dev.py                     # SQLite, DEBUG=True, ALLOW_STYLEGUIDE=True
+│   │   │   └── prod.py                    # PostgreSQL via DATABASE_URL, TLS/HSTS, ManifestStaticFilesStorage
+│   │   ├── asgi.py
+│   │   ├── urls.py                        # Clean routes, robots.txt, sitemap.xml, favicon.svg, 404/500 handlers
+│   │   └── wsgi.py
+│   ├── core/
+│   │   ├── context_processors.py          # Site info, active nav/mobile/footer links, canonical URL, JSON-LD
+│   │   └── navigation.py                  # Single source of truth for navigation, chrome toggles, breadcrumbs
+│   ├── pages/
+│   │   ├── sitemaps.py                    # Public pages sitemap (excludes styleguide & booking-confirmation)
+│   │   ├── urls.py                        # Clean URLs with trailing slashes + 301 legacy .html redirects
+│   │   └── views.py                       # StaticPageView, styleguide access gate, 301 redirects, 404/500
+│   ├── templates/
+│   │   ├── base.html                      # Shared layout, SEO meta, Open Graph, JSON-LD, chrome includes
+│   │   ├── robots.txt                     # Rendered with SITE_URL and utility Disallow directives
+│   │   ├── partials/                      # _utility_bar, _header, _mobile_menu, _footer, _sticky_bar, _cta_band, _breadcrumb, _verdict_chip, _confidence_meter, _faq_item, _preview_frame
+│   │   └── pages/                         # Server-rendered page templates + 404.html & 500.html
+│   ├── static/
+│   │   ├── css/                           # tokens.css, base.css, components.css, document.css
+│   │   ├── fonts/                         # Self-hosted WOFF2 fonts (Inter & Source Serif 4)
+│   │   ├── js/
+│   │   │   ├── core/                      # config.js, api.js, main.js
+│   │   │   └── pages/                     # Page-specific behavior modules
+│   │   └── favicon.svg
+│   ├── tests/                             # pytest-django functional & SEO tests
+│   ├── requirements/                      # base.txt, dev.txt, prod.txt
+│   ├── .env.example
+│   ├── manage.py
+│   └── pytest.ini
 ├── content/
 │   └── copy-source.txt                    # Authoritative copy source
 ├── tools/
 │   ├── qa/
-│   │   └── run-all.js                     # Unified automated QA suite
-│   ├── audit_copy.py                      # Canonical copy audit
-│   ├── bump-versions.js                   # ?v=YYYYMMDD cache-busting updater
+│   │   ├── golden/                        # Static prototype parity baseline JSON snapshots
+│   │   └── run-all.js                     # Unified automated QA runner (boots Django dev server)
+│   ├── audit_copy.py                      # Canonical copy audit against rendered pages
 │   ├── check-em-dash.py                   # Em-dash scanner
-│   ├── gen-sitemap.js                     # sitemap.xml generator
-│   └── serve.js                           # Zero-dependency local HTTP server
-├── server/
-│   └── README.md                          # Planned backend API notes
+│   └── run-py.js                          # Virtualenv-aware Python launcher for npm scripts
 ├── docs/
 │   ├── api-contract.md                    # /api/v1 JSON contract
 │   ├── architecture.md                    # This document
 │   ├── design/
-│   │   └── SourceWright.fig               # Original Figma design file (0.90 MB)
-│   └── qa-history/
-│       ├── CLOSEOUT_REPORT.md
-│       ├── REVISION_REPORT.md
-│       └── evidence-archive.zip
+│   │   └── SourceWright.fig               # Original Figma design file
+│   └── qa-history/                        # Archived static closeout reports
 ├── package.json
-├── package-lock.json
 └── README.md
 ```
 
 ---
 
-## 2. Key Architectural Decisions
+## 2. Key Architectural Decisions (Phase A)
 
-- **Static root at `web/`:** HTML pages remain at the root of `web/` so all existing relative URLs (`contact.html`, `sample-blueprint-document.html#page-9`) continue to resolve cleanly. `tools/serve.js` also supports extensionless `/contact` routes.
-- **Zero-build vanilla frontend:** Self-hosted WOFF2 fonts, pure CSS custom properties (`tokens.css`), and modular vanilla JS keep deployment trivial (any static CDN/host) while remaining backend-ready.
-- **Backend seam (`config.js` + `api.js`):** All storage and form-submission calls live in `web/assets/js/core/api.js`. Page scripts never touch `sessionStorage` or `localStorage` directly; switching `SW_CONFIG.API_BASE` from `""` to a live API URL routes all forms to `/api/v1` without changing page logic.
-- **Client document isolation:** `sample-blueprint-document.html` uses a separate `document.css` stylesheet for fixed A4 paper sheets (`794px x 1123px`), print fallback, and `?embed=1&page=N` iframe previews.
-- **Single QA entrypoint:** `npm run qa` (`tools/qa/run-all.js`) boots `tools/serve.js` and runs link/asset crawling, responsive overflow checks, A4 document geometry, axe-core accessibility, copy auditing, and em-dash scanning in one command.
+- **Django 5 server-rendered foundation (`server/`):** All HTML pages are rendered server-side using template inheritance (`base.html`) and reusable `partials/`. Header, utility bar, navigation, mobile drawer, footer, and mobile sticky bar are present in the initial HTTP response for SEO and zero-JS resilience, eliminating `layout.js`.
+- **Single navigation source (`core/navigation.py`):** Top-level nav items, active-state mappings, mobile drawer extras, footer columns, and breadcrumbs live in Python (`core/navigation.py`) and are injected via `core.context_processors.site_context`.
+- **Clean URLs and 301 preservation:** All routes use trailing slashes (`/services/`, `/stages/delivery-and-installation/`, `/insights/the-60-km-question/`). All 19 legacy `.html` URLs return HTTP 301 permanent redirects to their new URLs, including preserving `#page-9` for `sample-blueprint-delivery.html`.
+- **SEO & crawlability:** `base.html` emits `canonical` URLs and Open Graph metadata from `SITE_URL`, plus `Organization` JSON-LD matching footer contact details. `sitemap.xml` uses `django.contrib.sitemaps` for public pages only; `/styleguide/`, `/booking-confirmation/`, and `404` emit `noindex`. `/styleguide/` is gated in `prod.py` to staff users or `ALLOW_STYLEGUIDE=True`.
+- **Split settings & static assets:** `config/settings/{base,dev,prod}.py` isolate dev SQLite defaults from production PostgreSQL (`dj-database-url`), strict cookie/TLS flags, initial `SECURE_HSTS_SECONDS = 3600`, `SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"`, `X_FRAME_OPTIONS = "SAMEORIGIN"` (required for same-origin `?embed=1` document preview iframes), and WhiteNoise `CompressedManifestStaticFilesStorage` (content-hashed filenames replace `?v=` query strings).
+- **Deferred CSP:** Content-Security-Policy headers are intentionally deferred until later inline `style=""` attributes and the `?embed=1` inline head script are replaced or nonce-protected.
+- **Backend seam (`config.js` + `api.js`):** Interactive forms still operate in `mock` browser-storage mode until Phase B implements `/api/v1`.
+- **Client document isolation:** `/sample-blueprint/document/` loads `document.css` for fixed A4 paper sheets (`794px x 1123px`), print styles, and `?embed=1&page=N` iframe previews.
 
 ---
 
 ## 3. Planned Backend Integration
 
-The frontend is designed to pair with any stack-agnostic JSON API served under `/api/v1` (see `docs/api-contract.md` for full schemas and validation rules):
+See `docs/api-contract.md` for full schemas and validation rules planned for `/api/v1`:
 
 | Page / Form | Action | Endpoint |
 | :--- | :--- | :--- |
-| `contact.html` | Submit scoping call request | `POST /api/v1/leads` |
-| `booking-confirmation.html` | Fetch reference confirmation | `GET /api/v1/confirmations/{reference}?token=...` |
-| `insights.html` | Subscribe to newsletter | `POST /api/v1/newsletter` |
-| `diagnostic-intake.html` | Save multi-step draft | `PUT /api/v1/intake/{draftId}` |
-| `diagnostic-intake.html` | Submit completed intake | `POST /api/v1/intake/{draftId}/submit` |
-| `quick-fit-check.html` | Client-side rule evaluation | Local only (`QUICK_FIT_RULES`, no network) |
+| `/contact/` | Submit scoping call request | `POST /api/v1/leads` |
+| `/booking-confirmation/` | Fetch reference confirmation | `GET /api/v1/confirmations/{reference}?token=...` |
+| `/insights/` | Subscribe to newsletter | `POST /api/v1/newsletter` |
+| `/diagnostic-intake/` | Save multi-step draft | `PUT /api/v1/intake/{draftId}` |
+| `/diagnostic-intake/` | Submit completed intake | `POST /api/v1/intake/{draftId}/submit` |
+| `/quick-fit-check/` | Client-side rule evaluation | Local only (`QUICK_FIT_RULES`, no network) |
 
 ---
 
-## 4. Phase 2 Roadmap
+## 4. Phase Roadmap
 
-1. **Build-time partials:** Replace runtime JS injection in `layout.js` with build-time templates (e.g., Eleventy or Astro) for shared header, utility bar, and footer partials.
-2. **Structured content data:** Move stage data, FAQs, and article metadata from HTML into JSON/YAML data files consumed by templates.
-3. **Inline style reduction:** Extract remaining utility/layout inline `style=""` attributes into dedicated CSS classes.
-4. **Security headers & CSP:** Add `Content-Security-Policy`, `X-Frame-Options: SAMEORIGIN` (allowing local `?embed=1` preview iframes), `X-Content-Type-Options: nosniff`, and `Referrer-Policy` at the CDN/reverse-proxy layer.
-5. **Hashed asset filenames:** Replace manual `?v=YYYYMMDD` query strings with content-hashed filenames generated during the Phase 2 build step.
+1. **Phase A (Completed):** Convert static prototype into Django 5 with server-rendered templates, partials, clean URLs, 301 legacy redirects, sitemap/robots SEO, split dev/prod settings, WhiteNoise hashed static files, `pytest-django` tests, and live-server QA parity.
+2. **Phase B (Backend & Persistence):** Implement Django models, migrations, and `/api/v1` endpoints (`leads`, `confirmations`, `newsletter`, `intake`), email notifications, consent audit logging, and switch `SW_CONFIG.API_BASE` to live mode.
+3. **Phase C (Security & Content Hardening):** Extract remaining inline styles into `components.css`, add nonce-based Content-Security-Policy middleware, and optionally move stage/FAQ/insight copy into structured models or CMS-managed data.

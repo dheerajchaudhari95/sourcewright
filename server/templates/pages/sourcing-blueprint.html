@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <section class="section section--hero">
+      <div class="container">
+        {% include "partials/_breadcrumb.html" with crumbs=breadcrumbs %}
+        <span class="eyebrow">THE SOURCING BLUEPRINT</span>
+        <div class="grid-2 mt-12" style="align-items: center">
+          <div>
+            <h1 class="display-title mb-16">A clear position on every stage of your operation</h1>
+            <p class="body-lg mb-16">The Sourcing Blueprint is the output of every diagnostic: a make, buy or hybrid verdict for each of your six stages, with the reasoning, costs and warning signs behind it.</p>
+            <p class="body-sm mb-24"><a href="{% url 'sample_blueprint' %}" style="color: var(--color-forest-700); font-weight: 600; text-decoration: underline;">See a real example in the Sample Blueprint &rarr;</a></p>
+            <div class="flex gap-16" style="flex-wrap: wrap">
+              <a href="{% url 'contact' %}" class="btn btn--primary">Book a free 30-minute call</a>
+              <a href="{% url 'sample_blueprint_document' %}" class="btn btn--secondary">Read the sample blueprint</a>
+            </div>
+          </div>
+          <div>
+            {% include "partials/_preview_frame.html" with page_num="1" title="Preview of Sample Sourcing Blueprint Cover" caption="Page 1: Cover (Sample Sourcing Blueprint)" center=True %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section B: What is inside -->
+    <section class="section section--bordered">
+      <div class="container">
+        <h2 class="h2-title mb-32">What is inside</h2>
+        <div class="grid-3">
+          <div class="content-card">
+            <h3 class="h4-title mb-8">A verdict for each stage</h3>
+            <p class="body-text">Make, buy or hybrid, stated plainly.</p>
+          </div>
+          <div class="content-card">
+            <h3 class="h4-title mb-8">The reasoning</h3>
+            <p class="body-text">The two or three factors that drove each verdict, in plain language.</p>
+          </div>
+          <div class="content-card">
+            <h3 class="h4-title mb-8">A cost comparison</h3>
+            <p class="body-text">Ranges for make, buy and hybrid, with assumptions listed.</p>
+          </div>
+          <div class="content-card">
+            <h3 class="h4-title mb-8">A confidence level</h3>
+            <p class="body-text">High, medium or low, tied to how much data you could provide.</p>
+          </div>
+          <div class="content-card">
+            <h3 class="h4-title mb-8">Revisit triggers</h3>
+            <p class="body-text">The specific signals that mean it is time to re-decide.</p>
+          </div>
+          <div class="content-card">
+            <h3 class="h4-title mb-8">A first step</h3>
+            <p class="body-text">One sensible action per stage, plus the main risk to manage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section C: How the diagnostic runs -->
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container max-w-900">
+        <h2 class="h2-title mb-32">How the diagnostic runs</h2>
+        <div class="flex flex-col gap-24">
+          <div class="flex" style="gap: var(--space-20); border-bottom: 1px solid var(--color-stone-300); padding-bottom: var(--space-20)">
+            <div style="width: 240px; font-weight: 600; color: var(--color-forest-700); flex-shrink: 0;">Week 0 / Scoping call (30 minutes)</div>
+            <div class="body-text">We learn your products, channels and the decision you are facing. You receive a short checklist of what to prepare.</div>
+          </div>
+          <div class="flex" style="gap: var(--space-20); border-bottom: 1px solid var(--color-stone-300); padding-bottom: var(--space-20)">
+            <div style="width: 240px; font-weight: 600; color: var(--color-forest-700); flex-shrink: 0;">Week 1 / Guided intake (about 45 minutes)</div>
+            <div class="body-text">We walk through six groups of questions together: business profile, volume pattern, capability and capacity, capital and risk, quality and brand, current costs.</div>
+          </div>
+          <div class="flex" style="gap: var(--space-20); border-bottom: 1px solid var(--color-stone-300); padding-bottom: var(--space-20)">
+            <div style="width: 240px; font-weight: 600; color: var(--color-forest-700); flex-shrink: 0;">Weeks 1 and 2 / Analysis</div>
+            <div class="body-text">We compare make, buy and hybrid for each stage against strategic fit, total cost and risk.</div>
+          </div>
+          <div class="flex" style="gap: var(--space-20); border-bottom: 1px solid var(--color-stone-300); padding-bottom: var(--space-20)">
+            <div style="width: 240px; font-weight: 600; color: var(--color-forest-700); flex-shrink: 0;">Week 3 / Partner review and walkthrough</div>
+            <div class="body-text">A partner reviews every verdict. We then take you through the blueprint in a 90-minute session.</div>
+          </div>
+          <div class="flex" style="gap: var(--space-20)">
+            <div style="width: 240px; font-weight: 600; color: var(--color-forest-700); flex-shrink: 0;">Day 90 / Check-in</div>
+            <div class="body-text">A 45-minute call to see what you have acted on and whether any trigger has fired.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section D: What to have ready -->
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="grid-2" style="align-items: start;">
+          <div>
+            <h2 class="h2-title mb-20">What to have ready</h2>
+            <ul class="flex flex-col gap-12" style="list-style: disc; padding-left: 20px; font-size: var(--font-size-body)">
+              <li>Product mix: share of standard versus made-to-order</li>
+              <li>Monthly order volumes and seasonality</li>
+              <li>Sales channels and delivery geography</li>
+              <li>Current cost per stage (rough figures are fine)</li>
+              <li>Existing supplier or partner quotes, if any</li>
+              <li>Your growth plans for the next two years</li>
+            </ul>
+          </div>
+          <div>
+            <div class="callout p-24" style="background-color: var(--color-teak-50); border-left: 4px solid var(--color-teak-600);  border-radius: var(--radius-sm)">
+              <h3 class="h4-title mb-8" style="color: var(--color-teak-700)">No figure? No problem.</h3>
+              <p class="body-text">No figure? No problem. Tell us you do not know. We will mark that verdict as lower confidence and show what data would raise it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section E: How to read confidence -->
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container">
+        <h2 class="h2-title mb-32">How to read confidence</h2>
+        <div class="grid-3">
+          <div class="content-card">
+            <div class="mb-12"><span class="meter meter--high">High</span></div>
+            <h3 class="h4-title mb-8">High</h3>
+            <p class="body-text">Based on figures you supplied and checked against our benchmarks. Act with confidence.</p>
+          </div>
+          <div class="content-card">
+            <div class="mb-12"><span class="meter meter--medium">Medium</span></div>
+            <h3 class="h4-title mb-8">Medium</h3>
+            <p class="body-text">Some figures estimated. Act, and plan to confirm key assumptions.</p>
+          </div>
+          <div class="content-card">
+            <div class="mb-12"><span class="meter meter--low">Low</span></div>
+            <h3 class="h4-title mb-8">Low</h3>
+            <p class="body-text">Key data missing. Treat as a starting position and gather the data we list.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section F: FAQ -->
+    <section class="section section--bordered">
+      <div class="container max-w-840">
+        <div class="accordion">
+          {% include "partials/_faq_item.html" with question="Is the blueprint a report or a presentation?" answer="It is a structured document with a walkthrough session. You keep the document." is_open=True %}
+          {% include "partials/_faq_item.html" with question="Who reviews the verdicts?" answer="Every verdict is reviewed by a partner, Meera Kapoor or Arjun Rao, before it reaches you." %}
+          {% include "partials/_faq_item.html" with question="Can we share the blueprint with our bank or investors?" answer="Yes. It belongs to you. We ask only that it is shared in full, not in excerpts that change its meaning." %}
+          {% include "partials/_faq_item.html" with question="What if the answer is to change nothing?" answer="That is a valid result. We tell you where the current setup is already right." %}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    {% include "partials/_cta_band.html" with heading="Get a Sourcing Blueprint for your workshop" body="Begin with a 30-minute scoping call to outline your products and decisions." btn_text="Book a free 30-minute call" %}
+{% endblock %}

@@ -1,0 +1,179 @@
+{
+  "file": "styleguide.html",
+  "visibleText": "Free 30-minute first call. Independent sourcing advisory for residential furniture makers +91 98100 00000 WhatsApp hello@sourcewright.in Sourcewright Who we serve Services Sourcing Blueprint Sample Blueprint How we work Insights About Book a free call Home / Design system FOUNDATIONS & COMPONENTS Design System Board Visual reference for design tokens, typography, grid constraints and reusable components across the Sourcewright Advisory platform. 1. Color Tokens (13 Core Tokens) The palette is anchored in forest greens, teak accents, and crisp canvas neutrals, engineered for high contrast and calm clarity. Ink 900 #14201C Forest 700 #12372F Forest 50 #E9F0ED Teak 600 #A65A22 Teak 700 (Accessible) #853F12 Teak 50 #F7EBDD Slate 700 #2F4A6B Slate 50 #E8EDF3 Canvas #F7F4EE White #FFFFFF Stone 600 #5B6460 Stone 300 #D9D4C9 Alert 600 #A33A2A Focus #1F6FEB 2. Typography Scale (Self-Hosted Inter & Source Serif 4) Responsive type scale with proportional sizing between desktop (1440px) and mobile (≤768px viewports). Display Title: Source Serif 4 SemiBold / Bold (Desktop: 56px / 64px, Mobile: 36px / 44px) Know what to make, what to buy, and what to share. Heading 1 (H1): Source Serif 4 SemiBold (Desktop: 44px / 52px, Mobile: 32px / 40px) Three ways to work with us Heading 2 (H2): Source Serif 4 SemiBold (Desktop: 32px / 40px, Mobile: 26px / 34px) Six stages. One clear position for each. Heading 3 (H3): Source Serif 4 SemiBold (Desktop: 24px / 32px, Mobile: 21px / 28px) Delivery and installation: make, buy or hybrid? Body Regular: Inter Regular / Medium (16px / 26px, ~75 characters per measure) We help residential furniture makers decide what to make in-house, what to outsource, and what to share with partners across six distinct operational stages. Eyebrow / Overline: Inter SemiBold (12px / 18px, Letter spacing +0.06em, Uppercase) STAGE 05 OF 06 • SOURCING DIAGNOSTIC 3. Spacing and Grid Rules Desktop Layout (1440px) Container max-width: 1200px 12-column flexbox and CSS grid Column gutter: 24px Outer margins: auto-centered Section vertical padding: 96px Mobile Layout (390px) 4-column grid (fluid container) Screen outer margin: 20px Grid gutter: 16px Stats / Client Profile: 2x2 grid Section vertical padding: 56px Editorial Reading Measure Sidebar column: 240px sticky Gap between columns: 64px Article body column: 700px max Readable measure: 65 to 75 characters Responsive single-column stack ≤1024px 4. Reusable UI Components The full library of modular components specified in the Sourcewright design tokens and templates. Buttons and States Primary Button Secondary Button Disabled Button Verdict Chips Make Buy Hybrid MAKE BUY HYBRID 3-Segment Confidence Meters High High Confidence Medium Medium Confidence Low Low Confidence Cards: Stage Card and Content Card 5 Delivery and installation Getting furniture to homes, assembled. DIAGNOSTIC SERVICE Sourcing Blueprint A rigorous three-week diagnostic that evaluates make, buy or hybrid options across all six manufacturing stages. Stat Block and Quote Block 46 Furniture makers advised across 14 manufacturing clusters in India. \"Sourcewright saved us from committing Rs 1.8 Cr into a second finishing line that would have run at 30% capacity.\" Rohit Malhotra Malhotra Home Furnishings, Panipat Form Field with Inline Error State Work email * Enter a valid email address Step Progress Nav 1 Business profile (complete) 2 Volume pattern (current) 3 Capability and capacity Accordion Item How long does a diagnostic take? − About three weeks from the scoping call to the blueprint walkthrough, depending on how quickly we receive your data. Data Table Row Stage Verdict Confidence Key Signal Delivery and installation Hybrid Medium High damage rate with partners beyond 60 km radius. Sourcewright Independent sourcing advice for furniture makers. Make in-house. Buy from partners. Build a considered hybrid. Concept project for an academic assignment. Firm, people, clients and figures are fictional. SERVICES Sourcing Diagnostic Stage Deep-Dive Annual Review Sourcing Blueprint RESOURCES Sample Blueprint Quick Fit Check Insights Hub Our Independence Contact OFFICE & CONTACT Sourcewright Advisory Pvt. Ltd. Hindon Business Centre Ghaziabad, Uttar Pradesh 201002 Phone: +91 98100 00000 Email: hello@sourcewright.in © 2026 Sourcewright Advisory Pvt. Ltd. All rights reserved. Privacy policy",
+  "headings": [
+    {
+      "level": "h1",
+      "text": "Design System Board"
+    },
+    {
+      "level": "h2",
+      "text": "1. Color Tokens (13 Core Tokens)"
+    },
+    {
+      "level": "h2",
+      "text": "2. Typography Scale (Self-Hosted Inter & Source Serif 4)"
+    },
+    {
+      "level": "h2",
+      "text": "3. Spacing and Grid Rules"
+    },
+    {
+      "level": "h3",
+      "text": "Desktop Layout (1440px)"
+    },
+    {
+      "level": "h3",
+      "text": "Mobile Layout (390px)"
+    },
+    {
+      "level": "h3",
+      "text": "Editorial Reading Measure"
+    },
+    {
+      "level": "h2",
+      "text": "4. Reusable UI Components"
+    },
+    {
+      "level": "h3",
+      "text": "Buttons and States"
+    },
+    {
+      "level": "h3",
+      "text": "Verdict Chips"
+    },
+    {
+      "level": "h3",
+      "text": "3-Segment Confidence Meters"
+    },
+    {
+      "level": "h3",
+      "text": "Cards: Stage Card and Content Card"
+    },
+    {
+      "level": "h3",
+      "text": "Delivery and installation"
+    },
+    {
+      "level": "h3",
+      "text": "Sourcing Blueprint"
+    },
+    {
+      "level": "h3",
+      "text": "Stat Block and Quote Block"
+    },
+    {
+      "level": "h3",
+      "text": "Form Field with Inline Error State"
+    },
+    {
+      "level": "h3",
+      "text": "Step Progress Nav"
+    },
+    {
+      "level": "h3",
+      "text": "Accordion Item"
+    },
+    {
+      "level": "h3",
+      "text": "Data Table Row"
+    }
+  ],
+  "anchors": [
+    "tel:+919810000000",
+    "https://wa.me/919810000000",
+    "mailto:hello@sourcewright.in",
+    "index.html",
+    "who-we-serve.html",
+    "services.html",
+    "sourcing-blueprint.html",
+    "sample-blueprint.html",
+    "how-we-work.html",
+    "insights.html",
+    "about.html",
+    "contact.html",
+    "who-we-serve.html",
+    "services.html",
+    "sourcing-blueprint.html",
+    "sample-blueprint.html",
+    "how-we-work.html",
+    "insights.html",
+    "about.html",
+    "contact.html",
+    "quick-fit-check.html",
+    "independence.html",
+    "contact.html",
+    "index.html",
+    "#",
+    "#",
+    "index.html",
+    "services.html",
+    "services.html#deep-dive",
+    "services.html#annual-review",
+    "sourcing-blueprint.html",
+    "sample-blueprint.html",
+    "quick-fit-check.html",
+    "insights.html",
+    "independence.html",
+    "contact.html",
+    "tel:+919810000000",
+    "mailto:hello@sourcewright.in",
+    "privacy.html",
+    "tel:+919810000000",
+    "contact.html"
+  ],
+  "boxes": {
+    "390": {
+      "header": {
+        "x": 0,
+        "y": 99,
+        "width": 390,
+        "height": 73
+      },
+      "main": {
+        "x": 0,
+        "y": 172,
+        "width": 390,
+        "height": 7586.59
+      },
+      "firstSection": {
+        "x": 0,
+        "y": 172,
+        "width": 390,
+        "height": 325
+      },
+      "footer": {
+        "x": 0,
+        "y": 7758.59,
+        "width": 390,
+        "height": 1079.34
+      }
+    },
+    "1440": {
+      "header": {
+        "x": 0,
+        "y": 39,
+        "width": 1440,
+        "height": 73
+      },
+      "main": {
+        "x": 0,
+        "y": 112,
+        "width": 1440,
+        "height": 4339.8
+      },
+      "firstSection": {
+        "x": 0,
+        "y": 112,
+        "width": 1440,
+        "height": 349
+      },
+      "footer": {
+        "x": 0,
+        "y": 4451.8,
+        "width": 1440,
+        "height": 406
+      }
+    }
+  }
+}

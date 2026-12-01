@@ -1,0 +1,394 @@
+{% extends "base.html" %}
+{% block robots %}noindex{% endblock %}
+{% block extra_head %}
+  <style>
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--space-16);
+      margin-top: var(--space-20);
+    }
+    .swatch-card {
+      border: 1px solid var(--color-stone-300);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--color-white);
+    }
+    .swatch-color {
+      height: 72px;
+      width: 100%;
+    }
+    .swatch-info {
+      padding: var(--space-12);
+      font-size: var(--font-size-caption);
+    }
+    .swatch-name {
+      font-weight: 600;
+      color: var(--color-ink-900);
+      margin-bottom: 2px;
+    }
+    .swatch-hex {
+      font-family: monospace;
+      color: var(--color-stone-600);
+    }
+    .component-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-32);
+      margin-top: var(--space-24);
+    }
+    .showcase-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-16);
+      align-items: center;
+    }
+  </style>
+{% endblock %}
+{% block content %}
+
+    <section class="section section--hero">
+      <div class="container">
+        {% include "partials/_breadcrumb.html" with crumbs=breadcrumbs %}
+        <span class="eyebrow">FOUNDATIONS &amp; COMPONENTS</span>
+        <h1 class="display-title mb-16">Design System Board</h1>
+        <p class="body-lg max-w-800">Visual reference for design tokens, typography, grid constraints and reusable components across the Sourcewright Advisory platform.</p>
+      </div>
+    </section>
+
+    <!-- Section 1: Color Tokens -->
+    <section class="section section--bordered">
+      <div class="container">
+        <h2 class="h2-title mb-16">1. Color Tokens (13 Core Tokens)</h2>
+        <p class="body-text">The palette is anchored in forest greens, teak accents, and crisp canvas neutrals, engineered for high contrast and calm clarity.</p>
+
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #14201C;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Ink 900</div>
+              <div class="swatch-hex">#14201C</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #12372F;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Forest 700</div>
+              <div class="swatch-hex">#12372F</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #E9F0ED;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Forest 50</div>
+              <div class="swatch-hex">#E9F0ED</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #A65A22;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Teak 600</div>
+              <div class="swatch-hex">#A65A22</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #853F12;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Teak 700 (Accessible)</div>
+              <div class="swatch-hex">#853F12</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #F7EBDD;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Teak 50</div>
+              <div class="swatch-hex">#F7EBDD</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #2F4A6B;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Slate 700</div>
+              <div class="swatch-hex">#2F4A6B</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #E8EDF3;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Slate 50</div>
+              <div class="swatch-hex">#E8EDF3</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #F7F4EE; border-bottom: 1px solid var(--color-stone-300);"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Canvas</div>
+              <div class="swatch-hex">#F7F4EE</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #FFFFFF; border-bottom: 1px solid var(--color-stone-300);"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">White</div>
+              <div class="swatch-hex">#FFFFFF</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #5B6460;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Stone 600</div>
+              <div class="swatch-hex">#5B6460</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #D9D4C9;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Stone 300</div>
+              <div class="swatch-hex">#D9D4C9</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #A33A2A;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Alert 600</div>
+              <div class="swatch-hex">#A33A2A</div>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background-color: #1F6FEB;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Focus</div>
+              <div class="swatch-hex">#1F6FEB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Typography Scale -->
+    <section class="section section--bordered">
+      <div class="container">
+        <h2 class="h2-title mb-16">2. Typography Scale (Self-Hosted Inter &amp; Source Serif 4)</h2>
+        <p class="body-text">Responsive type scale with proportional sizing between desktop (1440px) and mobile (&le;768px viewports).</p>
+
+        <div class="flex flex-col gap-24 mt-24">
+          <div class="pb-16" style="border-bottom: 1px solid var(--color-stone-300)">
+            <div class="caption-text mb-4" style="color: var(--color-stone-600)">Display Title: Source Serif 4 SemiBold / Bold (Desktop: 56px / 64px, Mobile: 36px / 44px)</div>
+            <div class="display-title">Know what to make, what to buy, and what to share.</div>
+          </div>
+          <div class="pb-16" style="border-bottom: 1px solid var(--color-stone-300)">
+            <div class="caption-text mb-4" style="color: var(--color-stone-600)">Heading 1 (H1): Source Serif 4 SemiBold (Desktop: 44px / 52px, Mobile: 32px / 40px)</div>
+            <div class="h1-title">Three ways to work with us</div>
+          </div>
+          <div class="pb-16" style="border-bottom: 1px solid var(--color-stone-300)">
+            <div class="caption-text mb-4" style="color: var(--color-stone-600)">Heading 2 (H2): Source Serif 4 SemiBold (Desktop: 32px / 40px, Mobile: 26px / 34px)</div>
+            <div class="h2-title">Six stages. One clear position for each.</div>
+          </div>
+          <div class="pb-16" style="border-bottom: 1px solid var(--color-stone-300)">
+            <div class="caption-text mb-4" style="color: var(--color-stone-600)">Heading 3 (H3): Source Serif 4 SemiBold (Desktop: 24px / 32px, Mobile: 21px / 28px)</div>
+            <div class="h3-title">Delivery and installation: make, buy or hybrid?</div>
+          </div>
+          <div class="pb-16" style="border-bottom: 1px solid var(--color-stone-300)">
+            <div class="caption-text mb-4" style="color: var(--color-stone-600)">Body Regular: Inter Regular / Medium (16px / 26px, ~75 characters per measure)</div>
+            <p class="body-text m-0 max-w-700">We help residential furniture makers decide what to make in-house, what to outsource, and what to share with partners across six distinct operational stages.</p>
+          </div>
+          <div>
+            <div class="caption-text mb-4" style="color: var(--color-stone-600)">Eyebrow / Overline: Inter SemiBold (12px / 18px, Letter spacing +0.06em, Uppercase)</div>
+            <span class="eyebrow">STAGE 05 OF 06 &bull; SOURCING DIAGNOSTIC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Spacing & Grid System -->
+    <section class="section section--bordered">
+      <div class="container">
+        <h2 class="h2-title mb-16">3. Spacing and Grid Rules</h2>
+        <div class="grid-3 mt-20">
+          <div class="content-card">
+            <h3 class="h4-title mb-8">Desktop Layout (1440px)</h3>
+            <ul class="flex flex-col gap-6" style="padding-left: 20px; font-size: 14px; color: var(--color-ink-900)">
+              <li>Container max-width: 1200px</li>
+              <li>12-column flexbox and CSS grid</li>
+              <li>Column gutter: 24px</li>
+              <li>Outer margins: auto-centered</li>
+              <li>Section vertical padding: 96px</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h3 class="h4-title mb-8">Mobile Layout (390px)</h3>
+            <ul class="flex flex-col gap-6" style="padding-left: 20px; font-size: 14px; color: var(--color-ink-900)">
+              <li>4-column grid (fluid container)</li>
+              <li>Screen outer margin: 20px</li>
+              <li>Grid gutter: 16px</li>
+              <li>Stats / Client Profile: 2x2 grid</li>
+              <li>Section vertical padding: 56px</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h3 class="h4-title mb-8">Editorial Reading Measure</h3>
+            <ul class="flex flex-col gap-6" style="padding-left: 20px; font-size: 14px; color: var(--color-ink-900)">
+              <li>Sidebar column: 240px sticky</li>
+              <li>Gap between columns: 64px</li>
+              <li>Article body column: 700px max</li>
+              <li>Readable measure: 65 to 75 characters</li>
+              <li>Responsive single-column stack &le;1024px</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Components Showcase -->
+    <section class="section section--bordered">
+      <div class="container">
+        <h2 class="h2-title mb-16">4. Reusable UI Components</h2>
+        <p class="body-text">The full library of modular components specified in the Sourcewright design tokens and templates.</p>
+
+        <div class="component-showcase">
+          <!-- Buttons -->
+          <div>
+            <h3 class="h4-title mb-12">Buttons and States</h3>
+            <div class="showcase-row">
+              <a href="#" class="btn btn--primary">Primary Button</a>
+              <a href="#" class="btn btn--secondary">Secondary Button</a>
+              <button class="btn btn--primary" disabled style="opacity: 0.5; cursor: not-allowed;">Disabled Button</button>
+            </div>
+          </div>
+
+          <!-- Verdict Chips -->
+          <div>
+            <h3 class="h4-title mb-12">Verdict Chips</h3>
+            <div class="showcase-row">
+              <span class="chip chip--make">Make</span>
+              <span class="chip chip--buy">Buy</span>
+              <span class="chip chip--hybrid">Hybrid</span>
+              {% include "partials/_verdict_chip.html" with variant="make" label="Make" %}
+              {% include "partials/_verdict_chip.html" with variant="buy" label="Buy" %}
+              {% include "partials/_verdict_chip.html" with variant="hybrid" label="Hybrid" %}
+            </div>
+          </div>
+
+          <!-- 3-Segment Confidence Meters -->
+          <div>
+            <h3 class="h4-title mb-12">3-Segment Confidence Meters</h3>
+            <div class="showcase-row">
+              <div class="flex items-center gap-8">
+                <span class="meter meter--high">High</span>
+                <span class="caption-text">High Confidence</span>
+              </div>
+              <div class="flex items-center gap-8">
+                <span class="meter meter--medium">Medium</span>
+                <span class="caption-text">Medium Confidence</span>
+              </div>
+              <div class="flex items-center gap-8">
+                <span class="meter meter--low">Low</span>
+                <span class="caption-text">Low Confidence</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage Card & Content Card -->
+          <div>
+            <h3 class="h4-title mb-12">Cards: Stage Card and Content Card</h3>
+            <div class="grid-2">
+              <div class="stage-card">
+                <div class="stage-card__number">5</div>
+                <h3 class="stage-card__title">Delivery and installation</h3>
+                <p class="stage-card__desc">Getting furniture to homes, assembled.</p>
+              </div>
+              <div class="content-card">
+                <span class="eyebrow">DIAGNOSTIC SERVICE</span>
+                <h3 class="h4-title mb-8">Sourcing Blueprint</h3>
+                <p class="body-text">A rigorous three-week diagnostic that evaluates make, buy or hybrid options across all six manufacturing stages.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat Block & Quote Block -->
+          <div>
+            <h3 class="h4-title mb-12">Stat Block and Quote Block</h3>
+            <div class="grid-2">
+              <div class="stat-block">
+                <div class="stat-block__number">46</div>
+                <div class="stat-block__label">Furniture makers advised across 14 manufacturing clusters in India.</div>
+              </div>
+              <div class="quote-card">
+                <p class="quote-card__text">"Sourcewright saved us from committing Rs 1.8 Cr into a second finishing line that would have run at 30% capacity."</p>
+                <div class="quote-card__author">Rohit Malhotra</div>
+                <div class="quote-card__company">Malhotra Home Furnishings, Panipat</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Field with Error State -->
+          <div>
+            <h3 class="h4-title mb-12">Form Field with Inline Error State</h3>
+            <div style="max-width: 480px;">
+              <div class="form-group form-field--error">
+                <label class="form-label" for="sample-email">Work email <span class="required">*</span></label>
+                <input type="email" id="sample-email" class="form-input form-input--error" value="invalid-email@" aria-label="Sample work email with error">
+                <div class="form-error mt-4" style="color: var(--color-alert-600); font-size: 13px">Enter a valid email address</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step Progress -->
+          <div>
+            <h3 class="h4-title mb-12">Step Progress Nav</h3>
+            <div class="p-16" style="max-width: 320px; border: 1px solid var(--color-stone-300); border-radius: var(--radius-md);  background: var(--color-white)">
+              <div class="flex flex-col gap-12">
+                <div class="flex" style="justify-content: space-between; font-size: 14px; color: var(--color-forest-700); font-weight: 600">
+                  <span>1 Business profile</span>
+                  <span>(complete)</span>
+                </div>
+                <div class="flex" style="justify-content: space-between; font-size: 14px; color: var(--color-forest-700); font-weight: 700">
+                  <span>2 Volume pattern</span>
+                  <span>(current)</span>
+                </div>
+                <div class="flex" style="justify-content: space-between; font-size: 14px; color: var(--color-stone-600)">
+                  <span>3 Capability and capacity</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion Item -->
+          <div>
+            <h3 class="h4-title mb-12">Accordion Item</h3>
+            <div class="max-w-600">
+              <div class="accordion">
+                {% include "partials/_faq_item.html" with question="How long does a diagnostic take?" answer="About three weeks from the scoping call to the blueprint walkthrough, depending on how quickly we receive your data." is_open=True %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Table Row -->
+          <div>
+            <h3 class="h4-title mb-12">Data Table Row</h3>
+            <div style="overflow-x: auto;">
+              <table class="signals-table w-full" style="border-collapse: collapse; background: var(--color-white); border: 1px solid var(--color-stone-300)">
+                <thead>
+                  <tr class="text-left" style="background: var(--color-canvas);  font-size: 14px">
+                    <th style="padding: 12px 16px; border-bottom: 1px solid var(--color-stone-300);">Stage</th>
+                    <th style="padding: 12px 16px; border-bottom: 1px solid var(--color-stone-300);">Verdict</th>
+                    <th style="padding: 12px 16px; border-bottom: 1px solid var(--color-stone-300);">Confidence</th>
+                    <th style="padding: 12px 16px; border-bottom: 1px solid var(--color-stone-300);">Key Signal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="font-size: 14px;">
+                    <td style="padding: 12px 16px; border-bottom: 1px solid var(--color-stone-300); font-weight: 600;">Delivery and installation</td>
+                    <td style="padding: 12px 16px; border-bottom: 1px solid var(--color-stone-300);"><span class="chip chip--hybrid">Hybrid</span></td>
+                    <td style="padding: 12px 16px; border-bottom: 1px solid var(--color-stone-300);"><span class="meter meter--medium">Medium</span></td>
+                    <td style="padding: 12px 16px; border-bottom: 1px solid var(--color-stone-300);">High damage rate with partners beyond 60 km radius.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+{% endblock %}

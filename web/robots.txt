@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /styleguide.html
-Disallow: /booking-confirmation.html
-
-Sitemap: https://SITE_URL/sitemap.xml

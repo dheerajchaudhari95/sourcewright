@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "serve": "node tools/serve.js",
+    "dev": "node tools/run-py.js server/manage.py runserver",
+    "test": "node tools/run-py.js -m pytest server",
     "qa": "node tools/qa/run-all.js",
-    "audit:copy": "python tools/audit_copy.py",
-    "bump": "node tools/bump-versions.js"
+    "audit:copy": "node tools/run-py.js tools/audit_copy.py"
   },
   "dependencies": {
     "axe-core": "^4.11.1",

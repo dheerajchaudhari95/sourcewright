@@ -1,0 +1,13 @@
+<div class="cta-band">
+  <div class="container">
+    <div class="cta-band__content">
+      <div>
+        <h2 class="cta-band__title">{{ heading }}</h2>
+        <p class="cta-band__desc">{{ body }}</p>
+      </div>
+      <div class="cta-band__actions">
+        <a href="{% url btn_url_name|default:'contact' %}" class="btn btn--primary">{{ btn_text|default:"Book a free 30-minute call" }}</a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12372F">
+  <meta name="robots" content="{% block robots %}index,follow{% endblock %}">
+  <title>{% block title %}{{ meta_title }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ meta_description }}{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:title" content="{% block og_title %}{{ meta_title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ meta_description }}{% endblock %}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:locale" content="en_IN">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  {% block extra_css %}{% endblock %}
+  <script type="application/ld+json">{{ organization_json_ld }}</script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% if not hide_sticky_bar %}has-sticky-bar{% endif %}{% endblock %}">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  {% include "partials/_utility_bar.html" %}
+  {% include "partials/_header.html" %}
+  {% block pre_main %}{% endblock %}
+
+  <main id="main-content"{% block main_attrs %}{% endblock %}>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/_footer.html" %}
+  {% if not hide_sticky_bar %}{% include "partials/_sticky_bar.html" %}{% endif %}
+
+  <script src="{% static 'js/core/main.js' %}"></script>
+  {% block page_scripts %}{% endblock %}
+</body>
+</html>

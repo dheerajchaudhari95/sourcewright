@@ -1,0 +1,12 @@
+<div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+  <ul class="mobile-menu__list">
+    {% for item in nav_items %}
+    <li><a href="{{ item.url }}" class="mobile-menu__link {% if item.is_mobile_active %}mobile-menu__link--active{% endif %}">{{ item.label }}</a></li>
+    {% endfor %}
+    <li style="border-top: 1px solid var(--color-stone-300); margin: var(--space-8) 0;"></li>
+    {% for item in mobile_extra_items %}
+    <li><a href="{{ item.url }}" class="mobile-menu__link {% if item.is_mobile_active %}mobile-menu__link--active{% endif %}">{{ item.label }}</a></li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'contact' %}" class="btn btn--primary btn--full" style="display: block; text-align: center; margin-top: var(--space-16);">Book a free call</a>
+</div>
