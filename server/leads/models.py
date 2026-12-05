@@ -1,5 +1,6 @@
 import time
-from django.db import IntegrityError, OperationalError, connection, models, transaction
+from django.db import OperationalError, models, transaction
+from django.db.models import F
 
 
 class LeadSequence(models.Model):
@@ -21,20 +22,17 @@ def next_lead_reference(year: int) -> str:
     for attempt in range(8):
         try:
             with transaction.atomic():
-                # Ensure row exists for this year
-                if not LeadSequence.objects.filter(year=year).exists():
-                    try:
-                        LeadSequence.objects.create(year=year, last_number=0)
-                    except IntegrityError:
-                        pass
-                with connection.cursor() as cursor:
-                    cursor.execute(
-                        "UPDATE leads_leadsequence SET last_number = last_number + 1 WHERE year = %s RETURNING last_number",
-                        [year],
-                    )
-                    row = cursor.fetchone()
-                seq_num = row[0]
-                return f"SW-{year}-{seq_num:04d}"
+                # Safely create the per-year row without failing on concurrent inserts
+                LeadSequence.objects.bulk_create(
+                    [LeadSequence(year=year, last_number=0)],
+                    ignore_conflicts=True,
+                )
+                seq = LeadSequence.objects.select_for_update().get(year=year)
+                LeadSequence.objects.filter(pk=seq.pk).update(
+                    last_number=F("last_number") + 1
+                )
+                seq.refresh_from_db(fields=["last_number"])
+                return f"SW-{year}-{seq.last_number:04d}"
         except OperationalError:
             if attempt == 7:
                 raise

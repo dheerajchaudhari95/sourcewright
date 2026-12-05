@@ -4,6 +4,11 @@ updates:
     directory: "/server/requirements"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 2
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       python-deps:
         patterns:
@@ -13,6 +18,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 2
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       node-deps:
         patterns:

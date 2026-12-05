@@ -146,34 +146,44 @@ def test_confirmation_endpoint_requires_matching_token(db):
 
 def test_lead_reference_concurrent_uniqueness(transactional_db):
     from django.db import connections
+    from leads.models import LeadSequence
 
-    refs = []
-    errors = []
-    lock = threading.Lock()
     year = timezone.now().year
+    worker_count = 10
 
-    def worker():
-        try:
-            r = next_lead_reference(year)
-            with lock:
-                refs.append(r)
-        except Exception as exc:
-            with lock:
-                errors.append(exc)
-        finally:
-            connections.close_all()
+    for run_idx in range(5):
+        if run_idx % 2 == 0:
+            # Exercise the cold-start race where no LeadSequence row exists yet
+            LeadSequence.objects.filter(year=year).delete()
 
-    threads = [threading.Thread(target=worker) for _ in range(10)]
-    for t in threads:
-        t.start()
-    for t in threads:
-        t.join()
+        refs = []
+        errors = []
+        lock = threading.Lock()
+        barrier = threading.Barrier(worker_count, timeout=10)
 
-    assert not errors
-    assert len(refs) == 10
-    assert len(set(refs)) == 10
-    for r in refs:
-        assert re.match(rf"^SW-{year}-\d{{4}}$", r)
+        def worker():
+            try:
+                barrier.wait()
+                r = next_lead_reference(year)
+                with lock:
+                    refs.append(r)
+            except Exception as exc:
+                with lock:
+                    errors.append(exc)
+            finally:
+                connections.close_all()
+
+        threads = [threading.Thread(target=worker) for _ in range(worker_count)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+
+        assert not errors, f"Run {run_idx + 1} errors: {errors}"
+        assert len(refs) == worker_count
+        assert len(set(refs)) == worker_count
+        for r in refs:
+            assert re.match(rf"^SW-{year}-\d{{4}}$", r)
 
 
 def test_honeypot_time_trap_and_csrf(db):
