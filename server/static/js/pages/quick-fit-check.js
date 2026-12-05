@@ -1,5 +1,13 @@
 // Quick fit check dynamic calculation & anonymous API persistence
 const QUICK_FIT_RULES = {
+  questions: [
+    { name: 'q1', label: 'Question 1 (What do you make?)' },
+    { name: 'q2', label: 'Question 2 (How many people work in your business?)' },
+    { name: 'q3', label: 'Question 3 (What is the decision on your mind?)' },
+    { name: 'q4', label: 'Question 4 (When do you need to decide?)' },
+    { name: 'q5', label: 'Question 5 (What data do you have on cost per stage?)' },
+    { name: 'q6', label: 'Question 6 (Do you want us to choose suppliers or partners for you?)' }
+  ],
   stageDescriptions: {
     'Component production': 'Which parts to buy in and which to keep.',
     'Finishing': 'Balancing throughput against surface quality.',
@@ -41,11 +49,14 @@ const QUICK_FIT_RULES = {
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('fit-check-form');
+  const resultPanel = document.getElementById('result-panel');
+  const resultHeading = document.getElementById('result-heading');
   const resultStatus = document.getElementById('result-status');
   const resultDesc = document.getElementById('result-desc');
   const stagesContainer = document.getElementById('stages-container');
   const resultCtaBtn = document.getElementById('result-cta-btn');
-  const cfg = window.SW_CONFIG || {};
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  const cfg = (typeof window !== 'undefined' && window.SW_CONFIG) ? window.SW_CONFIG : {};
 
   if (!form) return;
 
@@ -56,35 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return QUICK_FIT_RULES.outcomes.goodFit;
   }
 
-  function updateResult(sendToApi) {
-    const getVal = (name) => {
-      const radio = form.querySelector(`input[name="${name}"]:checked`);
-      return radio ? radio.value : null;
-    };
-
-    const q1 = getVal('q1');
-    const q2 = getVal('q2');
-    const q3 = getVal('q3');
-    const q4 = getVal('q4');
-    const q5 = getVal('q5');
-    const q6 = getVal('q6');
-
-    const prevError = form.querySelector('.form-error-banner');
-    if (prevError) prevError.remove();
-
-    if (!q1 || !q2 || !q3 || !q4 || !q5 || !q6) {
-      const errorDiv = document.createElement('div');
-      errorDiv.className = 'form-error-banner';
-      errorDiv.style.color = 'var(--color-error, #b91c1c)';
-      errorDiv.style.marginBottom = 'var(--space-16)';
-      errorDiv.style.fontSize = '14px';
-      errorDiv.style.fontWeight = '500';
-      errorDiv.textContent = 'Please answer all six questions to see your result.';
-      form.insertBefore(errorDiv, form.querySelector('button[type="submit"]'));
-      return false;
-    }
-
-    const outcome = evaluateOutcome(q1, q2, q4, q6);
+  function renderResultPanel(outcome, stages) {
     const contactHref = (cfg.urls && cfg.urls.contact) || (resultCtaBtn ? resultCtaBtn.getAttribute('href') : '');
 
     if (resultStatus) resultStatus.textContent = outcome.status;
@@ -94,7 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (contactHref) resultCtaBtn.href = contactHref;
     }
 
-    const stages = QUICK_FIT_RULES.decisionTriples[q3] || ['Delivery and installation', 'Warehousing', 'Component production'];
     if (stagesContainer) {
       stagesContainer.innerHTML = '';
       stages.forEach((st, idx) => {
@@ -103,19 +85,104 @@ document.addEventListener('DOMContentLoaded', () => {
           div.style.borderBottom = '1px solid var(--color-stone-300)';
           div.style.paddingBottom = '8px';
         }
-        div.innerHTML = `<div style="font-weight: 600; color: var(--color-forest-700);">${st}</div><div class="caption-text" style="color: var(--color-stone-600);">${QUICK_FIT_RULES.stageDescriptions[st] || ''}</div>`;
+        const titleEl = document.createElement('div');
+        titleEl.style.fontWeight = '600';
+        titleEl.style.color = 'var(--color-forest-700)';
+        titleEl.textContent = st;
+        const descEl = document.createElement('div');
+        descEl.className = 'caption-text';
+        descEl.style.color = 'var(--color-stone-600)';
+        descEl.textContent = QUICK_FIT_RULES.stageDescriptions[st] || '';
+        div.appendChild(titleEl);
+        div.appendChild(descEl);
         stagesContainer.appendChild(div);
       });
     }
+  }
 
-    if (sendToApi && window.SW_API && window.SW_API.submitFitCheck) {
-      try {
-        window.SW_API.submitFitCheck({
-          answers: { q1, q2, q3, q4, q5, q6 },
-          result: outcome.status,
-          recommendedStages: stages
-        }).catch(() => {});
-      } catch (err) {}
+  function sendAnalyticsFireAndForget(payload) {
+    try {
+      if (typeof window !== 'undefined' && window.SW_API && typeof window.SW_API.submitFitCheck === 'function') {
+        Promise.resolve(window.SW_API.submitFitCheck(payload)).catch(() => {});
+      }
+    } catch (err) {}
+  }
+
+  function updateResult(isSubmit) {
+    if (submitBtn) submitBtn.disabled = false;
+
+    const getVal = (name) => {
+      const radio = form.querySelector(`input[name="${name}"]:checked`);
+      return radio ? radio.value : null;
+    };
+
+    const answers = {};
+    const missing = [];
+    QUICK_FIT_RULES.questions.forEach((q) => {
+      const val = getVal(q.name);
+      answers[q.name] = val;
+      if (!val) missing.push(q);
+    });
+
+    const prevError = form.querySelector('.form-error-banner');
+    if (prevError) prevError.remove();
+
+    if (missing.length > 0) {
+      if (!isSubmit) return false;
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'form-error-banner';
+      errorDiv.setAttribute('role', 'alert');
+      errorDiv.style.color = 'var(--color-error, #b91c1c)';
+      errorDiv.style.marginBottom = 'var(--space-16)';
+      errorDiv.style.fontSize = '14px';
+      errorDiv.style.fontWeight = '500';
+      errorDiv.textContent = `Please answer all six questions before viewing your result. Missing: ${missing.map(m => m.label).join(', ')}.`;
+      form.insertBefore(errorDiv, submitBtn);
+
+      const firstMissingInput = form.querySelector(`input[name="${missing[0].name}"]`);
+      if (firstMissingInput) {
+        const group = firstMissingInput.closest('.form-group') || firstMissingInput;
+        if (typeof group.scrollIntoView === 'function') {
+          group.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (typeof firstMissingInput.focus === 'function') {
+          try {
+            firstMissingInput.focus({ preventScroll: true });
+          } catch (e) {
+            firstMissingInput.focus();
+          }
+        }
+      }
+      return false;
+    }
+
+    const outcome = evaluateOutcome(answers.q1, answers.q2, answers.q4, answers.q6);
+    const stages = QUICK_FIT_RULES.decisionTriples[answers.q3] || ['Delivery and installation', 'Warehousing', 'Component production'];
+
+    // Render synchronously before any network attempt so failures never block the result
+    renderResultPanel(outcome, stages);
+
+    if (isSubmit) {
+      const scrollTarget = resultPanel || resultHeading || resultStatus;
+      if (scrollTarget && typeof scrollTarget.scrollIntoView === 'function') {
+        scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (resultHeading) {
+        if (!resultHeading.hasAttribute('tabindex')) {
+          resultHeading.setAttribute('tabindex', '-1');
+        }
+        try {
+          resultHeading.focus({ preventScroll: true });
+        } catch (e) {
+          resultHeading.focus();
+        }
+      }
+
+      sendAnalyticsFireAndForget({
+        answers: answers,
+        result: outcome.status,
+        recommendedStages: stages
+      });
     }
 
     return true;

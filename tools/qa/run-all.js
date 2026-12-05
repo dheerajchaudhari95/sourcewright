@@ -282,6 +282,11 @@ async function run() {
     if (!dashOk) hasFailure = true;
     summary.push({ check: '6. Em dash scan', status: dashOk ? 'PASS' : 'FAIL', detail: dashDetail });
 
+    // 7. Quick fit check E2E (success path, 403/500 resilience, missing question validation)
+    const fitRes = await runQuickFitCheckE2E(browser, baseUrl);
+    if (!fitRes.ok) hasFailure = true;
+    summary.push({ check: '7. Quick fit check E2E', status: fitRes.ok ? 'PASS' : 'FAIL', detail: fitRes.detail });
+
     console.table(summary);
   } finally {
     await browser.close();
@@ -291,6 +296,133 @@ async function run() {
   }
 
   process.exit(hasFailure ? 1 : 0);
+}
+
+async function runQuickFitCheckE2E(browser, baseUrl) {
+  const details = [];
+  let ok = true;
+  const e2ePage = await browser.newPage();
+  const pageErrors = [];
+  e2ePage.on('pageerror', err => pageErrors.push(err.message));
+
+  async function waitForPanelVisibleBelowHeader() {
+    await e2ePage.waitForFunction(() => {
+      const header = document.getElementById('header-mount');
+      const panel = document.getElementById('result-panel');
+      if (!header || !panel) return false;
+      const hRect = header.getBoundingClientRect();
+      const pRect = panel.getBoundingClientRect();
+      return pRect.top >= hRect.bottom - 1 && pRect.top <= window.innerHeight - 100;
+    }, { timeout: 5000 });
+  }
+
+  try {
+    await e2ePage.setViewport({ width: 1440, height: 900 });
+
+    // A) Real 201 success flow
+    await e2ePage.goto(`${baseUrl}/quick-fit-check/`, { waitUntil: 'networkidle0' });
+    await e2ePage.click('input[name="q1"][value="Residential furniture"]');
+    await e2ePage.click('input[name="q2"][value="31 to 80"]');
+    await e2ePage.click('input[name="q3"][value="Reducing cost"]');
+    await e2ePage.click('input[name="q4"][value="In 3 to 12 months"]');
+    await e2ePage.click('input[name="q5"][value="Rough figures"]');
+    await e2ePage.click('input[name="q6"][value="No, I want to decide myself"]');
+    await e2ePage.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const [postResp] = await Promise.all([
+      e2ePage.waitForResponse(
+        res => res.request().method() === 'POST' && res.url().includes('/api/v1/fit-checks/'),
+        { timeout: 5000 }
+      ),
+      e2ePage.click('#fit-check-form button[type="submit"]')
+    ]);
+    const postStatus = postResp.status();
+    await waitForPanelVisibleBelowHeader();
+
+    const succState = await e2ePage.evaluate(() => ({
+      statusText: document.getElementById('result-status')?.innerText.trim(),
+      activeId: document.activeElement ? document.activeElement.id : null,
+      btnDisabled: document.querySelector('#fit-check-form button[type="submit"]').disabled
+    }));
+    if (postStatus !== 201 || succState.statusText !== 'A good fit' || succState.activeId !== 'result-heading' || succState.btnDisabled) {
+      ok = false;
+      details.push(`success_fail(${postStatus},${succState.statusText},${succState.activeId})`);
+    } else {
+      details.push('201=PASS');
+    }
+
+    // B) Forced 403 and 500 resilience via interception
+    await e2ePage.setRequestInterception(true);
+    let forcedStatus = 403;
+    e2ePage.on('request', (req) => {
+      if (req.method() === 'POST' && req.url().includes('/fit-checks/')) {
+        req.respond({ status: forcedStatus, contentType: 'application/json', body: JSON.stringify({ error: 'FORCED' }) });
+      } else {
+        req.continue();
+      }
+    });
+
+    for (const [code, q1Val, expectedStatus] of [
+      [403, 'Residential furniture', 'A good fit'],
+      [500, 'Something else', 'Probably not the right fit']
+    ]) {
+      forcedStatus = code;
+      await e2ePage.goto(`${baseUrl}/quick-fit-check/`, { waitUntil: 'networkidle0' });
+      if (code === 500) {
+        await e2ePage.evaluate(() => { delete window.SW_CONFIG; });
+      }
+      await e2ePage.click(`input[name="q1"][value="${q1Val}"]`);
+      await e2ePage.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await e2ePage.click('#fit-check-form button[type="submit"]');
+      await waitForPanelVisibleBelowHeader();
+      const st = await e2ePage.evaluate(() => ({
+        statusText: document.getElementById('result-status')?.innerText.trim(),
+        activeId: document.activeElement ? document.activeElement.id : null,
+        btnDisabled: document.querySelector('#fit-check-form button[type="submit"]').disabled
+      }));
+      if (st.statusText !== expectedStatus || st.activeId !== 'result-heading' || st.btnDisabled) {
+        ok = false;
+        details.push(`${code}_fail(${st.statusText},${st.activeId})`);
+      } else {
+        details.push(`${code}=PASS`);
+      }
+    }
+
+    // C) Unanswered question banner & scroll to first missing question
+    await e2ePage.goto(`${baseUrl}/quick-fit-check/`, { waitUntil: 'networkidle0' });
+    await e2ePage.evaluate(() => {
+      document.querySelectorAll('input[name="q2"], input[name="q5"]').forEach(r => { r.checked = false; });
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+    await e2ePage.click('#fit-check-form button[type="submit"]');
+    await e2ePage.waitForFunction(() => {
+      const q2 = document.querySelector('input[name="q2"]');
+      const h = document.getElementById('header-mount');
+      if (!q2 || !h) return false;
+      const g = q2.closest('.form-group');
+      return g && g.getBoundingClientRect().top >= h.getBoundingClientRect().bottom - 1 && g.getBoundingClientRect().top <= window.innerHeight - 50;
+    }, { timeout: 5000 });
+    const unans = await e2ePage.evaluate(() => ({
+      err: document.querySelector('.form-error-banner')?.innerText.trim() || '',
+      btnDisabled: document.querySelector('#fit-check-form button[type="submit"]').disabled
+    }));
+    if (!unans.err.includes('Question 2') || !unans.err.includes('Question 5') || unans.btnDisabled) {
+      ok = false;
+      details.push('missing_validation_fail');
+    } else {
+      details.push('validation=PASS');
+    }
+
+    if (pageErrors.length > 0) {
+      ok = false;
+      details.push(`pageErrors=${pageErrors.length}`);
+    }
+  } catch (err) {
+    ok = false;
+    details.push(err.message);
+  } finally {
+    await e2ePage.close();
+  }
+  return { ok, detail: details.join(', ') };
 }
 
 run().catch(err => {
