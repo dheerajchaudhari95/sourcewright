@@ -19,9 +19,14 @@ if _raw_secret in _DISALLOWED_SECRETS:
     )
 SECRET_KEY = _raw_secret
 
-_raw_site_url = os.environ.get("SITE_URL", "").strip()
+_raw_site_url = (
+    os.environ.get("SITE_URL", "").strip()
+    or os.environ.get("RENDER_EXTERNAL_URL", "").strip()
+)
 if not _raw_site_url:
-    raise ImproperlyConfigured("SITE_URL environment variable is required in production.")
+    raise ImproperlyConfigured(
+        "SITE_URL (or RENDER_EXTERNAL_URL on Render) environment variable is required in production."
+    )
 _parsed_site = urlparse(_raw_site_url)
 _parsed_host = (_parsed_site.hostname or "").lower()
 if (

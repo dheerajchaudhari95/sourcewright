@@ -3,7 +3,7 @@ from django.conf import settings
 
 
 class SecurityHeadersMiddleware:
-    """Attach per-request CSP nonce, CSP Report-Only/enforcing header, and Permissions-Policy."""
+    """Attach per-request CSP nonce, CSP Report-Only/enforcing header, Permissions-Policy, and dev no-cache."""
 
     PERMISSIONS_POLICY = "camera=(), microphone=(), geolocation=(), payment=()"
 
@@ -17,6 +17,9 @@ class SecurityHeadersMiddleware:
 
         if "Permissions-Policy" not in response:
             response["Permissions-Policy"] = self.PERMISSIONS_POLICY
+
+        if getattr(settings, "DEV_NO_CACHE", False) and "Cache-Control" not in response:
+            response["Cache-Control"] = "no-cache"
 
         if getattr(settings, "CSP_ENABLED", True):
             policy = (

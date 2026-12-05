@@ -1,17 +1,18 @@
 # Render Blueprint for Sourcewright Advisory
 #
-# Dashboard values to fill in manually:
-# 1. SITE_URL (sync: false): Fill in after the first deploy (for example,
-#    https://sourcewright-web.onrender.com), then trigger a manual deploy.
-# 2. Initial admin creation on the free plan (no interactive shell):
-#    Temporarily add ADMIN_BOOTSTRAP_USERNAME, ADMIN_BOOTSTRAP_EMAIL, and
-#    ADMIN_BOOTSTRAP_PASSWORD in the Render Environment tab, redeploy once,
-#    then DELETE ADMIN_BOOTSTRAP_PASSWORD from the Render dashboard.
-# 3. Optional demo data seeding: Set SEED_DEMO_ON_DEPLOY=true while DEMO_MODE=true
-#    to load fictional sample records on build, then remove it if not needed.
-# 4. Live email launch (kept unset for demo): Configure EMAIL_BACKEND (or
-#    SMTP credentials EMAIL_HOST, EMAIL_PORT, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD),
-#    DEFAULT_FROM_EMAIL, LEAD_NOTIFY_EMAILS, and EMAIL_SEND_TO_VISITORS=true.
+# First-deploy instructions:
+# 1. During Blueprint creation, Render prompts for the sync:false secrets below:
+#    ADMIN_BOOTSTRAP_USERNAME, ADMIN_BOOTSTRAP_EMAIL, and ADMIN_BOOTSTRAP_PASSWORD.
+#    SITE_URL is NOT required on initial deploy because prod.py falls back to
+#    Render's automatic RENDER_EXTERNAL_URL (and accepts RENDER_EXTERNAL_HOSTNAME).
+# 2. After the first successful deploy:
+#    - DELETE ADMIN_BOOTSTRAP_PASSWORD from the Render Environment tab.
+#    - Change SEED_DEMO_ON_DEPLOY from true to false.
+# 3. Custom domain setup (later): attach your custom domain in Render Settings,
+#    then set SITE_URL (e.g. https://www.sourcewright.in) and DJANGO_ALLOWED_HOSTS.
+# 4. Live email launch (kept unset for demo): set EMAIL_BACKEND (e.g.
+#    anymail.backends.resend.EmailBackend) + provider API key, DEFAULT_FROM_EMAIL,
+#    LEAD_NOTIFY_EMAILS, and EMAIL_SEND_TO_VISITORS=true.
 # 5. Optional monitoring & spam protection: SENTRY_DSN, TURNSTILE_SITE_KEY,
 #    TURNSTILE_SECRET_KEY.
 
@@ -27,7 +28,7 @@ services:
     runtime: python
     plan: free
     branch: main
-    autoDeploy: true
+    autoDeployTrigger: checksPass
     buildCommand: ./build.sh
     startCommand: cd server && gunicorn config.wsgi --workers ${WEB_CONCURRENCY:-2} --timeout 30 --access-logfile - --bind 0.0.0.0:${PORT:-8000}
     healthCheckPath: /healthz/
@@ -46,11 +47,19 @@ services:
         value: config.settings.prod
       - key: DEMO_MODE
         value: "true"
-      - key: SITE_URL
-        sync: false
+      # SITE_URL defaults to RENDER_EXTERNAL_URL. Once a custom domain is attached,
+      # set SITE_URL (for example, https://www.sourcewright.in) and DJANGO_ALLOWED_HOSTS.
       - key: TRUSTED_PROXY_COUNT
         value: "1"
       - key: DATA_RETENTION_MONTHS
         value: "24"
       - key: ADMIN_URL_PATH
         value: manage/
+      - key: ADMIN_BOOTSTRAP_USERNAME
+        sync: false
+      - key: ADMIN_BOOTSTRAP_EMAIL
+        sync: false
+      - key: ADMIN_BOOTSTRAP_PASSWORD
+        sync: false
+      - key: SEED_DEMO_ON_DEPLOY
+        value: "true"

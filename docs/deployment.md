@@ -18,47 +18,30 @@ Follow these steps to deploy Sourcewright Advisory to Render using the Blueprint
 2. Connect your private GitHub repository and select branch **`main`**.
 3. Render automatically reads [`render.yaml`](../render.yaml), creating:
    - PostgreSQL database: **`sourcewright-db`** (`plan: free`)
-   - Python web service: **`sourcewright-web`** (`runtime: python`, `plan: free`, `buildCommand: ./build.sh`, `healthCheckPath: /healthz/`, `PYTHON_VERSION: 3.13`)
+   - Python web service: **`sourcewright-web`** (`runtime: python`, `plan: free`, `buildCommand: ./build.sh`, `healthCheckPath: /healthz/`, `PYTHON_VERSION: 3.13`, `autoDeployTrigger: checksPass`)
 4. Review the Blueprint prompt:
-   - **`SITE_URL`** (`sync: false`): enter a temporary placeholder like `https://sourcewright-web.onrender.com` (or fill it immediately after the first URL is assigned).
-   - Auto-generated variables (`DJANGO_SECRET_KEY`, `IP_HASH_SALT`) and database wiring (`DATABASE_URL`) are filled automatically by Render.
-5. Click **Apply** to start the first build.
+   - Enter the initial admin credentials requested (`sync: false`): **`ADMIN_BOOTSTRAP_USERNAME`**, **`ADMIN_BOOTSTRAP_EMAIL`**, and **`ADMIN_BOOTSTRAP_PASSWORD`**.
+   - Auto-generated variables (`DJANGO_SECRET_KEY`, `IP_HASH_SALT`), database wiring (`DATABASE_URL`), and initial demo seed (`SEED_DEMO_ON_DEPLOY=true`) are configured automatically by the Blueprint.
+5. Click **Apply** to start the first build (`SITE_URL` is not needed manually on first deploy because `prod.py` falls back to Render's automatic `RENDER_EXTERNAL_URL` and accepts `RENDER_EXTERNAL_HOSTNAME`).
 
-## 3. Fill `SITE_URL` & Verify `/healthz/`
+## 3. Verify `/healthz/` and Clean Up First-Deploy Variables
 
-1. Copy the exact URL assigned on the **`sourcewright-web`** service header (for example, `https://sourcewright-web.onrender.com`).
-2. Go to **sourcewright-web** -> **Environment** -> edit **`SITE_URL`** to that exact `https://...` URL (without trailing slash) -> **Save Changes**.
-3. Trigger **Manual Deploy** -> **Deploy latest commit** (or wait for the env-change redeploy). Note: `RENDER_EXTERNAL_HOSTNAME` is automatically accepted in `ALLOWED_HOSTS`, and `SITE_URL` populates `CSRF_TRUSTED_ORIGINS` and canonical/email URLs.
-4. Once status shows **Live**, open `<SITE_URL>/healthz/`. Expected response:
+1. Once status shows **Live**, open `<RENDER_EXTERNAL_URL>/healthz/`. Expected response:
    ```json
    {"status": "ok"}
    ```
+2. **Immediately open `sourcewright-web` -> Environment:**
+   - **Delete `ADMIN_BOOTSTRAP_PASSWORD`** so the temporary bootstrap password is not stored in service config.
+   - Change **`SEED_DEMO_ON_DEPLOY`** from `true` to `false`.
 
-## 4. Create the Admin User
+## 4. Create Additional Admin Users Later (If Needed)
 
-### Option A: Paid Instance (Render Shell available)
-1. Open **sourcewright-web** -> **Shell**.
-2. Run:
-   ```bash
-   python server/manage.py createsuperuser
-   ```
-   Follow the prompts for username, email, and password.
+- On paid instances (with Render Shell), run `python server/manage.py createsuperuser` from the web service Shell.
+- Your initial superuser is already created on the first free-plan deploy from `ADMIN_BOOTSTRAP_*` (via `python server/manage.py bootstrap_admin` in `build.sh`). Sign in at `<RENDER_EXTERNAL_URL>/manage/` (or your custom `ADMIN_URL_PATH`).
 
-### Option B: Free Plan (No interactive shell)
-1. Go to **sourcewright-web** -> **Environment** -> add these temporary variables:
-   - `ADMIN_BOOTSTRAP_USERNAME`: e.g. `admin`
-   - `ADMIN_BOOTSTRAP_EMAIL`: e.g. `hello@sourcewright.in`
-   - `ADMIN_BOOTSTRAP_PASSWORD`: choose a strong temporary password
-2. Click **Save Changes** and run **Manual Deploy** -> **Deploy latest commit**. `build.sh` runs `python server/manage.py bootstrap_admin`, creating the superuser only if no superuser exists yet.
-3. **Immediately return to Environment and DELETE `ADMIN_BOOTSTRAP_PASSWORD`** (and optionally `ADMIN_BOOTSTRAP_USERNAME` / `ADMIN_BOOTSTRAP_EMAIL`) so the password is not left stored in service config.
-4. Sign in at `<SITE_URL>/manage/` (or your custom `ADMIN_URL_PATH`).
+## 5. Seeded Demo Data Note
 
-## 5. Optional Demo Data Seeding
-
-While `DEMO_MODE` is `true`, you can populate realistic demo leads (`is_demo=True`) without a shell:
-1. Add `SEED_DEMO_ON_DEPLOY` = `true` in **Environment** -> **Save Changes**.
-2. Redeploy (`build.sh` runs `python server/manage.py seed_demo_data` only when both `DEMO_MODE=true` and `SEED_DEMO_ON_DEPLOY=true`).
-3. Remove `SEED_DEMO_ON_DEPLOY` afterwards if you want subsequent deploys not to re-seed deleted demo rows.
+When `DEMO_MODE=true` and `SEED_DEMO_ON_DEPLOY=true`, `build.sh` runs `python server/manage.py seed_demo_data` once. `seed_demo_data` is idempotent: if any `is_demo=True` lead already exists, it prints `demo data already present` and exits without inserting duplicates. Setting `SEED_DEMO_ON_DEPLOY=false` after the first deploy avoids unnecessary command checks on future builds.
 
 ## 6. Custom Domain Setup
 

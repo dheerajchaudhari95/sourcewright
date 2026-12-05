@@ -84,5 +84,10 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
+      - name: Migrate SQLite database for QA E2E checks
+        run: python server/manage.py migrate --noinput
+
       - name: Run automated QA suite
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
         run: npm run qa

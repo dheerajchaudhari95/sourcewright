@@ -40,6 +40,7 @@ def test_prod_rejects_missing_or_local_site_url(monkeypatch, bad_site_url):
     monkeypatch.setenv("DJANGO_SECRET_KEY", "test-prod-secret")
     monkeypatch.setenv("IP_HASH_SALT", "test-prod-salt")
     monkeypatch.setenv("DATABASE_URL", "sqlite:///tmp.sqlite3")
+    monkeypatch.delenv("RENDER_EXTERNAL_URL", raising=False)
     if bad_site_url:
         monkeypatch.setenv("SITE_URL", bad_site_url)
     else:
@@ -956,3 +957,105 @@ def test_bootstrap_admin_command(db, monkeypatch):
     monkeypatch.setenv("ADMIN_BOOTSTRAP_USERNAME", "second_admin")
     call_command("bootstrap_admin", stdout=out)
     assert not User.objects.filter(username="second_admin").exists()
+
+
+def test_prod_site_url_and_render_fallback(monkeypatch):
+    monkeypatch.setenv("DJANGO_SECRET_KEY", "prod-unique-secret-key-at-least-fifty-characters-long-0123456")
+    monkeypatch.setenv("IP_HASH_SALT", "prod-unique-salt-12345")
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///tmp.sqlite3")
+    monkeypatch.delenv("DJANGO_ALLOWED_HOSTS", raising=False)
+
+    # 1. Only RENDER_EXTERNAL_URL set
+    monkeypatch.delenv("SITE_URL", raising=False)
+    monkeypatch.setenv("RENDER_EXTERNAL_URL", "https://sourcewright-web.onrender.com/")
+    monkeypatch.setenv("RENDER_EXTERNAL_HOSTNAME", "sourcewright-web.onrender.com")
+    sys.modules.pop("config.settings.prod", None)
+    prod_render = importlib.import_module("config.settings.prod")
+    assert prod_render.SITE_URL == "https://sourcewright-web.onrender.com"
+    assert "sourcewright-web.onrender.com" in prod_render.ALLOWED_HOSTS
+    assert "https://sourcewright-web.onrender.com" in prod_render.CSRF_TRUSTED_ORIGINS
+
+    # 2. Both SITE_URL and RENDER_EXTERNAL_URL set -> SITE_URL takes precedence
+    monkeypatch.setenv("SITE_URL", "https://www.sourcewright.in")
+    sys.modules.pop("config.settings.prod", None)
+    prod_custom = importlib.import_module("config.settings.prod")
+    assert prod_custom.SITE_URL == "https://www.sourcewright.in"
+    assert "https://www.sourcewright.in" in prod_custom.CSRF_TRUSTED_ORIGINS
+
+    # 3. RENDER_EXTERNAL_URL pointing to localhost raises
+    monkeypatch.delenv("SITE_URL", raising=False)
+    monkeypatch.setenv("RENDER_EXTERNAL_URL", "http://localhost:8000")
+    sys.modules.pop("config.settings.prod", None)
+    with pytest.raises(ImproperlyConfigured):
+        importlib.import_module("config.settings.prod")
+
+    # 4. Neither set raises
+    monkeypatch.delenv("RENDER_EXTERNAL_URL", raising=False)
+    sys.modules.pop("config.settings.prod", None)
+    with pytest.raises(ImproperlyConfigured):
+        importlib.import_module("config.settings.prod")
+
+
+def test_seed_demo_data_idempotent(db):
+    out1 = StringIO()
+    call_command("seed_demo_data", stdout=out1)
+    counts_after_first = (
+        Lead.objects.count(),
+        NewsletterSubscriber.objects.count(),
+        IntakeDraft.objects.count(),
+    )
+    assert counts_after_first[0] == 2
+
+    out2 = StringIO()
+    call_command("seed_demo_data", stdout=out2)
+    assert "demo data already present" in out2.getvalue()
+    assert (
+        Lead.objects.count(),
+        NewsletterSubscriber.objects.count(),
+        IntakeDraft.objects.count(),
+    ) == counts_after_first
+
+
+def test_dev_vs_prod_static_and_page_cache_control(client, tmp_path):
+    from django.contrib.staticfiles.storage import staticfiles_storage
+    from django.http import HttpResponse
+    from django.test import RequestFactory
+    from whitenoise.middleware import WhiteNoiseMiddleware
+
+    # Dev page and static responses carry Cache-Control: no-cache
+    page_r = client.get("/")
+    assert page_r.status_code == 200
+    assert page_r["Cache-Control"] == "no-cache"
+
+    static_r = client.get("/static/js/pages/quick-fit-check.js")
+    assert static_r.status_code == 200
+    assert static_r["Cache-Control"] == "no-cache"
+
+    # Production uses CompressedManifestStaticFilesStorage + hashed long cache lifetimes (not no-cache)
+    prod_static_root = tmp_path / "staticfiles"
+    with override_settings(
+        DEBUG=False,
+        DEV_NO_CACHE=False,
+        STATIC_ROOT=str(prod_static_root),
+        STORAGES={
+            "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+            "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+        },
+        WHITENOISE_USE_FINDERS=False,
+        WHITENOISE_AUTOREFRESH=False,
+        WHITENOISE_MAX_AGE=60,
+        WHITENOISE_ADD_HEADERS_FUNCTION=None,
+        WHITENOISE_STATIC_PREFIX="/static/",
+    ):
+        call_command("collectstatic", "--noinput", verbosity=0)
+        wn = WhiteNoiseMiddleware(lambda req: HttpResponse("fallback"))
+        hashed_files = [u for u in wn.files if "/static/css/base." in u and u.endswith(".css") and u != "/static/css/base.css"]
+        assert hashed_files, "Expected hashed base.<hash>.css in CompressedManifestStaticFilesStorage output"
+        rf = RequestFactory()
+        prod_req = rf.get(hashed_files[0])
+        prod_static_resp = wn.serve(wn.files[hashed_files[0]], prod_req)
+        assert "no-cache" not in prod_static_resp["Cache-Control"]
+        assert "immutable" in prod_static_resp["Cache-Control"]
+
+        prod_page_resp = client.get("/")
+        assert prod_page_resp.get("Cache-Control") != "no-cache"

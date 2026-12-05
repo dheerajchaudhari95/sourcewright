@@ -11,6 +11,10 @@ class Command(BaseCommand):
     help = "Create sample demo leads, newsletter subscribers, and intake drafts flagged is_demo=True."
 
     def handle(self, *args, **options):
+        if Lead.objects.filter(is_demo=True).exists():
+            self.stdout.write("demo data already present")
+            return
+
         now = timezone.now()
         year = now.year
 

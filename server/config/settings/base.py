@@ -75,6 +75,7 @@ EMAIL_SEND_TO_VISITORS = False if DEMO_MODE else env_bool("EMAIL_SEND_TO_VISITOR
 # Content-Security-Policy (Report-Only by default; set CSP_REPORT_ONLY=False after verifying reports)
 CSP_ENABLED = True
 CSP_REPORT_ONLY = env_bool("CSP_REPORT_ONLY", True)
+DEV_NO_CACHE = False
 
 # Spam protection settings
 TURNSTILE_SITE_KEY = os.environ.get("TURNSTILE_SITE_KEY", "").strip()
