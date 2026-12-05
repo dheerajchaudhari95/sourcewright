@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.utils import timezone
+from django.utils.decorators import method_decorator
 from django.utils.html import strip_tags
+from django.views.decorators.cache import never_cache
 from rest_framework import status
 from rest_framework.response import Response
 
@@ -49,7 +51,15 @@ def validate_lead_payload(raw: dict) -> tuple[dict, dict]:
 
     role = sanitize_text(raw.get("role") or "", 120)
     city_state = sanitize_text(raw.get("cityState") or raw.get("city_state") or "", 120)
-    message = sanitize_text(raw.get("message") or "", 4000)
+    base_message = sanitize_text(raw.get("message") or "", 4000)
+    decision_facing = sanitize_text(
+        raw.get("decisionFacing") or raw.get("decisionDesc") or "", 4000
+    )
+    if decision_facing:
+        labeled = f"Decision facing us: {decision_facing}"
+        message = f"{base_message}\n\n{labeled}"[:4000] if base_message else labeled[:4000]
+    else:
+        message = base_message
 
     source = sanitize_text(raw.get("source") or "contact", 20)
     if source not in ("contact", "quick_fit", "intake"):
@@ -156,6 +166,7 @@ class LeadCreateView(SecureAPIView):
         )
 
 
+@method_decorator(never_cache, name="dispatch")
 class ConfirmationDetailView(SecureAPIView):
     def get(self, request, reference: str):
         token = request.query_params.get("token", "")

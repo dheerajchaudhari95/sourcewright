@@ -52,6 +52,7 @@ def _build_sw_config_json() -> str:
         "apiBase": "/api/v1",
         "demoMode": bool(getattr(settings, "DEMO_MODE", True)),
         "consentTextVersion": getattr(settings, "PRIVACY_POLICY_VERSION", "2026-10-01"),
+        "newsletterConsentVersion": "newsletter-2026-12-05",
         "formStartedAt": sign_form_timestamp(),
         "turnstileSiteKey": getattr(settings, "TURNSTILE_SITE_KEY", ""),
         "urls": {

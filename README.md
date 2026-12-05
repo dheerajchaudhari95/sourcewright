@@ -2,8 +2,10 @@
 
 A Django 5 website for **Sourcewright Advisory Pvt. Ltd.** (an independent sourcing advisory for residential furniture makers in India), structured with server-rendered templates, clean URLs, automated QA checks, and an authoritative copy source.
 
+Production and CI use Python `3.13` (`.python-version`).
+
 > [!NOTE]
-> **Project Status (Phase A):** Server-rendered Django foundation serving all pages cleanly with zero database models yet. Forms and draft persistence continue to run in `mock` mode via `server/static/js/core/api.js` using browser storage until Phase B connects `/api/v1` endpoints. Firm, partners, clients, and figures are fictional.
+> **Project Status (Phase B):** Server-rendered Django 5.2 application backed by SQLite (dev) / PostgreSQL (prod) with DRF `/api/v1/` endpoints, CSRF + spam protection, email templates, admin views, and operations commands. `DEMO_MODE=True` is enabled by default so forms display demo notices and suppress external visitor emails. Firm, partners, clients, and figures are fictional.
 
 ---
 
@@ -12,39 +14,52 @@ A Django 5 website for **Sourcewright Advisory Pvt. Ltd.** (an independent sourc
 | Path | Purpose |
 | :--- | :--- |
 | `server/config/` | Django settings (`settings/base.py`, `dev.py`, `prod.py`), WSGI/ASGI entrypoints, root `urls.py` |
-| `server/core/` | Shared navigation/breadcrumb data (`navigation.py`) and template context processor (`context_processors.py`) |
+| `server/core/` | Shared navigation/breadcrumbs (`navigation.py`), context processor, security helpers, email dispatch |
 | `server/pages/` | Page views (`views.py`), URL routes + 301 legacy redirects (`urls.py`), and `sitemaps.py` |
-| `server/templates/` | `base.html`, reusable `partials/`, `pages/` templates, `robots.txt` |
+| `server/leads/` | Lead, LeadSequence, FitCheckResult models, API views, admin, management commands |
+| `server/newsletter/` | Double opt-in NewsletterSubscriber models, API/confirm/unsubscribe views, admin |
+| `server/intake/` | Multi-step IntakeDraft server persistence models, API views, admin |
+| `server/templates/` | `base.html`, reusable `partials/`, `pages/` templates, `emails/` templates, `robots.txt` |
 | `server/static/` | Self-hosted WOFF2 fonts, CSS (`tokens.css`, `base.css`, `components.css`, `document.css`), vanilla JS, `favicon.svg` |
-| `server/tests/` | `pytest-django` suite verifying routes, clean URLs, SEO tags, 301 redirects, `robots.txt`, and `sitemap.xml` |
+| `server/tests/` | `pytest-django` suite covering routes, SEO, API validation, spam controls, emails, and commands |
 | `server/requirements/` | `base.txt`, `dev.txt`, and `prod.txt` (`gunicorn`, `whitenoise`, `psycopg`) |
 | `content/` | Authoritative copy source (`copy-source.txt`) |
 | `tools/` | QA suite (`qa/run-all.js`, `qa/golden/`), copy audit (`audit_copy.py`), em-dash check (`check-em-dash.py`) |
-| `docs/` | Architecture (`architecture.md`), API contract (`api-contract.md`), Figma source (`design/SourceWright.fig`), archived QA (`qa-history/`) |
+| `docs/` | Architecture (`architecture.md`), API contract (`api-contract.md`), data model (`data-model.md`), operations (`operations.md`), Figma source (`design/SourceWright.fig`), archived QA (`qa-history/`) |
 
 ---
 
-## Local Setup (Windows)
+## Local Setup
 
-1. Create and activate a Python virtual environment, then install Django + QA dev dependencies:
-   ```powershell
-   py -m venv .venv
-   .venv\Scripts\activate
-   pip install -r server/requirements/dev.txt
-   npm install
-   ```
-   (If working inside `server/`, run `pip install -r requirements/dev.txt`.)
+Production and CI run Python `3.13` (pinned in `.python-version`).
 
-2. Optionally copy `server/.env.example` to `server/.env` and customize `DJANGO_SECRET_KEY` or `SITE_URL`.
+### Windows PowerShell
 
-3. Start the Django development server on `http://127.0.0.1:8000/`:
-   ```powershell
-   python server/manage.py runserver
-   ```
-   Or using npm:
-   ```powershell
-   npm run dev
-   ```
+```powershell
+py -m venv .venv
+.venv\Scripts\activate
+pip install -r server/requirements/dev.txt
+npm install
+Copy-Item server\.env.example server\.env
+python server/manage.py migrate
+python server/manage.py createsuperuser
+python server/manage.py runserver
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r server/requirements/dev.txt
+npm install
+cp server/.env.example server/.env
+python server/manage.py migrate
+python server/manage.py createsuperuser
+python server/manage.py runserver
+```
+
+Open `http://127.0.0.1:8000/` for the site and `http://127.0.0.1:8000/manage/` for Django admin.
 
 ---
 

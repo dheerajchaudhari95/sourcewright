@@ -258,6 +258,7 @@
 }
 .footer__heading {
   font-family: var(--font-sans);
+  line-height: var(--line-height-body);
   font-size: var(--font-size-body-sm);
   font-weight: 600;
   text-transform: uppercase;

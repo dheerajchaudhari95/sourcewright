@@ -2,7 +2,10 @@ from django.conf import settings
 from django.db import transaction
 from django.http import Http404
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils import timezone
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import status
 from rest_framework.response import Response
@@ -17,6 +20,8 @@ from core.api_base import (
 from core.emails import send_newsletter_confirm_email
 from core.security import generate_token, get_client_ip, hash_ip, hash_token
 from newsletter.models import NewsletterSubscriber
+
+NEWSLETTER_CONSENT_VERSION = "newsletter-2026-12-05"
 
 
 class NewsletterSubscribeView(SecureAPIView):
@@ -57,7 +62,7 @@ class NewsletterSubscribeView(SecureAPIView):
         consent_version = sanitize_text(
             data.get("consentTextVersion")
             or data.get("consent_text_version")
-            or getattr(settings, "PRIVACY_POLICY_VERSION", "2026-10-01"),
+            or NEWSLETTER_CONSENT_VERSION,
             32,
         )
         now = timezone.now()
@@ -67,7 +72,7 @@ class NewsletterSubscribeView(SecureAPIView):
         with transaction.atomic():
             existing = NewsletterSubscriber.objects.filter(email=email_res).first()
             if existing and existing.status == "confirmed":
-                # Do not disclose existing confirmed subscription status
+                # Do not disclose existing confirmed subscription status or return demoConfirmUrl
                 return Response({"accepted": True}, status=status.HTTP_202_ACCEPTED)
 
             confirm_plain, confirm_hash = generate_token()
@@ -78,7 +83,7 @@ class NewsletterSubscribeView(SecureAPIView):
                 existing.confirm_token_hash = confirm_hash
                 existing.unsubscribe_token_hash = unsub_hash
                 existing.consent_at = now
-                existing.consent_text_version = consent_version or "2026-10-01"
+                existing.consent_text_version = consent_version or NEWSLETTER_CONSENT_VERSION
                 existing.ip_hash = ip_h
                 existing.is_demo = is_demo
                 existing.save()
@@ -90,18 +95,23 @@ class NewsletterSubscribeView(SecureAPIView):
                     confirm_token_hash=confirm_hash,
                     unsubscribe_token_hash=unsub_hash,
                     consent_at=now,
-                    consent_text_version=consent_version or "2026-10-01",
+                    consent_text_version=consent_version or NEWSLETTER_CONSENT_VERSION,
                     ip_hash=ip_h,
                     is_demo=is_demo,
                 )
 
-            transaction.on_commit(
-                lambda: send_newsletter_confirm_email(sub, confirm_plain, unsub_plain)
-            )
+            if not is_demo:
+                transaction.on_commit(
+                    lambda: send_newsletter_confirm_email(sub, confirm_plain, unsub_plain)
+                )
 
-        return Response({"accepted": True}, status=status.HTTP_202_ACCEPTED)
+        resp_data = {"accepted": True}
+        if is_demo:
+            resp_data["demoConfirmUrl"] = reverse("newsletter_confirm", args=[confirm_plain])
+        return Response(resp_data, status=status.HTTP_202_ACCEPTED)
 
 
+@never_cache
 def newsletter_confirm_view(request, token: str):
     token_h = hash_token(token)
     sub = NewsletterSubscriber.objects.filter(confirm_token_hash=token_h).first()
@@ -114,6 +124,7 @@ def newsletter_confirm_view(request, token: str):
     return redirect("newsletter_confirmed")
 
 
+@never_cache
 def newsletter_unsubscribe_view(request, token: str):
     token_h = hash_token(token)
     sub = NewsletterSubscriber.objects.filter(unsubscribe_token_hash=token_h).first()

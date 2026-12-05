@@ -1,4 +1,4 @@
-Please confirm your subscription to Sourcewright Insights.
+{% autoescape off %}Please confirm your subscription to Sourcewright Insights.
 
 Confirm your subscription:
 {{ confirm_url }}
@@ -9,4 +9,4 @@ Unsubscribe at any time: {{ unsubscribe_url }}
 Sourcewright Advisory Pvt. Ltd.
 Hindon Business Centre, Ghaziabad, Uttar Pradesh 201002
 Phone: +91 98100 00000 | Email: hello@sourcewright.in
-Concept project for an academic assignment. Firm, people, clients and figures are fictional.
+Concept project for an academic assignment. Firm, people, clients and figures are fictional.{% endautoescape %}

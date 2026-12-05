@@ -4,6 +4,7 @@ from django.http import Http404, HttpResponse, HttpResponsePermanentRedirect
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.generic import TemplateView
 
@@ -22,6 +23,11 @@ class StaticPageView(TemplateView):
         ctx["meta_description"] = self.meta_description
         ctx["breadcrumbs"] = BREADCRUMBS.get(self.page_name, [])
         return ctx
+
+
+@method_decorator(never_cache, name="dispatch")
+class NoCacheStaticPageView(StaticPageView):
+    """Static page view sending Cache-Control: no-store for token-bearing URLs."""
 
 
 @ensure_csrf_cookie

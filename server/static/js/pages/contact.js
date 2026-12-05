@@ -5,12 +5,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const cfg = window.SW_CONFIG || {};
+  const submitBtn = form.querySelector('button[type="submit"]');
 
   function clearErrors() {
-    form.querySelectorAll('.form-error').forEach(el => el.remove());
+    form.querySelectorAll('.form-error, .form-status-error').forEach(el => el.remove());
     form.querySelectorAll('.form-field--error, .form-input--error').forEach(el => {
       el.classList.remove('form-field--error', 'form-input--error');
     });
+  }
+
+  function showBannerError(message) {
+    const banner = document.createElement('div');
+    banner.className = 'form-status-error form-error';
+    banner.setAttribute('role', 'alert');
+    banner.style.color = 'var(--color-alert-600, #b91c1c)';
+    banner.style.fontSize = '14px';
+    banner.style.marginBottom = '12px';
+    banner.textContent = message;
+    if (submitBtn && submitBtn.parentElement === form) {
+      form.insertBefore(banner, submitBtn);
+    } else {
+      form.appendChild(banner);
+    }
   }
 
   function showError(inputEl, message) {
@@ -93,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cityState: cityEl ? cityEl.value.trim() : '',
       phone: phoneEl ? phoneEl.value.trim() : '',
       email: emailEl ? emailEl.value.trim() : '',
-      message: decisionEl ? decisionEl.value.trim() : '',
+      decisionFacing: decisionEl ? decisionEl.value.trim() : '',
       consent: !!(consentEl && consentEl.checked),
       consentTextVersion: cfg.consentTextVersion || '2026-10-01',
       website: honeypotEl ? honeypotEl.value : '',
@@ -101,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
       turnstileToken: turnstileEl ? turnstileEl.value : ''
     };
 
+    if (submitBtn) submitBtn.disabled = true;
     try {
       const result = await window.SW_API.submitContact(payload);
       try {
@@ -115,14 +132,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (err) {
       const fields = (err.details && err.details.fields) || null;
-      if (fields) {
+      if (err.status === 400 && fields) {
         const map = {
           fullName: nameEl,
           company: companyEl,
           phone: phoneEl,
           email: emailEl,
           consent: consentEl,
-          message: decisionEl
+          message: decisionEl,
+          decisionFacing: decisionEl
         };
         let mappedAny = false;
         Object.keys(fields).forEach((k) => {
@@ -132,11 +150,13 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
         if (!mappedAny) {
-          showError(emailEl || form, err.message || 'Unable to submit request. Please try again.');
+          showBannerError(window.SW_API.formatError(err));
         }
       } else {
-        showError(emailEl || form, err.message || 'Unable to submit request. Please try again.');
+        showBannerError(window.SW_API.formatError(err));
       }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
 });

@@ -1,4 +1,4 @@
-New scoping request received.
+{% autoescape off %}New scoping request received.
 
 Reference: {{ lead.reference }}
 Full name: {{ lead.full_name }}
@@ -15,4 +15,4 @@ Message:
 {{ lead.message|default:"None" }}
 
 Admin link:
-{{ admin_url }}
+{{ admin_url }}{% endautoescape %}

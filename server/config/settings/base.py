@@ -37,6 +37,7 @@ SW_API_MODE = os.environ.get("SW_API_MODE", "live").strip().lower() or "live"
 PRIVACY_POLICY_VERSION = os.environ.get("PRIVACY_POLICY_VERSION", "2026-10-01").strip()
 DATA_RETENTION_MONTHS = int(os.environ.get("DATA_RETENTION_MONTHS", "24"))
 IP_HASH_SALT = os.environ.get("IP_HASH_SALT", "dev-only-ip-hash-salt")
+TRUSTED_PROXY_COUNT = int(os.environ.get("TRUSTED_PROXY_COUNT", "0"))
 
 ADMIN_URL_PATH = os.environ.get("ADMIN_URL_PATH", "manage/").lstrip("/")
 if ADMIN_URL_PATH and not ADMIN_URL_PATH.endswith("/"):
@@ -125,6 +126,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PARSER_CLASSES": [
         "rest_framework.parsers.JSONParser",
     ],
+    "NUM_PROXIES": TRUSTED_PROXY_COUNT if TRUSTED_PROXY_COUNT > 0 else None,
     "DEFAULT_THROTTLE_RATES": {
         "leads": os.environ.get("THROTTLE_LEADS", "5/hour"),
         "newsletter": os.environ.get("THROTTLE_NEWSLETTER", "5/hour"),
@@ -146,6 +148,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Allow same-origin ?embed=1 preview iframes on overview pages
 X_FRAME_OPTIONS = "SAMEORIGIN"
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 LOGGING = {
     "version": 1,

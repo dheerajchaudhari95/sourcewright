@@ -24,19 +24,24 @@ security_logger = logging.getLogger("sourcewright.security")
 INDIAN_PHONE_RE = re.compile(r"^(?:\+?91|0)?\d{10}$")
 
 
-class LeadsThrottle(AnonRateThrottle):
+class _ClientIPThrottleMixin:
+    def get_ident(self, request):
+        return get_client_ip(request)
+
+
+class LeadsThrottle(_ClientIPThrottleMixin, AnonRateThrottle):
     scope = "leads"
 
 
-class NewsletterThrottle(AnonRateThrottle):
+class NewsletterThrottle(_ClientIPThrottleMixin, AnonRateThrottle):
     scope = "newsletter"
 
 
-class IntakeThrottle(AnonRateThrottle):
+class IntakeThrottle(_ClientIPThrottleMixin, AnonRateThrottle):
     scope = "intake"
 
 
-class FitCheckThrottle(AnonRateThrottle):
+class FitCheckThrottle(_ClientIPThrottleMixin, AnonRateThrottle):
     scope = "fit_checks"
 
 

@@ -10,11 +10,26 @@ from django.core import signing
 
 
 def get_client_ip(request) -> str:
-    """Return the visitor IP address without storing it directly."""
+    """
+    Return the visitor IP address.
+    Reads X-Forwarded-For only when TRUSTED_PROXY_COUNT > 0 and selects
+    the address that many hops from the right; otherwise returns REMOTE_ADDR.
+    """
+    trusted = max(0, int(getattr(settings, "TRUSTED_PROXY_COUNT", 0) or 0))
+    remote = (request.META.get("REMOTE_ADDR") or "").strip()
+    if trusted <= 0:
+        return remote
+
     xff = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    if xff:
-        return xff.split(",")[0].strip()
-    return request.META.get("REMOTE_ADDR", "")
+    if not xff:
+        return remote
+
+    parts = [p.strip() for p in xff.split(",") if p.strip()]
+    if not parts:
+        return remote
+
+    idx = max(0, len(parts) - trusted)
+    return parts[idx]
 
 
 def hash_ip(raw_ip: str) -> str:

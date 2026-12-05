@@ -1,9 +1,9 @@
 from django.urls import path
 
-from .views import StaticPageView, legacy_html_redirect, styleguide_view
+from .views import NoCacheStaticPageView, StaticPageView, legacy_html_redirect, styleguide_view
 
 PAGE_SPECS = [
-    ("", "home", "pages/index.html", "Home | Sourcewright Advisory", "Know what to make, what to buy, and what to share. Stage by stage."),
+    ("", "home", "pages/index.html", "Independent sourcing advice for furniture makers | Sourcewright Advisory", "Know what to make, what to buy, and what to share. Stage by stage."),
     ("services/", "services", "pages/services.html", "Services | Sourcewright Advisory", "Start with a diagnostic across all six stages. Three ways to work with us."),
     ("sourcing-blueprint/", "sourcing_blueprint", "pages/sourcing-blueprint.html", "Sourcing Blueprint | Sourcewright Advisory", "A clear position on every stage of your operation. The Sourcing Blueprint."),
     ("how-we-work/", "how_we_work", "pages/how-we-work.html", "How We Work | Sourcewright Advisory", "How we decide, and how you can check our work."),
@@ -44,10 +44,12 @@ LEGACY_HTML_REDIRECTS = [
     ("styleguide.html", "styleguide", ""),
 ]
 
+NO_CACHE_PAGES = {"booking_confirmation"}
+
 urlpatterns = [
     path(
         route,
-        StaticPageView.as_view(
+        (NoCacheStaticPageView if name in NO_CACHE_PAGES else StaticPageView).as_view(
             template_name=template,
             meta_title=title,
             meta_description=desc,

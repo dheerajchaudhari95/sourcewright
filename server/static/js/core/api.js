@@ -9,9 +9,7 @@
     COMPANY: 'sw_company',
     REFERENCE: 'sw_reference',
     INTAKE_DRAFT: 'sourcewright_diagnostic_intake',
-    CONFIRMED_CLIENT: 'sourcewright_confirmed_client',
-    BOOKING_CONF: 'sw_booking_conf',
-    DRAFT_AUTH: 'sw_intake_draft'
+    CONFIRMED_CLIENT: 'sourcewright_confirmed_client'
   };
 
   function getConfig() {
@@ -37,6 +35,24 @@
     return '';
   }
 
+  function formatError(err) {
+    if (!err || !err.status || err.status >= 500) {
+      return 'Something went wrong on our side. Please try again, or call us on +91 98100 00000.';
+    }
+    if (err.status === 429) {
+      return 'Too many requests. Please wait a few minutes and try again.';
+    }
+    if (err.details) {
+      if (typeof err.details.error === 'string' && err.details.error !== 'VALIDATION_ERROR' && err.details.error !== 'BAD_REQUEST') {
+        return err.details.error;
+      }
+      if (typeof err.details.message === 'string' && err.details.message) {
+        return err.details.message;
+      }
+    }
+    return err.message || 'Request failed';
+  }
+
   async function requestJson(endpointPath, options) {
     const opts = Object.assign({ credentials: 'same-origin' }, options || {});
     const method = (opts.method || 'GET').toUpperCase();
@@ -49,10 +65,19 @@
     }
     opts.headers = headers;
 
-    const resp = await fetch(getApiBase() + endpointPath, opts);
+    let resp;
+    try {
+      resp = await fetch(getApiBase() + endpointPath, opts);
+    } catch (networkErr) {
+      const err = new Error('Network error');
+      err.status = 0;
+      err.isNetworkError = true;
+      throw err;
+    }
+
     const body = await resp.json().catch(() => ({}));
     if (!resp.ok) {
-      const err = new Error(body.message || 'Request failed');
+      const err = new Error(body.message || body.error || 'Request failed');
       err.status = resp.status;
       err.details = body;
       throw err;
@@ -121,7 +146,7 @@
       {
         email,
         consent: true,
-        consentTextVersion: cfg.consentTextVersion || '2026-10-01',
+        consentTextVersion: cfg.newsletterConsentVersion || 'newsletter-2026-12-05',
         formStartedAt: cfg.formStartedAt || ''
       },
       extra || {}
@@ -208,6 +233,7 @@
   }
 
   global.SW_API = {
+    formatError,
     submitContact,
     getConfirmation,
     subscribeNewsletter,

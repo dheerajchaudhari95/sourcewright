@@ -37,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Newsletter Validation & Double Opt-In Submit
   const form = document.getElementById('newsletter-form');
   const emailInput = document.getElementById('newsletter-email');
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (form) {
@@ -60,8 +61,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const honeypotEl = form.querySelector('input[name="website"]');
       const turnstileEl = form.querySelector('input[name="cf-turnstile-response"]');
 
+      if (submitBtn) submitBtn.disabled = true;
       try {
-        await window.SW_API.subscribeNewsletter(val, {
+        const resp = await window.SW_API.subscribeNewsletter(val, {
           website: honeypotEl ? honeypotEl.value : '',
           formStartedAt: cfg.formStartedAt || '',
           turnstileToken: turnstileEl ? turnstileEl.value : ''
@@ -72,18 +74,32 @@ document.addEventListener('DOMContentLoaded', () => {
         success.style.fontSize = '14px';
         success.style.width = '100%';
         success.style.marginTop = '8px';
-        success.textContent = 'Check your email to confirm your subscription.';
+        if (resp && resp.demoConfirmUrl) {
+          success.appendChild(document.createTextNode('Demo mode: no email is sent. Use this link to confirm your subscription. '));
+          const confirmLink = document.createElement('a');
+          confirmLink.href = resp.demoConfirmUrl;
+          confirmLink.textContent = 'Confirm subscription';
+          confirmLink.style.color = '#FFFFFF';
+          confirmLink.style.textDecoration = 'underline';
+          confirmLink.style.fontWeight = '600';
+          success.appendChild(confirmLink);
+        } else {
+          success.textContent = 'Check your email to confirm your subscription.';
+        }
         form.appendChild(success);
         if (emailInput) emailInput.value = '';
       } catch (errResp) {
         const err = document.createElement('div');
         err.className = 'form-error';
+        err.setAttribute('role', 'alert');
         err.style.color = '#FCA5A5';
         err.style.fontSize = '14px';
         err.style.width = '100%';
         err.style.marginTop = '8px';
-        err.textContent = errResp.message || 'Unable to subscribe right now.';
+        err.textContent = window.SW_API.formatError(errResp);
         form.appendChild(err);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
   }

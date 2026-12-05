@@ -185,8 +185,8 @@ def run_audit(base_url=None):
                         found.append(item)
                         matched = True
                 if not matched:
-                    item_simple = re.sub(r'[^\w\s]', '', item).lower()
-                    page_simple = re.sub(r'[^\w\s]', '', norm_page_text).lower()
+                    item_simple = re.sub(r'\s+', ' ', re.sub(r'[^\w\s]', '', item).lower()).strip()
+                    page_simple = re.sub(r'\s+', ' ', re.sub(r'[^\w\s]', '', norm_page_text).lower()).strip()
                     if item_simple in page_simple:
                         found.append(item)
                     else:
@@ -221,8 +221,8 @@ def run_audit(base_url=None):
             txt_lower = txt.lower()
             frame_lower = frame_text.lower()
             if txt_lower not in frame_lower:
-                txt_simple = re.sub(r'[^\w\s]', '', txt).lower()
-                frame_simple = re.sub(r'[^\w\s]', '', frame_text).lower()
+                txt_simple = re.sub(r'\s+', ' ', re.sub(r'[^\w\s]', '', txt).lower()).strip()
+                frame_simple = re.sub(r'\s+', ' ', re.sub(r'[^\w\s]', '', frame_text).lower()).strip()
                 if txt_simple not in frame_simple:
                     extras.append(f"<{el.name}> {txt}")
 

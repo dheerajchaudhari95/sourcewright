@@ -1,4 +1,4 @@
-Hello {{ first_name }},
+{% autoescape off %}Hello {{ first_name }},
 
 We will call you within one working day to arrange a 30-minute scoping call. There is no cost and no obligation.
 
@@ -12,4 +12,4 @@ Sourcewright Advisory Pvt. Ltd.
 Hindon Business Centre, Ghaziabad, Uttar Pradesh 201002
 Phone: +91 98100 00000
 Email: hello@sourcewright.in
-Concept project for an academic assignment. Firm, people, clients and figures are fictional.
+Concept project for an academic assignment. Firm, people, clients and figures are fictional.{% endautoescape %}

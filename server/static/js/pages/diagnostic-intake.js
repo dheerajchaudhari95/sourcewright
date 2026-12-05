@@ -35,14 +35,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     form.querySelectorAll('.intake-submit-error').forEach(el => el.remove());
   }
 
-  function showSubmitError(msg) {
+  function showSubmitError(msg, includeContactLink) {
     if (!form) return;
     clearSubmitError();
     const errDiv = document.createElement('div');
     errDiv.className = 'intake-submit-error form-error mt-16';
+    errDiv.setAttribute('role', 'alert');
     errDiv.style.color = 'var(--color-alert-600, #b91c1c)';
     errDiv.style.fontSize = '14px';
-    errDiv.textContent = msg;
+    errDiv.appendChild(document.createTextNode(msg));
+    if (includeContactLink && cfg.urls && cfg.urls.contact) {
+      errDiv.appendChild(document.createTextNode(' '));
+      const a = document.createElement('a');
+      a.href = cfg.urls.contact;
+      a.textContent = 'Book a scoping call';
+      a.className = 'body-link';
+      a.style.fontWeight = '600';
+      errDiv.appendChild(a);
+    }
     const buttons = form.querySelector('.flex-between.mt-24');
     if (buttons) {
       form.insertBefore(errDiv, buttons);
@@ -129,7 +139,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         collectStepData(currentStep),
         skippedFlag
       );
-    } catch (e) {}
+      clearSubmitError();
+    } catch (e) {
+      if (e && (e.status === 429 || e.status >= 500 || !e.status)) {
+        showSubmitError(window.SW_API.formatError(e), false);
+      }
+    }
   }
 
   function applyStepInputs(inputs) {
@@ -230,10 +245,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         updateUI(true);
         window.scrollTo({ top: 150, behavior: 'smooth' });
       } else {
-        await saveState();
-        const bName = document.getElementById('p1-business-name');
-        const honeypotEl = form ? form.querySelector('input[name="website"]') : null;
+        continueBtn.disabled = true;
         try {
+          await saveState();
+          const bName = document.getElementById('p1-business-name');
+          const honeypotEl = form ? form.querySelector('input[name="website"]') : null;
           await ensureDraft();
           const res = await window.SW_API.submitIntake(draftId, resumeToken, {
             leadReference: leadRef,
@@ -259,7 +275,11 @@ document.addEventListener('DOMContentLoaded', async () => {
               : confBase;
           }
         } catch (err) {
-          showSubmitError(err.message || 'Unable to submit diagnostic intake. Please review your details.');
+          const msg = window.SW_API.formatError(err);
+          const needsContact = err.status === 400;
+          showSubmitError(msg, needsContact);
+        } finally {
+          continueBtn.disabled = false;
         }
       }
     });

@@ -1,6 +1,6 @@
 {
   "file": "diagnostic-intake.html",
-  "visibleText": "Free 30-minute first call. Independent sourcing advisory for residential furniture makers +91 98100 00000 WhatsApp hello@sourcewright.in Sourcewright Who we serve Services Sourcing Blueprint Sample Blueprint How we work Insights About Book a free call DIAGNOSTIC INTAKE Capability and capacity Step 3 of 6. About 7 minutes. Your answers are confidential. 1 Business profile (complete) 2 Volume pattern (complete) 3 Capability and capacity (current) 4 Capital and risk 5 Quality and brand 6 Current costs Need help? Call your consultant on +91 98100 00000 or reply to your confirmation email. Tell us what your team can do today. A rough answer is fine. 1 Business profile Business name Location Your progress is saved. Save and continue Sourcewright Independent sourcing advice for furniture makers. Make in-house. Buy from partners. Build a considered hybrid. Concept project for an academic assignment. Firm, people, clients and figures are fictional. SERVICES Sourcing Diagnostic Stage Deep-Dive Annual Review Sourcing Blueprint RESOURCES Sample Blueprint Quick Fit Check Insights Hub Our Independence Contact OFFICE & CONTACT Sourcewright Advisory Pvt. Ltd. Hindon Business Centre Ghaziabad, Uttar Pradesh 201002 Phone: +91 98100 00000 Email: hello@sourcewright.in © 2026 Sourcewright Advisory Pvt. Ltd. All rights reserved. Privacy policy",
+  "visibleText": "Skip to main content Free 30-minute first call. Independent sourcing advisory for residential furniture makers +91 98100 00000 WhatsApp hello@sourcewright.in Sourcewright Who we serve Services Sourcing Blueprint Sample Blueprint How we work Insights About Book a free call DIAGNOSTIC INTAKE Capability and capacity Step 3 of 6. About 7 minutes. Your answers are confidential. 1 Business profile (complete) 2 Volume pattern (complete) 3 Capability and capacity (current) 4 Capital and risk 5 Quality and brand 6 Current costs Need help? Call your consultant on +91 98100 00000 or reply to your confirmation email. Tell us what your team can do today. A rough answer is fine. 1 Business profile Business name Location This is a concept project. Details you enter are used only for the assignment and may be deleted at any time. Your progress is saved. Save and continue Sourcewright Independent sourcing advice for furniture makers. Make in-house. Buy from partners. Build a considered hybrid. Concept project for an academic assignment. Firm, people, clients and figures are fictional. SERVICES Sourcing Diagnostic Stage Deep-Dive Annual Review Sourcing Blueprint RESOURCES Sample Blueprint Quick Fit Check Insights Hub Our Independence Contact OFFICE & CONTACT Sourcewright Advisory Pvt. Ltd. Hindon Business Centre Ghaziabad, Uttar Pradesh 201002 Phone: +91 98100 00000 Email: hello@sourcewright.in © 2026 Sourcewright Advisory Pvt. Ltd. All rights reserved. Privacy policy",
   "headings": [
     {
       "level": "h1",
@@ -29,45 +29,58 @@
     {
       "level": "h3",
       "text": "6 Current costs"
+    },
+    {
+      "level": "h2",
+      "text": "SERVICES"
+    },
+    {
+      "level": "h2",
+      "text": "RESOURCES"
+    },
+    {
+      "level": "h2",
+      "text": "OFFICE & CONTACT"
     }
   ],
   "anchors": [
+    "#main-content",
     "tel:+919810000000",
     "https://wa.me/919810000000",
     "mailto:hello@sourcewright.in",
-    "index.html",
-    "who-we-serve.html",
-    "services.html",
-    "sourcing-blueprint.html",
-    "sample-blueprint.html",
-    "how-we-work.html",
-    "insights.html",
-    "about.html",
-    "contact.html",
-    "who-we-serve.html",
-    "services.html",
-    "sourcing-blueprint.html",
-    "sample-blueprint.html",
-    "how-we-work.html",
-    "insights.html",
-    "about.html",
-    "contact.html",
-    "quick-fit-check.html",
-    "independence.html",
-    "contact.html",
-    "index.html",
-    "services.html",
-    "services.html#deep-dive",
-    "services.html#annual-review",
-    "sourcing-blueprint.html",
-    "sample-blueprint.html",
-    "quick-fit-check.html",
-    "insights.html",
-    "independence.html",
-    "contact.html",
+    "/",
+    "/who-we-serve/",
+    "/services/",
+    "/sourcing-blueprint/",
+    "/sample-blueprint/",
+    "/how-we-work/",
+    "/insights/",
+    "/about/",
+    "/contact/",
+    "/who-we-serve/",
+    "/services/",
+    "/sourcing-blueprint/",
+    "/sample-blueprint/",
+    "/how-we-work/",
+    "/insights/",
+    "/about/",
+    "/contact/",
+    "/quick-fit-check/",
+    "/independence/",
+    "/contact/",
+    "/",
+    "/services/",
+    "/services/#deep-dive",
+    "/services/#annual-review",
+    "/sourcing-blueprint/",
+    "/sample-blueprint/",
+    "/quick-fit-check/",
+    "/insights/",
+    "/independence/",
+    "/contact/",
     "tel:+919810000000",
     "mailto:hello@sourcewright.in",
-    "privacy.html"
+    "/privacy/"
   ],
   "boxes": {
     "390": {
@@ -81,7 +94,7 @@
         "x": 0,
         "y": 172,
         "width": 390,
-        "height": 1251.59
+        "height": 1325.59
       },
       "firstSection": {
         "x": 0,
@@ -91,7 +104,7 @@
       },
       "footer": {
         "x": 0,
-        "y": 1423.59,
+        "y": 1497.59,
         "width": 390,
         "height": 1079.34
       }
@@ -107,7 +120,7 @@
         "x": 0,
         "y": 112,
         "width": 1440,
-        "height": 878
+        "height": 896.8
       },
       "firstSection": {
         "x": 0,
@@ -117,7 +130,7 @@
       },
       "footer": {
         "x": 0,
-        "y": 990,
+        "y": 1008.8,
         "width": 1440,
         "height": 406
       }

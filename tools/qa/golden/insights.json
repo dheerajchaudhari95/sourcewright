@@ -1,6 +1,6 @@
 {
   "file": "insights.html",
-  "visibleText": "Skip to main content Free 30-minute first call. Independent sourcing advisory for residential furniture makers +91 98100 00000 WhatsApp hello@sourcewright.in Sourcewright Who we serve Services Sourcing Blueprint Sample Blueprint How we work Insights About Book a free call Home / Insights INSIGHTS Practical thinking on make, buy and hybrid Short, specific articles for owners and operations heads. No supplier sponsorship, ever. Image Placeholder 16:9 DELIVERY Why delivery is the stage furniture makers underestimate It looks like a cost line. It behaves like a brand promise. Here is why delivery decisions go wrong, and how to make them better. Arjun Rao, 8 October 2026, 7 min read Read the article → All Delivery Components Finishing Warehousing Costing Decisions 6 articles DELIVERY The 60 km question: when to own your delivery crews Arjun Rao, 8 October 2026, 6 min read COSTING Coming soon Total cost is not the quote: a worked example for finishing Meera Kapoor, 25 September 2026, 8 min read COMPONENTS Coming soon How to read a supplier quote for turned components Arjun Rao, 11 September 2026, 6 min read WAREHOUSING Coming soon Signs your warehouse is costing more than it earns Meera Kapoor, 28 August 2026, 5 min read DECISIONS Coming soon Hybrid is not a compromise: how to split a stage Meera Kapoor, 14 August 2026, 7 min read FINISHING Coming soon Why finishing is rarely the stage to outsource first Arjun Rao, 30 July 2026, 5 min read The Sourcing Note One email a month with a worked example and a question to ask your team. No promotions. Work email Subscribe You can unsubscribe at any time. This is a concept project. Details you enter are used only for the assignment and may be deleted at any time. Have a sourcing question on your mind? Discuss your specific operational puzzle on a free 30-minute scoping call. Book a free 30-minute call Sourcewright Independent sourcing advice for furniture makers. Make in-house. Buy from partners. Build a considered hybrid. Concept project for an academic assignment. Firm, people, clients and figures are fictional. SERVICES Sourcing Diagnostic Stage Deep-Dive Annual Review Sourcing Blueprint RESOURCES Sample Blueprint Quick Fit Check Insights Hub Our Independence Contact OFFICE & CONTACT Sourcewright Advisory Pvt. Ltd. Hindon Business Centre Ghaziabad, Uttar Pradesh 201002 Phone: +91 98100 00000 Email: hello@sourcewright.in © 2026 Sourcewright Advisory Pvt. Ltd. All rights reserved. Privacy policy",
+  "visibleText": "Skip to main content Free 30-minute first call. Independent sourcing advisory for residential furniture makers +91 98100 00000 WhatsApp hello@sourcewright.in Sourcewright Who we serve Services Sourcing Blueprint Sample Blueprint How we work Insights About Book a free call Home / Insights INSIGHTS Practical thinking on make, buy and hybrid Short, specific articles for owners and operations heads. No supplier sponsorship, ever. Image Placeholder 16:9 DELIVERY Why delivery is the stage furniture makers underestimate It looks like a cost line. It behaves like a brand promise. Here is why delivery decisions go wrong, and how to make them better. Arjun Rao, 8 October 2026, 7 min read Read the article → All Delivery Components Finishing Warehousing Costing Decisions 6 articles DELIVERY The 60 km question: when to own your delivery crews Arjun Rao, 8 October 2026, 6 min read COSTING Coming soon Total cost is not the quote: a worked example for finishing Meera Kapoor, 25 September 2026, 8 min read COMPONENTS Coming soon How to read a supplier quote for turned components Arjun Rao, 11 September 2026, 6 min read WAREHOUSING Coming soon Signs your warehouse is costing more than it earns Meera Kapoor, 28 August 2026, 5 min read DECISIONS Coming soon Hybrid is not a compromise: how to split a stage Meera Kapoor, 14 August 2026, 7 min read FINISHING Coming soon Why finishing is rarely the stage to outsource first Arjun Rao, 30 July 2026, 5 min read The Sourcing Note One email a month with a worked example and a question to ask your team. No promotions. Work email Subscribe By subscribing you agree to receive our monthly notes and to our Privacy Policy. You can unsubscribe at any time. This is a concept project. Details you enter are used only for the assignment and may be deleted at any time. Have a sourcing question on your mind? Discuss your specific operational puzzle on a free 30-minute scoping call. Book a free 30-minute call Sourcewright Independent sourcing advice for furniture makers. Make in-house. Buy from partners. Build a considered hybrid. Concept project for an academic assignment. Firm, people, clients and figures are fictional. SERVICES Sourcing Diagnostic Stage Deep-Dive Annual Review Sourcing Blueprint RESOURCES Sample Blueprint Quick Fit Check Insights Hub Our Independence Contact OFFICE & CONTACT Sourcewright Advisory Pvt. Ltd. Hindon Business Centre Ghaziabad, Uttar Pradesh 201002 Phone: +91 98100 00000 Email: hello@sourcewright.in © 2026 Sourcewright Advisory Pvt. Ltd. All rights reserved. Privacy policy",
   "headings": [
     {
       "level": "h1",
@@ -41,6 +41,18 @@
     {
       "level": "h2",
       "text": "Have a sourcing question on your mind?"
+    },
+    {
+      "level": "h2",
+      "text": "SERVICES"
+    },
+    {
+      "level": "h2",
+      "text": "RESOURCES"
+    },
+    {
+      "level": "h2",
+      "text": "OFFICE & CONTACT"
     }
   ],
   "anchors": [
@@ -77,6 +89,7 @@
     "#",
     "#",
     "#",
+    "/privacy/",
     "/contact/",
     "/",
     "/services/",
@@ -106,7 +119,7 @@
         "x": 0,
         "y": 172,
         "width": 390,
-        "height": 3178.8
+        "height": 3196.8
       },
       "firstSection": {
         "x": 0,
@@ -116,7 +129,7 @@
       },
       "footer": {
         "x": 0,
-        "y": 3350.8,
+        "y": 3368.8,
         "width": 390,
         "height": 1079.34
       }
@@ -132,7 +145,7 @@
         "x": 0,
         "y": 112,
         "width": 1440,
-        "height": 2066.8
+        "height": 2084.8
       },
       "firstSection": {
         "x": 0,
@@ -142,7 +155,7 @@
       },
       "footer": {
         "x": 0,
-        "y": 2178.8,
+        "y": 2196.8,
         "width": 1440,
         "height": 406
       }

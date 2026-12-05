@@ -16,6 +16,8 @@
 | `PRIVACY_POLICY_VERSION` | `2026-10-01` | Current version string | Stored on lead and subscriber consent records |
 | `DATA_RETENTION_MONTHS` | `24` | `24` | Age threshold for `purge_expired_data` |
 | `IP_HASH_SALT` | `dev-only-ip-hash-salt` | Required non-empty secret | Salt for SHA-256 IP hashing (`hash_ip`) |
+| `TRUSTED_PROXY_COUNT` | `0` | Reverse proxy hop count | Number of trusted proxy hops for `X-Forwarded-For` (`get_client_ip` and DRF `NUM_PROXIES`) |
+| `REDIS_URL` | Empty | Optional Redis URI | Uses Redis cache in `prod.py` when set; otherwise falls back to `DatabaseCache` |
 | `LEAD_NOTIFY_EMAILS` | `hello@sourcewright.in` | Team inbox list | Comma-separated internal alert recipients |
 | `DEFAULT_FROM_EMAIL` | `Sourcewright Advisory <hello@sourcewright.in>` | Verified sender | Outbound `From` header |
 | `EMAIL_HOST` / `EMAIL_PORT` / `EMAIL_HOST_USER` / `EMAIL_HOST_PASSWORD` / `EMAIL_USE_TLS` | Dev uses console backend | SMTP credentials | Outbound SMTP transport in `prod.py` |
@@ -60,15 +62,31 @@ Migration `leads/0002_create_sales_group.py` automatically creates the **Sales**
   python server/manage.py delete_lead SW-2026-0001
   ```
 
+- **Check cache configuration and database cache table:**
+  ```powershell
+  python server/manage.py createcachetable
+  python server/manage.py check_cache
+  ```
+- **Run test suite against PostgreSQL (Docker one-liner):**
+  macOS/Linux:
+  ```bash
+  docker run --rm --name sw-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=sourcewright -p 5432:5432 -d postgres:16 && sleep 3 && DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/sourcewright pytest server; docker stop sw-pg
+  ```
+  Windows PowerShell:
+  ```powershell
+  docker run --rm --name sw-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=sourcewright -p 5432:5432 -d postgres:16; Start-Sleep 3; $env:DATABASE_URL="postgres://postgres:postgres@127.0.0.1:5432/sourcewright"; python -m pytest server; docker stop sw-pg
+  ```
+
 ---
 
 ## 4. Backup, Retention, and Demo-to-Live Switch
 
+- **Runtime parity:** Production and CI use Python `3.13` (`.python-version`).
 - **Backups:** Schedule automated daily PostgreSQL dumps (`pg_dump`) in production and store encrypted backups outside the web host.
 - **Retention:** Schedule `python server/manage.py purge_expired_data` weekly via cron/worker; run `--dry-run` before changing `DATA_RETENTION_MONTHS`.
 - **Canonical copy audit note:** The copy audit checks frames with `DEMO_MODE=True` (default in dev and QA).
 - **Switching from Demo to Live (`DEMO_MODE=False`):**
   1. Set `DJANGO_SETTINGS_MODULE=config.settings.prod`, a strong `DJANGO_SECRET_KEY`, a unique `IP_HASH_SALT`, PostgreSQL `DATABASE_URL`, and public `SITE_URL`.
-  2. Set `DEMO_MODE=False`, `EMAIL_SEND_TO_VISITORS=True`, SMTP credentials, and `LEAD_NOTIFY_EMAILS`.
+  2. Set `DEMO_MODE=False`, `EMAIL_SEND_TO_VISITORS=True`, SMTP credentials, `LEAD_NOTIFY_EMAILS`, and `TRUSTED_PROXY_COUNT` matching your load balancer.
   3. Set a non-obvious `ADMIN_URL_PATH` and set `ALLOW_STYLEGUIDE=False`.
-  4. Run `python server/manage.py migrate`, `python server/manage.py collectstatic --noinput`, and purge any earlier demo records (`Lead.objects.filter(is_demo=True)`).
+  4. Run `python server/manage.py migrate`, `python server/manage.py createcachetable` (if `REDIS_URL` is unset), `python server/manage.py check_cache`, `python server/manage.py collectstatic --noinput`, and purge any earlier demo records (`Lead.objects.filter(is_demo=True)`).

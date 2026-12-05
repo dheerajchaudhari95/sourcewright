@@ -2,8 +2,6 @@
 
 All API endpoints are served on the same origin under `/api/v1/` by Django REST Framework, use JSON (`Content-Type: application/json`), enforce `X-CSRFToken` on state-changing requests (`POST`, `PUT`), and reject payloads over `65536` bytes or malformed JSON cleanly.
 
----
-
 ## 1. Endpoints
 
 ### `POST /api/v1/leads/`
@@ -18,7 +16,7 @@ Submits a scoping call request from `/contact/`. Enforces the `website` honeypot
   "cityState": "Panipat, Haryana",
   "phone": "+91 98100 00000",
   "email": "rohit@malhotrafurnishings.in",
-  "message": "Evaluating whether to partner on outer-region delivery.",
+  "decisionFacing": "Evaluating whether to partner on outer-region delivery.",
   "consent": true,
   "consentTextVersion": "2026-10-01",
   "website": "",
@@ -31,7 +29,7 @@ Submits a scoping call request from `/contact/`. Enforces the `website` honeypot
 - `company`: required, stripped of HTML (max 160 chars). Error: `"This field is required"`.
 - `phone`: required, Indian 10-digit formats with optional `+91` / leading `0` (spaces and dashes tolerated). Error: `"This field is required"` or `"Enter a valid 10-digit Indian phone number"`.
 - `email`: required, valid email format (max 254 chars). Error: `"This field is required"` or `"Enter a valid email address"`.
-- `role`, `cityState` (max 120 chars), `message` (max 4,000 chars): optional, HTML stripped.
+- `role`, `cityState` (max 120 chars), `message` (max 4,000 chars), `decisionFacing` (optional string appended to `Lead.message` as `"Decision facing us: ..."`): optional, HTML stripped.
 - `consent`: required boolean `true`. Error: `"This field is required"`.
 
 **Success Response (`201 Created`):**
@@ -52,7 +50,7 @@ Submits a scoping call request from `/contact/`. Enforces the `website` honeypot
 ---
 
 ### `GET /api/v1/confirmations/{reference}/?token={confirmationToken}`
-Returns confirmation details only when `token` matches the SHA-256 hash stored on the lead.
+Returns confirmation details only when `token` matches the SHA-256 hash stored on the lead. Responses carry `Cache-Control: no-store`.
 
 **Success Response (`200 OK`):**
 ```json
@@ -76,7 +74,7 @@ Starts double opt-in subscription for *The Sourcing Note*. Always returns `202 A
 {
   "email": "rohit@malhotrafurnishings.in",
   "consent": true,
-  "consentTextVersion": "2026-10-01",
+  "consentTextVersion": "newsletter-2026-12-05",
   "website": "",
   "formStartedAt": "<signed-timestamp>"
 }
@@ -88,8 +86,9 @@ Starts double opt-in subscription for *The Sourcing Note*. Always returns `202 A
   "accepted": true
 }
 ```
+When `DEMO_MODE=True` and the subscriber is new or pending, the response also includes `"demoConfirmUrl": "/newsletter/confirm/<token>/"` so demo users can confirm without an outbound email server. `demoConfirmUrl` exists only in demo mode and is never returned when `DEMO_MODE=False` or when the subscriber is already confirmed. Consent wording version defaults to `"newsletter-2026-12-05"`.
 
-Double opt-in web routes:
+Double opt-in web routes (`Cache-Control: no-store`):
 - `GET /newsletter/confirm/{token}/` confirms subscriber and redirects to `/newsletter/confirmed/` (`noindex`).
 - `GET /newsletter/unsubscribe/{token}/` marks unsubscribed and redirects to `/newsletter/unsubscribed/` (`noindex`).
 
@@ -127,6 +126,10 @@ Requires `X-Resume-Token`. Attaches to a valid lead via `(leadReference, confirm
   "reference": "SW-2026-0001"
 }
 ```
+
+**Error Responses:**
+- `400 Bad Request` (when no lead reference and no contact details are provided): `{ "error": "A contact request is needed before the intake can be submitted." }`
+- `429 Too Many Requests`: `{ "error": "RATE_LIMITED", "message": "Please wait before submitting again." }`
 
 ---
 

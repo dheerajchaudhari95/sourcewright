@@ -196,8 +196,26 @@ class IntakeSubmitView(SecureAPIView):
         if lead_obj is None:
             step1 = (draft.data or {}).get("step1") or {}
             step1_inputs = step1.get("inputs") if isinstance(step1.get("inputs"), dict) else {}
+            raw_full_name = body.get("fullName") or step1.get("fullName") or step1_inputs.get("fullName") or ""
+            raw_phone = body.get("phone") or step1.get("phone") or step1_inputs.get("phone") or ""
+            raw_email = body.get("email") or step1.get("email") or step1_inputs.get("email") or ""
+            has_contact_attempt = any(
+                str(v).strip() for v in (raw_full_name, raw_phone, raw_email)
+            ) or bool(body.get("consent"))
+
+            if not has_contact_attempt:
+                ip_h = hash_ip(get_client_ip(request))
+                security_logger.warning(
+                    "Rejected intake submit without contact request or contact details (ip_hash=%s)",
+                    ip_h,
+                )
+                return Response(
+                    {"error": "A contact request is needed before the intake can be submitted."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
             contact_source = {
-                "fullName": body.get("fullName") or step1.get("fullName") or step1_inputs.get("fullName") or "",
+                "fullName": raw_full_name,
                 "company": (
                     body.get("company")
                     or body.get("businessName")
@@ -206,8 +224,8 @@ class IntakeSubmitView(SecureAPIView):
                     or ""
                 ),
                 "cityState": body.get("cityState") or step1_inputs.get("p1-location") or "",
-                "phone": body.get("phone") or step1.get("phone") or step1_inputs.get("phone") or "",
-                "email": body.get("email") or step1.get("email") or step1_inputs.get("email") or "",
+                "phone": raw_phone,
+                "email": raw_email,
                 "consent": body.get("consent") if "consent" in body else step1.get("consent"),
                 "source": "intake",
             }
@@ -221,8 +239,7 @@ class IntakeSubmitView(SecureAPIView):
                 )
                 return Response(
                     {
-                        "error": "VALIDATION_ERROR",
-                        "message": "A valid booking reference or contact details are required to submit.",
+                        "error": "A contact request is needed before the intake can be submitted.",
                         "fields": errors,
                     },
                     status=status.HTTP_400_BAD_REQUEST,

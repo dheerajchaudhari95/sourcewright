@@ -143,18 +143,24 @@ def test_confirmation_endpoint_requires_matching_token(db):
     }
 
 
-def test_lead_reference_concurrent_uniqueness(db):
+def test_lead_reference_concurrent_uniqueness(transactional_db):
     from django.db import connections
 
     refs = []
+    errors = []
     lock = threading.Lock()
     year = timezone.now().year
 
     def worker():
-        r = next_lead_reference(year)
-        with lock:
-            refs.append(r)
-        connections.close_all()
+        try:
+            r = next_lead_reference(year)
+            with lock:
+                refs.append(r)
+        except Exception as exc:
+            with lock:
+                errors.append(exc)
+        finally:
+            connections.close_all()
 
     threads = [threading.Thread(target=worker) for _ in range(10)]
     for t in threads:
@@ -162,6 +168,7 @@ def test_lead_reference_concurrent_uniqueness(db):
     for t in threads:
         t.join()
 
+    assert not errors
     assert len(refs) == 10
     assert len(set(refs)) == 10
     for r in refs:
@@ -465,3 +472,185 @@ def test_new_newsletter_pages(client, route, expected_h1):
     assert expected_h1 in html
     assert '<meta name="robots" content="noindex">' in html
     assert "<header" in html and "<nav" in html and "<footer" in html
+
+
+def test_decision_facing_appended_to_lead_message(db):
+    client = APIClient()
+    resp = client.post(
+        "/api/v1/leads/",
+        {
+            "fullName": "Suresh Gupta",
+            "company": "Gupta Furnishers",
+            "phone": "9810011223",
+            "email": "suresh@guptafurnishers.in",
+            "decisionFacing": "Evaluating finishing partner vs second spray booth.",
+            "consent": True,
+            "formStartedAt": _old_ts(),
+        },
+        format="json",
+    )
+    assert resp.status_code == 201
+    lead = Lead.objects.get(reference=resp.json()["reference"])
+    assert "Decision facing us: Evaluating finishing partner vs second spray booth." in lead.message
+
+
+def test_intake_submit_without_lead_or_contact_returns_400(db):
+    client = APIClient()
+    create_r = client.post("/api/v1/intake/", {}, format="json")
+    assert create_r.status_code == 201
+    draft_id = create_r.json()["draftId"]
+    resume_tok = create_r.json()["resumeToken"]
+
+    sub_r = client.post(
+        f"/api/v1/intake/{draft_id}/submit/",
+        {"businessName": "Only Name", "data": {"inputs": {"p1-business-name": "Only Name"}}},
+        format="json",
+        HTTP_X_RESUME_TOKEN=resume_tok,
+    )
+    assert sub_r.status_code == 400
+    assert sub_r.json() == {"error": "A contact request is needed before the intake can be submitted."}
+
+
+def test_newsletter_demo_confirm_url_reissues_and_hidden_in_live(db):
+    from django.core.cache import cache
+
+    cache.clear()
+    client = APIClient()
+    with override_settings(DEMO_MODE=True):
+        r1 = client.post(
+            "/api/v1/newsletter/",
+            {"email": "demo.nl@example.com", "consent": True, "formStartedAt": _old_ts()},
+            format="json",
+        )
+        assert r1.status_code == 202
+        url1 = r1.json().get("demoConfirmUrl")
+        assert url1 and url1.startswith("/newsletter/confirm/")
+
+        r2 = client.post(
+            "/api/v1/newsletter/",
+            {"email": "demo.nl@example.com", "consent": True, "formStartedAt": _old_ts()},
+            format="json",
+        )
+        url2 = r2.json().get("demoConfirmUrl")
+        assert url2 and url2 != url1
+        # Old token no longer valid, new token confirms cleanly
+        assert client.get(url1).status_code == 404
+        assert client.get(url2).status_code == 302
+        sub = NewsletterSubscriber.objects.get(email="demo.nl@example.com")
+        assert sub.status == "confirmed"
+        assert sub.consent_text_version == "newsletter-2026-12-05"
+
+        # Already confirmed subscriber does not leak status or return demoConfirmUrl
+        r3 = client.post(
+            "/api/v1/newsletter/",
+            {"email": "demo.nl@example.com", "consent": True, "formStartedAt": _old_ts()},
+            format="json",
+        )
+        assert r3.status_code == 202
+        assert "demoConfirmUrl" not in r3.json()
+
+    cache.clear()
+    with override_settings(DEMO_MODE=False, EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend"):
+        r_live = client.post(
+            "/api/v1/newsletter/",
+            {"email": "live.nl@example.com", "consent": True, "formStartedAt": _old_ts()},
+            format="json",
+        )
+        assert r_live.status_code == 202
+        assert "demoConfirmUrl" not in r_live.json()
+
+
+def test_trusted_proxy_ip_extraction_and_throttle_sharing():
+    from django.test import RequestFactory
+    from core.security import get_client_ip
+    from core.api_base import LeadsThrottle
+
+    rf = RequestFactory()
+    req = rf.get("/", HTTP_X_FORWARDED_FOR="1.1.1.1, 2.2.2.2, 3.3.3.3", REMOTE_ADDR="10.0.0.9")
+
+    with override_settings(TRUSTED_PROXY_COUNT=0):
+        assert get_client_ip(req) == "10.0.0.9"
+        assert LeadsThrottle().get_ident(req) == "10.0.0.9"
+
+    with override_settings(TRUSTED_PROXY_COUNT=1):
+        assert get_client_ip(req) == "3.3.3.3"
+        assert LeadsThrottle().get_ident(req) == "3.3.3.3"
+
+    with override_settings(TRUSTED_PROXY_COUNT=2):
+        assert get_client_ip(req) == "2.2.2.2"
+        assert LeadsThrottle().get_ident(req) == "2.2.2.2"
+
+
+def test_prod_cache_selection_and_check_cache_command(monkeypatch):
+    monkeypatch.setenv("DJANGO_SECRET_KEY", "test-prod-secret")
+    monkeypatch.setenv("IP_HASH_SALT", "test-prod-salt")
+    monkeypatch.setenv("SITE_URL", "https://www.sourcewright.in")
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///tmp.sqlite3")
+
+    monkeypatch.delenv("REDIS_URL", raising=False)
+    sys.modules.pop("config.settings.prod", None)
+    prod_db = importlib.import_module("config.settings.prod")
+    assert prod_db.CACHES["default"]["BACKEND"] == "django.core.cache.backends.db.DatabaseCache"
+
+    monkeypatch.setenv("REDIS_URL", "redis://127.0.0.1:6379/1")
+    sys.modules.pop("config.settings.prod", None)
+    prod_redis = importlib.import_module("config.settings.prod")
+    assert prod_redis.CACHES["default"]["BACKEND"] == "django.core.cache.backends.redis.RedisCache"
+
+    out = StringIO()
+    call_command("check_cache", stdout=out)
+    assert "Cache check passed" in out.getvalue()
+
+
+def test_security_headers_and_token_route_cache_control(db, client):
+    from django.core.cache import cache
+
+    cache.clear()
+    # Home title, Referrer-Policy, footer h2
+    home_r = client.get("/")
+    assert home_r.status_code == 200
+    assert home_r["Referrer-Policy"] == "strict-origin-when-cross-origin"
+    home_html = home_r.content.decode("utf-8")
+    assert "<title>Independent sourcing advice for furniture makers | Sourcewright Advisory</title>" in home_html
+    assert '<h2 class="footer__heading">' in home_html
+
+    # Token-bearing routes must emit Cache-Control no-store
+    bc_r = client.get("/booking-confirmation/")
+    assert "no-store" in bc_r["Cache-Control"]
+    assert bc_r["Referrer-Policy"] == "strict-origin-when-cross-origin"
+
+    api = APIClient()
+    l_r = api.post(
+        "/api/v1/leads/",
+        {
+            "fullName": "Cache Check",
+            "company": "Cache Wood",
+            "phone": "9810099887",
+            "email": "cache@wood.in",
+            "consent": True,
+            "formStartedAt": _old_ts(),
+        },
+        format="json",
+    )
+    ref = l_r.json()["reference"]
+    tok = l_r.json()["confirmationToken"]
+    conf_r = api.get(f"/api/v1/confirmations/{ref}/?token={tok}")
+    assert "no-store" in conf_r["Cache-Control"]
+
+    nl_r = api.post(
+        "/api/v1/newsletter/",
+        {"email": "cache.nl@example.com", "consent": True, "formStartedAt": _old_ts()},
+        format="json",
+    )
+    sub = NewsletterSubscriber.objects.get(email="cache.nl@example.com")
+    confirm_url = nl_r.json()["demoConfirmUrl"]
+    nc_r = client.get(confirm_url, follow=False)
+    assert "no-store" in nc_r["Cache-Control"]
+
+    # Create fresh unsub token to test unsubscribe route header directly
+    from core.security import generate_token
+    unsub_plain, unsub_hash = generate_token()
+    sub.unsubscribe_token_hash = unsub_hash
+    sub.save(update_fields=["unsubscribe_token_hash"])
+    nu_r = client.get(f"/newsletter/unsubscribe/{unsub_plain}/", follow=False)
+    assert "no-store" in nu_r["Cache-Control"]

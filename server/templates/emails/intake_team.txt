@@ -1,4 +1,4 @@
-Diagnostic intake submitted.
+{% autoescape off %}Diagnostic intake submitted.
 
 Reference: {{ reference }}
 Draft ID: {{ draft.draft_id }}
@@ -10,4 +10,4 @@ Submitted data:
 {{ data_json }}
 
 Admin link:
-{{ admin_url }}
+{{ admin_url }}{% endautoescape %}
