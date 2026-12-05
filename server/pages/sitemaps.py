@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
@@ -26,6 +27,8 @@ class StaticPagesSitemap(Sitemap):
     priority = 0.7
 
     def items(self):
+        if getattr(settings, "DEMO_MODE", True):
+            return []
         return PUBLIC_SITEMAP_NAMES
 
     def location(self, item):

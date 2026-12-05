@@ -1,0 +1,56 @@
+# Render Blueprint for Sourcewright Advisory
+#
+# Dashboard values to fill in manually:
+# 1. SITE_URL (sync: false): Fill in after the first deploy (for example,
+#    https://sourcewright-web.onrender.com), then trigger a manual deploy.
+# 2. Initial admin creation on the free plan (no interactive shell):
+#    Temporarily add ADMIN_BOOTSTRAP_USERNAME, ADMIN_BOOTSTRAP_EMAIL, and
+#    ADMIN_BOOTSTRAP_PASSWORD in the Render Environment tab, redeploy once,
+#    then DELETE ADMIN_BOOTSTRAP_PASSWORD from the Render dashboard.
+# 3. Optional demo data seeding: Set SEED_DEMO_ON_DEPLOY=true while DEMO_MODE=true
+#    to load fictional sample records on build, then remove it if not needed.
+# 4. Live email launch (kept unset for demo): Configure EMAIL_BACKEND (or
+#    SMTP credentials EMAIL_HOST, EMAIL_PORT, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD),
+#    DEFAULT_FROM_EMAIL, LEAD_NOTIFY_EMAILS, and EMAIL_SEND_TO_VISITORS=true.
+# 5. Optional monitoring & spam protection: SENTRY_DSN, TURNSTILE_SITE_KEY,
+#    TURNSTILE_SECRET_KEY.
+
+databases:
+  - name: sourcewright-db
+    plan: free
+    databaseName: sourcewright
+    user: sourcewright
+
+services:
+  - type: web
+    name: sourcewright-web
+    runtime: python
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: ./build.sh
+    startCommand: cd server && gunicorn config.wsgi --workers ${WEB_CONCURRENCY:-2} --timeout 30 --access-logfile - --bind 0.0.0.0:${PORT:-8000}
+    healthCheckPath: /healthz/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sourcewright-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: DEMO_MODE
+        value: "true"
+      - key: SITE_URL
+        sync: false
+      - key: TRUSTED_PROXY_COUNT
+        value: "1"
+      - key: DATA_RETENTION_MONTHS
+        value: "24"
+      - key: ADMIN_URL_PATH
+        value: manage/

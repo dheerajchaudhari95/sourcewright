@@ -6,8 +6,11 @@ Lead: {{ lead_summary }}
 Skipped steps: {{ skipped_steps }}
 Demo: {{ draft.is_demo }}
 
-Submitted data:
-{{ data_json }}
-
+Submitted responses:
+{% for section in sections %}
+{{ section.step_title }}
+{% for label, value in section.rows %}- {{ label }}: {{ value }}
+{% endfor %}{% empty %}No responses recorded.
+{% endfor %}
 Admin link:
 {{ admin_url }}{% endautoescape %}

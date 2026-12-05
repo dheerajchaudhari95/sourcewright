@@ -6,7 +6,28 @@ from django.core.mail import EmailMultiAlternatives
 from django.core.mail.backends.console import EmailBackend as ConsoleEmailBackend
 from django.template.loader import render_to_string
 
+from intake.formatters import format_intake_sections
+
 logger = logging.getLogger("sourcewright.email")
+
+
+def _firm_context() -> dict:
+    street = getattr(settings, "FIRM_ADDRESS_STREET", "Hindon Business Centre")
+    city = getattr(settings, "FIRM_ADDRESS_CITY", "Ghaziabad")
+    region = getattr(settings, "FIRM_ADDRESS_REGION", "Uttar Pradesh")
+    postal = getattr(settings, "FIRM_ADDRESS_POSTAL_CODE", "201002")
+    return {
+        "name": getattr(settings, "FIRM_NAME", "Sourcewright Advisory Pvt. Ltd."),
+        "brand": getattr(settings, "FIRM_BRAND", "Sourcewright"),
+        "email": getattr(settings, "FIRM_EMAIL", "hello@sourcewright.in"),
+        "phone_display": getattr(settings, "FIRM_PHONE_DISPLAY", "+91 98100 00000"),
+        "address_line": f"{street}, {city}, {region} {postal}",
+        "disclosure": getattr(
+            settings,
+            "FIRM_DISCLOSURE",
+            "Concept project for an academic assignment. Firm, people, clients and figures are fictional.",
+        ),
+    }
 
 
 def _dispatch_message(subject: str, text_body: str, html_body: str, recipients: list[str]) -> bool:
@@ -42,10 +63,12 @@ def send_lead_emails(lead, plain_token: str) -> None:
         "first_name": lead.first_name,
         "reference": lead.reference,
         "intake_url": intake_url,
+        "firm": _firm_context(),
     }
     team_ctx = {
         "lead": lead,
         "admin_url": admin_url,
+        "firm": _firm_context(),
     }
 
     visitor_status = "pending"
@@ -89,6 +112,7 @@ def send_newsletter_confirm_email(subscriber, confirm_token: str, unsubscribe_to
     ctx = {
         "confirm_url": f"{site_url}/newsletter/confirm/{confirm_token}/",
         "unsubscribe_url": f"{site_url}/newsletter/unsubscribe/{unsubscribe_token}/",
+        "firm": _firm_context(),
     }
     try:
         text_body = render_to_string("emails/newsletter_confirm.txt", ctx)
@@ -112,8 +136,9 @@ def send_intake_team_email(draft) -> None:
         "reference": ref,
         "lead_summary": lead_summary,
         "skipped_steps": ", ".join(str(s) for s in (draft.skipped_steps or [])) or "None",
-        "data_json": json.dumps(draft.data or {}, indent=2),
+        "sections": format_intake_sections(draft),
         "admin_url": admin_url,
+        "firm": _firm_context(),
     }
     try:
         text_body = render_to_string("emails/intake_team.txt", ctx)

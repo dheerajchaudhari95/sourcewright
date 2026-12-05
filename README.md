@@ -1,5 +1,10 @@
 # Sourcewright Advisory
 
+[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+
+> [!TIP]
+> Update `OWNER/REPO` in the CI badge URL above to match your private GitHub repository slug after pushing.
+
 A Django 5 website for **Sourcewright Advisory Pvt. Ltd.** (an independent sourcing advisory for residential furniture makers in India), structured with server-rendered templates, clean URLs, automated QA checks, and an authoritative copy source.
 
 Production and CI use Python `3.13` (`.python-version`).
@@ -43,6 +48,7 @@ npm install
 Copy-Item server\.env.example server\.env
 python server/manage.py migrate
 python server/manage.py createsuperuser
+python server/manage.py changepassword <username>
 python server/manage.py runserver
 ```
 
@@ -56,10 +62,13 @@ npm install
 cp server/.env.example server/.env
 python server/manage.py migrate
 python server/manage.py createsuperuser
+python server/manage.py changepassword <username>
 python server/manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/` for the site and `http://127.0.0.1:8000/manage/` for Django admin.
+(`changepassword` sets or resets a local admin password whenever needed; omit it if you set the password interactively during `createsuperuser`.)
+
+Open `http://127.0.0.1:8000/` for the site and `http://127.0.0.1:8000/manage/` for Django admin. For Render production deployment instructions, see [`docs/deployment.md`](docs/deployment.md).
 
 ---
 

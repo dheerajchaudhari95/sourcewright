@@ -288,6 +288,10 @@ def test_emails_sent_in_live_mode_and_newsletter_double_opt_in(db, django_captur
     ref = lead_resp.json()["reference"]
     assert f"We have your request, {ref}" in subjects
     assert f"New request {ref}: Mehta Interiors" in subjects
+    visitor_msg = next(m for m in mail.outbox if m.subject == f"We have your request, {ref}")
+    deletion_line = "To have your details deleted, reply to this email and we will remove them."
+    assert deletion_line in visitor_msg.body
+    assert deletion_line in visitor_msg.alternatives[0][0]
 
     mail.outbox.clear()
     with django_capture_on_commit_callbacks(execute=True):
@@ -491,7 +495,7 @@ def test_decision_facing_appended_to_lead_message(db):
     )
     assert resp.status_code == 201
     lead = Lead.objects.get(reference=resp.json()["reference"])
-    assert "Decision facing us: Evaluating finishing partner vs second spray booth." in lead.message
+    assert "Decision they are facing: Evaluating finishing partner vs second spray booth." in lead.message
 
 
 def test_intake_submit_without_lead_or_contact_returns_400(db):
@@ -654,3 +658,301 @@ def test_security_headers_and_token_route_cache_control(db, client):
     sub.save(update_fields=["unsubscribe_token_hash"])
     nu_r = client.get(f"/newsletter/unsubscribe/{unsub_plain}/", follow=False)
     assert "no-store" in nu_r["Cache-Control"]
+
+
+def test_intake_email_and_admin_readable_labels(db, client):
+    from core.emails import send_intake_team_email
+
+    lead = Lead.objects.create(
+        reference="SW-2026-0991",
+        full_name="Asha Kulkarni",
+        company="Kulkarni Timber Works",
+        phone="9810009991",
+        email="asha@kulkarnitimber.in",
+        source="intake",
+        is_demo=False,
+        consent_given=True,
+        consent_text_version="2026-10-01",
+        consent_at=timezone.now(),
+    )
+    draft = IntakeDraft.objects.create(
+        lead=lead,
+        resume_token_hash=hash_token("tok-admin-1"),
+        current_step=6,
+        status="submitted",
+        skipped_steps=[],
+        is_demo=False,
+        data={
+            "step1": {"inputs": {"p1-business-name": "Kulkarni Timber Works", "p1-location": "Pune, Maharashtra"}},
+            "step2": {"inputs": {"p2-monthly-orders": "180"}},
+            "step3": {
+                "inputs": {
+                    "inhouse_stages": ["Component production", "Finishing"],
+                    "p3-skill-components": "Strong",
+                    "p3-skill-finishing": "Adequate",
+                    "spare-capacity": "10 to 25%",
+                    "supervisor": "Yes, for all stages",
+                }
+            },
+            "step4": {"inputs": {"p4-machinery-budget": "Rs 30 Lakhs"}},
+            "step5": {"inputs": {"p5-defect-rate": "1.5%"}},
+            "step6": {"inputs": {"p6-cost-per-piece": "Rs 9,200"}},
+        },
+    )
+
+    mail.outbox.clear()
+    with override_settings(
+        DEMO_MODE=False,
+        EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+        LEAD_NOTIFY_EMAILS=["hello@sourcewright.in"],
+    ):
+        send_intake_team_email(draft)
+
+    assert len(mail.outbox) == 1
+    msg = mail.outbox[0]
+    html_body = msg.alternatives[0][0]
+    for expected in (
+        "Business name: Kulkarni Timber Works",
+        "Location: Pune, Maharashtra",
+        "Average monthly orders: 180",
+        "In-house stages: Component production, Finishing",
+        "Skill level: Finishing: Adequate",
+        "Spare capacity: 10 to 25%",
+        "Supervisor availability: Yes, for all stages",
+        "Machinery investment budget: Rs 30 Lakhs",
+        "Return or defect rate: 1.5%",
+        "Estimated manufacturing cost per piece: Rs 9,200",
+    ):
+        assert expected in msg.body
+    for raw_id in ("p1-business-name", "p2-monthly-orders", "p4-machinery-budget", "p6-cost-per-piece"):
+        assert raw_id not in msg.body
+        assert raw_id not in html_body
+    for label in ("Business name", "Average monthly orders", "Spare capacity", "Supervisor availability"):
+        assert label in html_body
+
+    su = User.objects.create_superuser(username="admin_d", email="admin@sourcewright.in", password="pw")
+    client.force_login(su)
+    admin_resp = client.get(f"/manage/intake/intakedraft/{draft.pk}/change/")
+    assert admin_resp.status_code == 200
+    admin_html = admin_resp.content.decode("utf-8")
+    assert "Average monthly orders" in admin_html
+    assert "Supervisor availability" in admin_html
+    assert "Raw JSON" in admin_html
+    assert "collapse" in admin_html
+    assert "p2-monthly-orders" in admin_html
+
+
+def test_firm_settings_propagated_across_outputs(client):
+    from bs4 import BeautifulSoup
+
+    with override_settings(
+        FIRM_NAME="Teakline Craft Advisory Pvt. Ltd.",
+        FIRM_EMAIL="desk@teakline.example",
+        FIRM_PHONE_DISPLAY="+91 99111 22222",
+    ):
+        resp = client.get("/")
+        assert resp.status_code == 200
+        html = resp.content.decode("utf-8")
+        soup = BeautifulSoup(html, "html.parser")
+        ld_json = json.loads(soup.find("script", type="application/ld+json").string)
+        assert ld_json["name"] == "Teakline Craft Advisory Pvt. Ltd."
+        assert ld_json["email"] == "desk@teakline.example"
+        assert ld_json["telephone"] == "+91 99111 22222"
+        assert "desk@teakline.example" in soup.select_one("footer").get_text()
+        assert "+91 99111 22222" in html
+        assert '"email": "desk@teakline.example"' in html
+
+
+def test_prod_hardening_settings_and_render_hosts(monkeypatch):
+    monkeypatch.setenv("SITE_URL", "https://www.sourcewright.in")
+    monkeypatch.setenv("IP_HASH_SALT", "prod-unique-salt-value-12345")
+    monkeypatch.setenv("DATABASE_URL", "postgres://u:p@db.example.com:5432/sourcewright")
+
+    monkeypatch.setenv("DJANGO_SECRET_KEY", "dev-only-insecure-secret-key")
+    sys.modules.pop("config.settings.prod", None)
+    with pytest.raises(ImproperlyConfigured):
+        importlib.import_module("config.settings.prod")
+
+    monkeypatch.setenv("DJANGO_SECRET_KEY", "a-long-unique-prod-secret-key-0123456789abcdef0123456789")
+    monkeypatch.setenv("DJANGO_ALLOWED_HOSTS", "www.sourcewright.in")
+    monkeypatch.setenv("RENDER_EXTERNAL_HOSTNAME", "sourcewright-web.onrender.com")
+    monkeypatch.setenv("EMAIL_BACKEND", "anymail.backends.resend.EmailBackend")
+    monkeypatch.setenv("RESEND_API_KEY", "re_dummy_key")
+    sys.modules.pop("config.settings.prod", None)
+    prod = importlib.import_module("config.settings.prod")
+
+    assert prod.DEBUG is False
+    assert "www.sourcewright.in" in prod.ALLOWED_HOSTS
+    assert "sourcewright-web.onrender.com" in prod.ALLOWED_HOSTS
+    assert "https://www.sourcewright.in" in prod.CSRF_TRUSTED_ORIGINS
+    assert "https://sourcewright-web.onrender.com" in prod.CSRF_TRUSTED_ORIGINS
+    assert prod.SECURE_PROXY_SSL_HEADER == ("HTTP_X_FORWARDED_PROTO", "https")
+    assert prod.SECURE_SSL_REDIRECT is True
+    assert prod.SECURE_REDIRECT_EXEMPT == [r"^healthz/$"]
+    assert prod.SESSION_COOKIE_SECURE is True
+    assert prod.CSRF_COOKIE_SECURE is True
+    assert prod.SECURE_HSTS_SECONDS == 3600
+    assert prod.DATABASES["default"]["CONN_MAX_AGE"] == 60
+    assert prod.DATABASES["default"]["CONN_HEALTH_CHECKS"] is True
+    assert prod.DATABASES["default"]["OPTIONS"].get("sslmode") == "require"
+    assert "anymail" in prod.INSTALLED_APPS
+    assert prod.ANYMAIL["RESEND_API_KEY"] == "re_dummy_key"
+
+
+def test_no_pii_in_captured_logs_and_json_formatter(db, caplog):
+    import logging
+    from core.logging import JsonConsoleFormatter
+
+    formatter = JsonConsoleFormatter()
+    rec = logging.LogRecord("sourcewright.leads", logging.INFO, __file__, 1, "Lead recorded reference=%s", ("SW-2026-0001",), None)
+    parsed_json = json.loads(formatter.format(rec))
+    assert parsed_json["level"] == "INFO"
+    assert parsed_json["message"] == "Lead recorded reference=SW-2026-0001"
+
+    caplog.set_level(logging.INFO)
+    client = APIClient()
+    pii_email = "vikram.pii@craftwood.example"
+    pii_phone = "+91 98111 22334"
+    pii_name = "Vikramaditya Kulkarni"
+    resp = client.post(
+        "/api/v1/leads/",
+        {
+            "fullName": pii_name,
+            "company": "Craftwood Guild",
+            "phone": pii_phone,
+            "email": pii_email,
+            "consent": True,
+            "formStartedAt": _old_ts(),
+        },
+        format="json",
+    )
+    assert resp.status_code == 201
+    log_text = caplog.text
+    assert "Lead recorded reference=" in log_text
+    assert pii_email not in log_text
+    assert "98111" not in log_text
+    assert pii_name not in log_text
+
+
+def test_csp_report_only_header_nonces_and_report_endpoint(client, caplog):
+    import logging
+    from bs4 import BeautifulSoup
+    from django.core.cache import cache
+
+    cache.clear()
+    resp = client.get("/")
+    assert resp.status_code == 200
+    assert resp["Permissions-Policy"] == "camera=(), microphone=(), geolocation=(), payment=()"
+    csp = resp["Content-Security-Policy-Report-Only"]
+    for directive in (
+        "default-src 'self'",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "frame-src 'self'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'self'",
+        "report-uri /csp-report/",
+    ):
+        assert directive in csp
+
+    nonce_m = re.search(r"script-src 'self' 'nonce-([^']+)'", csp)
+    assert nonce_m is not None
+    nonce = nonce_m.group(1)
+
+    soup = BeautifulSoup(resp.content.decode("utf-8"), "html.parser")
+    inline_scripts = [s for s in soup.find_all("script") if not s.get("src")]
+    assert len(inline_scripts) == 2
+    for s in inline_scripts:
+        assert s.get("nonce") == nonce
+
+    # Document embed inline script also shares the per-request nonce
+    doc_resp = client.get("/sample-blueprint/document/")
+    doc_csp = doc_resp["Content-Security-Policy-Report-Only"]
+    doc_nonce = re.search(r"script-src 'self' 'nonce-([^']+)'", doc_csp).group(1)
+    doc_soup = BeautifulSoup(doc_resp.content.decode("utf-8"), "html.parser")
+    for s in [el for el in doc_soup.find_all("script") if not el.get("src")]:
+        assert s.get("nonce") == doc_nonce
+
+    # /csp-report/ logs only directive and stripped blocked URI
+    caplog.set_level(logging.WARNING, logger="sourcewright.security")
+    caplog.clear()
+    rep = client.post(
+        "/csp-report/",
+        data=json.dumps({
+            "csp-report": {
+                "document-uri": "https://www.sourcewright.in/contact/?secret=tok123",
+                "referrer": "https://evil.example/?email=a@b.com",
+                "violated-directive": "script-src-elem",
+                "blocked-uri": "https://cdn.example.com/bad.js?token=secret999",
+            }
+        }),
+        content_type="application/csp-report",
+    )
+    assert rep.status_code == 204
+    assert "directive=script-src-elem" in caplog.text
+    assert "blocked_uri=https://cdn.example.com/bad.js" in caplog.text
+    assert "secret999" not in caplog.text
+    assert "tok123" not in caplog.text
+
+
+def test_sentry_before_send_strips_pii():
+    from core.security import sanitize_sentry_event
+
+    dirty = {
+        "event_id": "abc",
+        "user": {"email": "a@b.com", "ip_address": "1.2.3.4"},
+        "request": {
+            "url": "https://www.sourcewright.in/api/v1/leads/",
+            "data": {"fullName": "Rohit"},
+            "cookies": {"csrftoken": "secret"},
+            "headers": {"Authorization": "Bearer x"},
+            "query_string": "token=secret",
+        },
+    }
+    clean = sanitize_sentry_event(dirty)
+    assert "user" not in clean
+    assert "data" not in clean["request"]
+    assert "cookies" not in clean["request"]
+    assert "headers" not in clean["request"]
+    assert "query_string" not in clean["request"]
+
+
+def test_healthz_ok_and_db_failure_returns_503(db, client, monkeypatch):
+    ok_r = client.get("/healthz/")
+    assert ok_r.status_code == 200
+    assert ok_r.json() == {"status": "ok"}
+
+    from django.db import connection
+
+    def broken_cursor():
+        raise RuntimeError("DB offline")
+
+    with monkeypatch.context() as m:
+        m.setattr(connection, "cursor", broken_cursor)
+        err_r = client.get("/healthz/")
+    assert err_r.status_code == 503
+    assert err_r.json() == {"status": "error"}
+
+
+def test_bootstrap_admin_command(db, monkeypatch):
+    monkeypatch.delenv("ADMIN_BOOTSTRAP_USERNAME", raising=False)
+    monkeypatch.delenv("ADMIN_BOOTSTRAP_EMAIL", raising=False)
+    monkeypatch.delenv("ADMIN_BOOTSTRAP_PASSWORD", raising=False)
+    out = StringIO()
+    call_command("bootstrap_admin", stdout=out)
+    assert User.objects.filter(is_superuser=True).count() == 0
+
+    monkeypatch.setenv("ADMIN_BOOTSTRAP_USERNAME", "boot_admin")
+    monkeypatch.setenv("ADMIN_BOOTSTRAP_EMAIL", "boot@sourcewright.in")
+    monkeypatch.setenv("ADMIN_BOOTSTRAP_PASSWORD", "StrongTempPass!123")
+    call_command("bootstrap_admin", stdout=out)
+    u = User.objects.get(username="boot_admin")
+    assert u.is_superuser is True
+
+    # Idempotent: does not create a second superuser when one already exists
+    monkeypatch.setenv("ADMIN_BOOTSTRAP_USERNAME", "second_admin")
+    call_command("bootstrap_admin", stdout=out)
+    assert not User.objects.filter(username="second_admin").exists()

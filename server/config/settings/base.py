@@ -43,9 +43,27 @@ ADMIN_URL_PATH = os.environ.get("ADMIN_URL_PATH", "manage/").lstrip("/")
 if ADMIN_URL_PATH and not ADMIN_URL_PATH.endswith("/"):
     ADMIN_URL_PATH += "/"
 
+# Centralized firm contact details (used by footer, JSON-LD, emails, and JS config)
+FIRM_NAME = os.environ.get("FIRM_NAME", "Sourcewright Advisory Pvt. Ltd.")
+FIRM_BRAND = os.environ.get("FIRM_BRAND", "Sourcewright")
+FIRM_EMAIL = os.environ.get("FIRM_EMAIL", "hello@sourcewright.in")
+FIRM_PHONE_DISPLAY = os.environ.get("FIRM_PHONE_DISPLAY", "+91 98100 00000")
+FIRM_PHONE_HREF = os.environ.get("FIRM_PHONE_HREF", "tel:+919810000000")
+FIRM_WHATSAPP_HREF = os.environ.get("FIRM_WHATSAPP_HREF", "https://wa.me/919810000000")
+FIRM_ADDRESS_STREET = os.environ.get("FIRM_ADDRESS_STREET", "Hindon Business Centre")
+FIRM_ADDRESS_CITY = os.environ.get("FIRM_ADDRESS_CITY", "Ghaziabad")
+FIRM_ADDRESS_REGION = os.environ.get("FIRM_ADDRESS_REGION", "Uttar Pradesh")
+FIRM_ADDRESS_POSTAL_CODE = os.environ.get("FIRM_ADDRESS_POSTAL_CODE", "201002")
+FIRM_ADDRESS_COUNTRY = os.environ.get("FIRM_ADDRESS_COUNTRY", "IN")
+FIRM_DISCLOSURE = os.environ.get(
+    "FIRM_DISCLOSURE",
+    "Concept project for an academic assignment. Firm, people, clients and figures are fictional.",
+)
+FIRM_COPYRIGHT = os.environ.get("FIRM_COPYRIGHT", f"2026 {FIRM_NAME} All rights reserved.")
+
 # Email settings
-LEAD_NOTIFY_EMAILS = env_list("LEAD_NOTIFY_EMAILS", "hello@sourcewright.in")
-DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Sourcewright Advisory <hello@sourcewright.in>")
+LEAD_NOTIFY_EMAILS = env_list("LEAD_NOTIFY_EMAILS", FIRM_EMAIL)
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", f"{FIRM_BRAND} Advisory <{FIRM_EMAIL}>")
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
@@ -53,6 +71,10 @@ EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
 # Never send external visitor emails while DEMO_MODE is active
 EMAIL_SEND_TO_VISITORS = False if DEMO_MODE else env_bool("EMAIL_SEND_TO_VISITORS", False)
+
+# Content-Security-Policy (Report-Only by default; set CSP_REPORT_ONLY=False after verifying reports)
+CSP_ENABLED = True
+CSP_REPORT_ONLY = env_bool("CSP_REPORT_ONLY", True)
 
 # Spam protection settings
 TURNSTILE_SITE_KEY = os.environ.get("TURNSTILE_SITE_KEY", "").strip()
@@ -79,6 +101,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    "core.middleware.SecurityHeadersMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -132,6 +155,7 @@ REST_FRAMEWORK = {
         "newsletter": os.environ.get("THROTTLE_NEWSLETTER", "5/hour"),
         "intake": os.environ.get("THROTTLE_INTAKE", "120/hour"),
         "fit_checks": os.environ.get("THROTTLE_FIT_CHECKS", "60/hour"),
+        "csp_report": os.environ.get("THROTTLE_CSP_REPORT", "60/minute"),
     },
 }
 
@@ -153,19 +177,31 @@ SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
+    "formatters": {
+        "json": {
+            "()": "core.logging.JsonConsoleFormatter",
+        },
+    },
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
+            "formatter": "json",
         },
     },
+    "root": {
+        "handlers": ["console"],
+        "level": "INFO",
+    },
     "loggers": {
-        "sourcewright.security": {
-            "handlers": ["console"],
-            "level": "WARNING",
-        },
-        "sourcewright.email": {
+        "django": {
             "handlers": ["console"],
             "level": "INFO",
+            "propagate": False,
+        },
+        "sourcewright": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
         },
     },
 }

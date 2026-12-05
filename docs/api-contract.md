@@ -29,7 +29,7 @@ Submits a scoping call request from `/contact/`. Enforces the `website` honeypot
 - `company`: required, stripped of HTML (max 160 chars). Error: `"This field is required"`.
 - `phone`: required, Indian 10-digit formats with optional `+91` / leading `0` (spaces and dashes tolerated). Error: `"This field is required"` or `"Enter a valid 10-digit Indian phone number"`.
 - `email`: required, valid email format (max 254 chars). Error: `"This field is required"` or `"Enter a valid email address"`.
-- `role`, `cityState` (max 120 chars), `message` (max 4,000 chars), `decisionFacing` (optional string appended to `Lead.message` as `"Decision facing us: ..."`): optional, HTML stripped.
+- `role`, `cityState` (max 120 chars), `message` (max 4,000 chars), `decisionFacing` (optional string appended to `Lead.message` as `"Decision they are facing: ..."`): optional, HTML stripped.
 - `consent`: required boolean `true`. Error: `"This field is required"`.
 
 **Success Response (`201 Created`):**

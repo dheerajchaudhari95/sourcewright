@@ -613,6 +613,7 @@ html.is-embed body {
   overflow: hidden !important;
 }
 
+html.is-embed .demo-banner,
 html.is-embed #utility-bar-mount,
 html.is-embed #header-mount,
 html.is-embed #footer-mount,
@@ -740,6 +741,7 @@ html.is-embed .doc-page {
     margin: 0 !important;
   }
 
+  .demo-banner,
   #utility-bar-mount,
   #header-mount,
   #footer-mount,

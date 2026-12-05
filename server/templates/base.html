@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#12372F">
-  <meta name="robots" content="{% block robots %}index,follow{% endblock %}">
+  <meta name="robots" content="{% if DEMO_MODE %}noindex{% else %}{% block robots %}index,follow{% endblock %}{% endif %}">
   <title>{% block title %}{{ meta_title }}{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}{{ meta_description }}{% endblock %}">
   <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
@@ -18,11 +18,12 @@
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'css/components.css' %}">
   {% block extra_css %}{% endblock %}
-  <script type="application/ld+json">{{ organization_json_ld }}</script>
+  <script type="application/ld+json" nonce="{{ csp_nonce }}">{{ organization_json_ld }}</script>
   {% block extra_head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% if not hide_sticky_bar %}has-sticky-bar{% endif %}{% endblock %}">
   <a href="#main-content" class="skip-link">Skip to main content</a>
+  {% if DEMO_MODE %}<div class="demo-banner" role="region" aria-label="Academic demo notice"><div class="container"><span>Concept project for an academic assignment. Firm, people and figures are fictional.</span></div></div>{% endif %}
   {% include "partials/_utility_bar.html" %}
   {% include "partials/_header.html" %}
   {% block pre_main %}{% endblock %}
@@ -34,7 +35,7 @@
   {% include "partials/_footer.html" %}
   {% if not hide_sticky_bar %}{% include "partials/_sticky_bar.html" %}{% endif %}
 
-  <script>window.SW_CONFIG = {{ sw_config_json }};</script>
+  <script nonce="{{ csp_nonce }}">window.SW_CONFIG = {{ sw_config_json }};</script>
   <script src="{% static 'js/core/main.js' %}"></script>
   {% block page_scripts %}{% endblock %}
 </body>

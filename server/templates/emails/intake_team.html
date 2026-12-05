@@ -8,7 +8,19 @@
     <li><strong>Skipped steps:</strong> {{ skipped_steps }}</li>
     <li><strong>Demo:</strong> {{ draft.is_demo }}</li>
   </ul>
-  <pre style="background: #F4F2EE; padding: 12px; border-radius: 4px; overflow-x: auto;">{{ data_json }}</pre>
+  {% for section in sections %}
+  <h3 style="color: #12372F; margin-top: 20px; margin-bottom: 8px; font-size: 16px;">{{ section.step_title }}</h3>
+  <table style="border-collapse: collapse; width: 100%; margin-bottom: 12px;">
+    {% for label, value in section.rows %}
+    <tr>
+      <th scope="row" style="text-align: left; padding: 6px 10px; border: 1px solid #D6D3CE; background: #F4F2EE; width: 45%; font-weight: 600;">{{ label }}</th>
+      <td style="padding: 6px 10px; border: 1px solid #D6D3CE;">{{ value }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% empty %}
+  <p>No responses recorded.</p>
+  {% endfor %}
   <p><a href="{{ admin_url }}" style="color: #12372F; font-weight: 600;">View draft in Django admin</a></p>
 </body>
 </html>

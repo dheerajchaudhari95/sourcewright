@@ -36,8 +36,9 @@
   }
 
   function formatError(err) {
+    const firmPhone = (getConfig().firm && getConfig().firm.phoneDisplay) || '+91 98100 00000';
     if (!err || !err.status || err.status >= 500) {
-      return 'Something went wrong on our side. Please try again, or call us on +91 98100 00000.';
+      return `Something went wrong on our side. Please try again, or call us on ${firmPhone}.`;
     }
     if (err.status === 429) {
       return 'Too many requests. Please wait a few minutes and try again.';

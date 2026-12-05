@@ -3,6 +3,7 @@ from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 
+from core.views import CspReportView, healthz_view
 from intake.views import IntakeCreateView, IntakeDetailView, IntakeSubmitView
 from leads.views import ConfirmationDetailView, FitCheckCreateView, LeadCreateView
 from newsletter.views import (
@@ -24,6 +25,8 @@ handler500 = "pages.views.custom_500"
 
 urlpatterns = [
     path(settings.ADMIN_URL_PATH, admin.site.urls),
+    path("healthz/", healthz_view, name="healthz"),
+    path("csp-report/", CspReportView.as_view(), name="csp_report"),
     path("robots.txt", robots_txt, name="robots_txt"),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views.sitemap"),
     path("favicon.svg", favicon_svg, name="favicon_svg"),

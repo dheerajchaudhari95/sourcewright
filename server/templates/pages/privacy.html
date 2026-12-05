@@ -33,7 +33,7 @@
           <!-- Right Col (Reading Column 700px max) -->
           <article class="editorial-reading-col">
             <h2 id="p-1" class="h3-title mb-8">1 Who we are</h2>
-            <p class="mb-24">Sourcewright Advisory Pvt. Ltd. is a sourcing advisory based in Ghaziabad, Uttar Pradesh. This policy explains how we handle information you give us through this website.</p>
+            <p class="mb-24">{{ SITE_INFO.name }} is a sourcing advisory based in {{ SITE_INFO.address.city }}, {{ SITE_INFO.address.region }}. This policy explains how we handle information you give us through this website.</p>
 
             <h2 id="p-2" class="h3-title mb-8 mt-32">2 What we collect</h2>
             <p class="mb-24">We collect the details you submit in our forms, such as your name, role, company, phone number, email address and a description of your decision. We also collect basic usage information, such as pages visited, to improve the site.</p>
@@ -51,7 +51,7 @@
             <p class="mb-24">You may ask to see, correct or delete your information, and you may withdraw consent for communications at any time.</p>
 
             <h2 id="p-7" class="h3-title mb-8 mt-32">7 Contact</h2>
-            <p class="mb-24">Write to hello@sourcewright.in or call +91 98100 00000. We reply within five working days.</p>
+            <p class="mb-24">Write to {{ SITE_INFO.email }} or call {{ SITE_INFO.phone_display }}. We reply within five working days.</p>
           </article>
         </div>
       </div>

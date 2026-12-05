@@ -1,3 +1,4 @@
+import logging
 from django.conf import settings
 from django.utils import timezone
 from django.utils.decorators import method_decorator
@@ -19,6 +20,8 @@ from core.emails import send_lead_emails
 from core.security import generate_token, get_client_ip, hash_ip, verify_token
 from django.db import transaction
 from leads.models import FitCheckResult, Lead, next_lead_reference
+
+leads_logger = logging.getLogger("sourcewright.leads")
 
 
 def validate_lead_payload(raw: dict) -> tuple[dict, dict]:
@@ -56,7 +59,7 @@ def validate_lead_payload(raw: dict) -> tuple[dict, dict]:
         raw.get("decisionFacing") or raw.get("decisionDesc") or "", 4000
     )
     if decision_facing:
-        labeled = f"Decision facing us: {decision_facing}"
+        labeled = f"Decision they are facing: {decision_facing}"
         message = f"{base_message}\n\n{labeled}"[:4000] if base_message else labeled[:4000]
     else:
         message = base_message
@@ -154,6 +157,8 @@ class LeadCreateView(SecureAPIView):
                 confirmation_email_status="pending",
             )
             transaction.on_commit(lambda: send_lead_emails(lead, plain_token))
+
+        leads_logger.info("Lead recorded reference=%s source=%s", lead.reference, lead.source)
 
         return Response(
             {

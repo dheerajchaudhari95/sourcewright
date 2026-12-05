@@ -1,7 +1,10 @@
-User-agent: *
+{% if DEMO_MODE %}User-agent: *
+Disallow: /
+{% else %}User-agent: *
 Allow: /
 Disallow: /styleguide/
 Disallow: /booking-confirmation/
 Disallow: /newsletter/
 
 Sitemap: {{ SITE_URL }}/sitemap.xml
+{% endif %}

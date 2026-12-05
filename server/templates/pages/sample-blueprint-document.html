@@ -4,7 +4,7 @@
   <link rel="stylesheet" href="{% static 'css/document.css' %}">
 {% endblock %}
 {% block extra_head %}
-  <script>
+  <script nonce="{{ csp_nonce }}">
     (function() {
       var p = new URLSearchParams(window.location.search);
       if (p.get('embed') === '1') {

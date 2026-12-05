@@ -96,6 +96,7 @@ def test_styleguide_access_control_in_prod(client, db):
     assert resp_staff.status_code == 200
 
 
+@override_settings(DEMO_MODE=False)
 def test_sitemap_xml(client):
     resp = client.get("/sitemap.xml")
     assert resp.status_code == 200
@@ -110,7 +111,17 @@ def test_sitemap_xml(client):
     assert not any(loc.endswith("/booking-confirmation/") for loc in locs)
 
 
-@override_settings(SITE_URL="https://www.sourcewright.in")
+@override_settings(DEMO_MODE=True)
+def test_sitemap_xml_empty_in_demo_mode(client):
+    resp = client.get("/sitemap.xml")
+    assert resp.status_code == 200
+    root = ET.fromstring(resp.content)
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = [el.text for el in root.findall(".//sm:loc", ns)]
+    assert locs == []
+
+
+@override_settings(SITE_URL="https://www.sourcewright.in", DEMO_MODE=False)
 def test_robots_txt(client):
     resp = client.get("/robots.txt")
     assert resp.status_code == 200
@@ -118,6 +129,32 @@ def test_robots_txt(client):
     assert "Disallow: /styleguide/" in body
     assert "Disallow: /booking-confirmation/" in body
     assert "Sitemap: https://www.sourcewright.in/sitemap.xml" in body
+
+
+@override_settings(SITE_URL="https://www.sourcewright.in", DEMO_MODE=True)
+def test_robots_txt_disallow_all_in_demo_mode(client):
+    resp = client.get("/robots.txt")
+    assert resp.status_code == 200
+    body = resp.content.decode("utf-8")
+    assert "Disallow: /" in body
+    assert "Allow: /" not in body
+
+
+def test_demo_banner_and_noindex_flag(client):
+    with override_settings(DEMO_MODE=True):
+        demo_html = client.get(reverse("home")).content.decode("utf-8")
+        soup_demo = BeautifulSoup(demo_html, "html.parser")
+        robots_demo = soup_demo.find("meta", attrs={"name": "robots"})
+        assert robots_demo and robots_demo.get("content") == "noindex"
+        banner = soup_demo.select_one(".demo-banner")
+        assert banner and "Concept project for an academic assignment. Firm, people and figures are fictional." in banner.get_text()
+
+    with override_settings(DEMO_MODE=False):
+        live_html = client.get(reverse("home")).content.decode("utf-8")
+        soup_live = BeautifulSoup(live_html, "html.parser")
+        robots_live = soup_live.find("meta", attrs={"name": "robots"})
+        assert robots_live and robots_live.get("content") == "index,follow"
+        assert soup_live.select_one(".demo-banner") is None
 
 
 def test_chrome_visibility_rules(client):

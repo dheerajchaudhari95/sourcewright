@@ -7,9 +7,11 @@ Your reference: {{ reference }}
 Share your numbers before we speak. It is optional.
 {{ intake_url }}
 
+To have your details deleted, reply to this email and we will remove them.
+
 ---
-Sourcewright Advisory Pvt. Ltd.
-Hindon Business Centre, Ghaziabad, Uttar Pradesh 201002
-Phone: +91 98100 00000
-Email: hello@sourcewright.in
-Concept project for an academic assignment. Firm, people, clients and figures are fictional.{% endautoescape %}
+{{ firm.name }}
+{{ firm.address_line }}
+Phone: {{ firm.phone_display }}
+Email: {{ firm.email }}
+{{ firm.disclosure }}{% endautoescape %}

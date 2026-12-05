@@ -98,3 +98,18 @@ def verify_turnstile(token: str, remote_ip: str = "") -> bool:
             return bool(payload.get("success"))
     except Exception:
         return False
+
+
+def sanitize_sentry_event(event, hint=None):
+    """Strip request bodies, cookies, headers, query strings, and user PII from Sentry events."""
+    if not isinstance(event, dict):
+        return event
+    req = event.get("request")
+    if isinstance(req, dict):
+        req.pop("data", None)
+        req.pop("cookies", None)
+        req.pop("headers", None)
+        req.pop("query_string", None)
+    event.pop("user", None)
+    return event
+
