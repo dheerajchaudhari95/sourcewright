@@ -10,6 +10,6 @@
   },
   "dependencies": {
     "axe-core": "^4.11.1",
-    "puppeteer-core": "^25.2.1"
+    "puppeteer-core": "^26.0.0"
   }
 }
